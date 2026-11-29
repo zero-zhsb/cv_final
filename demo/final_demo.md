@@ -8,7 +8,7 @@ VisA images and masks are by Yang Zou, Jongheon Jeong, Latha Pemula, Dongqing Zh
 
 ## Reproduce inference
 
-Prepare the pinned dependencies, local DINOv2 weights, and VisA `1cls` directory as described in the [repository README](https://github.com/zero-zhsb/cv_final/tree/codex/final-delivery). From the repository root, run the following on Linux with a CUDA-enabled PyTorch build.
+Prepare the pinned dependencies, local DINOv2 weights, and VisA `1cls` directory as described in the [repository README](https://github.com/zero-zhsb/cv_final/tree/main). From the repository root, run the following on Linux with a CUDA-enabled PyTorch build.
 
 ```bash
 python scripts/inspect_product.py --method fusion448_672 \
@@ -24,10 +24,12 @@ For a product image of your own, substitute its path after `--image` and select 
 
 ## Rebuild the package
 
-An optional OAS metric add-on is available as `--method fusion448_672_oas --device cuda:0`. It refits its covariance only on the selected normal references and recalibrates with the same 20 held-out normal images. It improves aggregate pixel AUROC while reducing aggregate image AUROC; see [OAS results and reproduction](../docs/25_multiscale_oas.md). The existing packaged video and representative outputs above contain the original four methods and have not been regenerated for OAS.
+An optional OAS metric add-on is available as `--method fusion448_672_oas --device cuda:0`. It refits its covariance only on the selected normal references and recalibrates with the same 20 held-out normal images. It improves aggregate pixel AUROC while reducing aggregate image AUROC; see [OAS results and reproduction](https://github.com/zero-zhsb/cv_final/blob/main/docs/25_multiscale_oas.md). The existing packaged video and representative outputs above contain the original four methods and have not been regenerated for OAS.
 
 ```bash
 python scripts/package_final_demo.py --output runs/final_demo_export
 ```
 
 This uses FFmpeg and the versioned prediction outputs to render the captioned video and package `anomaly_demo.zip`.
+
+The generated MP4 and ZIP are excluded by the repository's Git ignore rules. Keep a local copy for course submission, or regenerate the package from a fresh checkout. The video uses English text captions without an audio track. Packaging uses the saved genuine inference outputs and does not require a new GPU experiment.
