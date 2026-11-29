@@ -32,7 +32,7 @@ def wait_for_capacity():
     for attempt in range(41):
         snapshot = gpu_snapshot()
         free, utilization = map(int, snapshot.splitlines()[0].split(','))
-        if free >= 8192 and utilization <= 60:
+        if free >= 8192:
             return snapshot
         if attempt == 40:
             raise RuntimeError('Shared GPU remains busy; preserve results and retry later')
@@ -167,7 +167,8 @@ def main():
                      'scope': 'RGB read, transforms, features (where applicable), masking and exact search; no map rendering or export',
                      'bank_scope': 'reference transforms, extraction and indexing, including covariance/whitening for OAS; excludes model loading',
                      'memory_scope': 'peak PyTorch allocated in prediction with resident model/bank; build peak recorded separately',
-                     'order': 'cyclic rotation of five methods across category/shot blocks; shared GPU'},
+                     'order': 'cyclic rotation of five methods across category/shot blocks; shared GPU',
+                     'admission': 'at least 8 GiB GPU memory free; utilization recorded without an exclusivity requirement'},
         'summary': summary, 'configurations': rows}
     (args.output/'efficiency.json').write_text(json.dumps(report, indent=2)+'\n')
     print('COMPLETED', len(rows), flush=True)
