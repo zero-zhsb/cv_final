@@ -1,3 +1,5 @@
+> 阶段记录。本文保留当时的阶段状态，日期、待办和结果范围以原记录为准。当前交付见[项目首页](../README.md)，目录见[归档索引](../archive/README.md)。
+
 # 服务器操作手册（Linux / NVIDIA）
 
 以下是通用安装流程；本次服务器实际路径、已验证环境和 Part 2 入口以 [成员 B 工作记录](08_member_b_progress.md) 为准。先将示例路径改成服务器可写的目录。GitHub 管理代码和记录，服务器保存数据/权重并执行实验。
@@ -80,7 +82,7 @@ python scripts/prepare_manifests.py --data-root /srv/cv-final/data/VisA_pytorch/
 
 ## 5. B：适配后先验证一个类别
 
-先按 [分工文档 B2](02_team_workplan.md) 接入共享名单、校准推理、导出。官方脚本默认不会读取我们的 JSON，**直接执行命令不会自动完成课程适配**。
+先按 [分工文档 B2](../archive/docs/02_team_workplan.md) 接入共享名单、校准推理、导出。官方脚本默认不会读取我们的 JSON，**直接执行命令不会自动完成课程适配**。
 
 在 `get_dataset_info` 中临时只保留 `cashew` 进行单类别排错，并使用独立 tag。记录这项限制，正式实验恢复六类；不通过选择类别提高主表分数。
 

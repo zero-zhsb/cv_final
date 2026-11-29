@@ -1,3 +1,5 @@
+> 阶段记录。本文保留当时的阶段状态，日期、待办和结果范围以原记录为准。当前交付见[项目首页](../README.md)，目录见[归档索引](../archive/README.md)。
+
 # 成员 B 工作记录与可运行入口
 
 更新日期：2026-11-10。本页保留 **Part 2 数据/环境、CPU 小样例与官方单图一致性检查** 的历史记录。GPU 主实验现已完成，见 [最终结果与交接](10_part2_results.md) 和 [GPU 实验记录](09_gpu_experiments.md)；不要将本页的小样例当作全部 72 个配置的正式结果。
@@ -79,7 +81,7 @@ python scripts/check_part2_parity.py --data-root /data/disk1/home/sshen560/cv_fi
 
 该检查仅在自动创建的临时目录中链接指定正常 reference 和单张真实正常测试图，调用未修改的官方 `run_anomaly_detection`；对比 score、patch 图与渲染图。官方函数中仅 CUDA 计时同步在这个独立 CPU 检查进程里临时替换为空操作，特征、mask、距离和分数代码不修改，不使用共享 GPU。
 
-结果证据：[官方一致性](../results/tables/part2_parity.json)、[CPU 小样例分数](../results/tables/part2_cpu_smoke_predictions.csv)、[运行元数据](../results/tables/part2_cpu_smoke_run.json)、[真实预览](../results/figures/part2_smoke/)。CSV 的 map_path 相对于服务器原 run 目录，完整浮点图没有上传到 GitHub。验证运行的代码树含未提交文件，run.json 如实记录 `code_dirty=true`，并保存实际执行源文件的 SHA-256，便于与提交文件核对。
+结果证据：[官方一致性](../results/tables/part2_parity.json)、[CPU 小样例分数](../results/tables/part2_cpu_smoke_predictions.csv)、[运行元数据](../results/tables/part2_cpu_smoke_run.json)、[真实预览](../results/figures/part2_smoke)。CSV 的 map_path 相对于服务器原 run 目录，完整浮点图没有上传到 GitHub。验证运行的代码树含未提交文件，run.json 如实记录 `code_dirty=true`，并保存实际执行源文件的 SHA-256，便于与提交文件核对。
 
 ## 之后正式实验的边界
 

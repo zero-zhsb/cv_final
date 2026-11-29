@@ -1,3 +1,5 @@
+> 阶段记录。本文保留当时的阶段状态，日期、待办和结果范围以原记录为准。当前交付见[项目首页](../README.md)，目录见[归档索引](../archive/README.md)。
+
 # GitHub 协作方式
 
 仓库：https://github.com/zero-zhsb/cv_final
@@ -54,7 +56,7 @@ M0 协议与环境 → M1 两个单类别流程 → M2 完整实验 → M3 演�
 ```bash
 git switch main
 git pull --ff-only origin main
-git tag -a pre-v1 -m "Part 1 and Part 2 presentation snapshot"
+git tag -a pre-v1 -m "Part 1 and Part 2 archive/presentation snapshot"
 git push origin pre-v1
 ```
 

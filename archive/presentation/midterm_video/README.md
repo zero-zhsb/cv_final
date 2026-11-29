@@ -1,3 +1,5 @@
+> 历史归档。本文保留当时的阶段状态，日期、待办和结果范围以原记录为准。当前交付见[项目首页](../../../README.md)，目录见[归档索引](../../README.md)。
+
 # 期中视频素材：Part 1/2 全量完成版
 
 本版对应 Canvas 的 ≤5 分钟期中 checkpoint，目标 **4:40（280 秒）**。两方法均已完成六类、四种 shot、三个 seed，各 72 配置、11,520 条测试预测；Part 3 仍为后续计划。本版替代旧单类别主比较版本。
@@ -52,8 +54,8 @@ Part 1 正式运行 `part1_full_stream_cuda_v1`，结果提交 `616701a`；Part 
 视频画面以本次 PPT 为唯一版式来源。有 Artifact Tool 的 Node 环境设置 `RUNTIME_NODE_MODULES` 后，在仓库根目录运行：
 
 ```bash
-node scripts/export_midterm_video_from_ppt.mjs
-python scripts/package_midterm_video.py
+node archive/scripts/export_midterm_video_from_ppt.mjs
+python archive/scripts/package_midterm_video.py
 ```
 
 旧 Python 图卡生成器仅保留历史实现；全量数据存在时会提示新入口，避免生成过时画面。再生成只渲染资料，不运行模型、不占 GPU。

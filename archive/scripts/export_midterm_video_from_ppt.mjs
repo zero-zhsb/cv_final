@@ -8,8 +8,8 @@ const modules=process.env.RUNTIME_NODE_MODULES ?? process.env.CODEX_PRIMARY_RUNT
 if(!modules)throw new Error('Set RUNTIME_NODE_MODULES to the installed workspace Node packages directory');
 const require=createRequire(path.join(modules,'cv_midterm_resolver.cjs'));
 const {PresentationFile,FileBlob}=await import(pathToFileURL(require.resolve('@oai/artifact-tool')).href);
-const root=process.cwd(),base=path.join(root,'presentation/midterm_video');
-const deck=path.join(root,'presentation/midterm_ppt/CV_Midterm_FullComparison_Final.pptx');
+const root=process.cwd(),base=path.join(root,'archive/presentation/midterm_video');
+const deck=path.join(root,'archive/presentation/midterm_ppt/CV_Midterm_FullComparison_Final.pptx');
 const segs=JSON.parse(await fs.readFile(path.join(base,'script_segments.json'),'utf8'));
 const cards=[...new Set(segs.map(s=>s.asset))];
 const P=await PresentationFile.importPptx(await FileBlob.load(deck));
@@ -21,7 +21,7 @@ for(const [i,s] of P.slides.items.entries()){
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const provenance=JSON.parse(await fs.readFile(path.join(base,'provenance.json'),'utf8'));
 provenance.version='full-part1-and-part2-comparison';
-provenance.authoritative_deck='presentation/midterm_ppt/CV_Midterm_FullComparison_Final.pptx';
+provenance.authoritative_deck='archive/presentation/midterm_ppt/CV_Midterm_FullComparison_Final.pptx';
 provenance.deck_sha256=hash(await fs.readFile(deck));
 provenance.part1_full_source_commit='616701a98692ad0be3cecf904d1c1149dd4ec962';
 provenance.part1_full_run='part1_full_stream_cuda_v1';

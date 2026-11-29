@@ -1,3 +1,5 @@
+> 历史归档。本文保留当时的阶段状态，日期、待办和结果范围以原记录为准。当前交付见[项目首页](../../../README.md)，目录见[归档索引](../../README.md)。
+
 # English narration — planned 4:40 cut
 
 Timing is an editing plan, not a measured recording. Rehearse and retime subtitles after recording. Choose this OR the Chinese narration, not both.

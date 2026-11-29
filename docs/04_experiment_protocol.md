@@ -22,7 +22,7 @@ reference = eligible[s * k : (s + 1) * k]
 
 共享几何实现落地后由两人比较同图尺寸与角点位置。掩码缩放使用 nearest-neighbor。官方异常图上采样步骤也必须记录：官方脚本将 patch 图 resize 回原图大小并平滑。若改用几何逆变换，属于与上游不同的后处理，需说明、统一并另标结果，不能悄悄混用。
 
-## 3. 输出文件（待 A/B 实现）
+## 3. 输出文件
 
 建议每个方法输出目录：
 
@@ -73,4 +73,4 @@ runs/<run_id>/
 
 ## 6. 汇总结果文件
 
-`results/tables/` 只提交真实 CSV。至少有逐配置结果、各类均值±标准差、六类平均、效率表。`results/figures/` 提交 shot 曲线、参考图示例和五个困难案例。当前目录仅有说明，没有实验成绩。
+`results/tables/` 保存正式逐配置结果、各类均值±标准差、六类平均和效率表。`results/figures/` 保存 shot 曲线和困难案例。Part 1 全量结果位于 `part1_full/`，Part 2 主结果使用 `part2_gpu_*`，多尺度与 OAS 分别位于 `part3_multiscale/` 和 `multiscale_oas/`。早期小样例已移至[历史结果](../results/tables)。

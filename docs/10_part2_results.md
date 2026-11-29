@@ -88,7 +88,7 @@ CV_TEST_CUDA=1 .venv-b/bin/python -m unittest discover -s tests -v
 3. 先在 cashew/1-shot/seed=0 跑通 Part 1，核对 150 张测试图和路径。将连续 image score、原始浮点异常图、20 张独立校准分数导出，再做各自阈值的 OK/NG；禁止用测试缺陷标签选阈值。
 4. 用公共评估核对 Part 2 现有结果，再扩展 Part 1 到 72 配置。两方法使用相同 AUROC 定义、类别宏平均/seed 汇总和计时边界。做出两方法结果表前，不能将“Part 2 已评估”当作公共对比已完成。
 5. 联合演示可直接接入 `src/part2/inspector.py` 的 `fit_references()` 和 `predict()`：每个配置先建库一次，之后每图返回 score、patch_map、anomaly_map、inference_ms。按该配置独立校准阈值显示 OK/NG。已有的单图 CLI 不需要 GT 输入。
-6. Pre 先确保 Part 1 可运行和可解释，再由 B 使用 [方法图](part2_method_diagram.md)、本页四 shot 表/曲线、五个错误案例及 [B 讲稿](../presentation/member_b_notes.md)。现场演示之外准备图和录屏，PPT 与正式录屏仍待双方完成。
+6. Pre 先确保 Part 1 可运行和可解释，再由 B 使用 [方法图](part2_method_diagram.md)、本页四 shot 表/曲线、五个错误案例及 [B 讲稿](../archive/presentation/member_b_notes.md)。以上为期中阶段的接入顺序。Part 1 全量、Part 3 及最终产品图演示现已交付，当前入口见[复现手册](21_final_reproduction.md)和[最终演示](../demo/README.md)。
 
 ## 服务器已有结果与操作步骤
 

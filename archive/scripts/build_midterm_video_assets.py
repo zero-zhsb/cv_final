@@ -13,11 +13,11 @@ from matplotlib.ticker import PercentFormatter
 import numpy as np
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.part2.maps import load_anomaly_map
 
-OUT = ROOT / 'presentation/midterm_video'
+OUT = ROOT / 'archive/presentation/midterm_video'
 RAW = OUT / 'raw'
 ASSETS = OUT / 'assets'
 ASSETS.mkdir(parents=True, exist_ok=True)
@@ -75,7 +75,7 @@ def decision_line(fig, row, outcome):
 
 def main():
     if (ROOT / "results/tables/part1_full/overall_by_shot.csv").exists():
-        raise SystemExit("Full-comparison assets now come from the authoritative PPT: run node scripts/export_midterm_video_from_ppt.mjs, then python scripts/package_midterm_video.py")
+        raise SystemExit("Full-comparison assets now come from the authoritative PPT: run node archive/scripts/export_midterm_video_from_ppt.mjs, then python archive/scripts/package_midterm_video.py")
     fig=canvas(1, 'Few-shot industrial anomaly detection', 'Can a few normal examples reveal an unseen product defect?')
     panel(fig,[.055,.23,.4,.55],rgb('normal.JPG'),'Normal product')
     ax=panel(fig,[.545,.23,.4,.55],rgb('defect.JPG'),'Defective product + ground-truth outline')

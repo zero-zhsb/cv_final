@@ -1,12 +1,14 @@
+> 历史归档。本文保留当时的阶段状态，日期、待办和结果范围以原记录为准。当前交付见[项目首页](../../README.md)，目录见[归档索引](../README.md)。
+
 # 成员 A / B 分工与逐步操作
 
 目标：Pre 时展示真实可运行的 Part 1 和 Part 2、公平对比、困难案例及可复现仓库。本阶段暂不实现 Part 3，但保留未来入口。
 
 ## 共同先完成（M0）
 
-1. 阅读 [课程要求](01_course_requirements.md)，确认六类别、shots、seeds、校准规则。
+1. 阅读 [课程要求](../../docs/01_course_requirements.md)，确认六类别、shots、seeds、校准规则。
 2. A 创建数据名单；B 检查它与官方读取方式一致。共同批准 `configs/course_protocol.json`。
-3. 固定 [输出协议](04_experiment_protocol.md)，尤其是相对路径、异常图坐标、分数和指标定义。
+3. 固定 [输出协议](../../docs/04_experiment_protocol.md)，尤其是相对路径、异常图坐标、分数和指标定义。
 4. 确认服务器的数据目录、GPU 与 Python 环境；A/B 分别 clone 到不同工作目录，共用只读数据，不在同一个工作目录切分支。
 5. 把本文件各项建立成 GitHub Issues，填真实负责人、截止时间、验收证据。文档中的勾选清单是任务模板，不代表已经在 GitHub 创建 Issue。
 
@@ -58,7 +60,7 @@
 
 ### B1. 环境和上游版本
 
-1. 按 [服务器手册](03_server_runbook.md) 检查 GPU、驱动、PyTorch/CUDA 与剩余磁盘。
+1. 按 [服务器手册](../../docs/03_server_runbook.md) 检查 GPU、驱动、PyTorch/CUDA 与剩余磁盘。
 2. 在独立环境安装官方代码。固定 AnomalyDINO 提交号，保留许可证，记录自己的课程适配 diff。
 3. 先验证 DINOv2 权重下载、特征提取及 CPU FAISS；不必第一天就解决 GPU FAISS。
 4. 导出成功环境依赖与硬件信息，写进 README。仓库中不要提交 token、私钥或服务器密码。

@@ -1,6 +1,6 @@
 # CV Final · Few-Shot Industrial Visual Anomaly Detection
 
-**最终交付草稿。** [CVPR 报告](report/AIAA3201_Report_Draft.pdf) · [环境、数据与权重复现](docs/21_final_reproduction.md) · [可运行 demo 与打包](demo/final_demo.md) · [多尺度完整结果](docs/19_part3_multiscale_results.md)
+**最终交付代码。** [CVPR 报告草稿](report/AIAA3201_Report_Draft.pdf) · [环境、数据与权重复现](docs/21_final_reproduction.md) · [可运行 demo 与打包](demo/final_demo.md) · [多尺度完整结果](docs/19_part3_multiscale_results.md)
 
 **可选 OAS 定位模块。** 在原多尺度融合上拟合正常参考特征的自动收缩协方差。8-shot 像素 AUROC **98.30% → 98.63%**，图像 AUROC **97.19% → 97.08%**，存在检测/定位取舍；原融合仍作为默认对照。见 [方法、完整结果与复现](docs/25_multiscale_oas.md)。
 
@@ -26,50 +26,26 @@
 
 ## 当前状态
 
-Part 1、Part 2 和 Part 3 均完成了正式实验。提交前需确认报告作者栏、公开分支及 Canvas 文件。期中版本及答疑另见 [期中 PPT 和讲稿](presentation/midterm_ppt/README.md) 与 [4:40 视频素材](presentation/midterm_video/README.md)。
+`main` 已整合双方的 Part 1、Part 2、Part 3 和 OAS。正式实验、单图推理、演示打包与公开源码复跑记录均已提供。提交前仍需填入报告作者姓名、确认最终报告与演示 ZIP，并完成 Canvas 上传。
 
-- [x] 仓库结构、课程要求、A/B 分工、服务器步骤与 Pre 验收文档。
-- [x] 数据名单生成工具（校准集排除、官方参考图选择规则、掩码检查）。
-- [x] 环境检查工具、输出协议与 GitHub Issue/PR 模板。
-- [x] 使用服务器课程预置 VisA 完成官方划分与共享名单生成。
-- [x] Part 1 模板差分实现、公共评估入口与单图演示；cashew/1-shot/seed=0 首个里程碑，见 A 的说明。
-- [x] Part 1 六类别、四 shots、三 seeds 全量实验及完整对比表（72/72）。
-- [x] Part 2 官方代码接入、名单/校准适配、CPU 小样例与单图官方一致性检查。
-- [x] Part 2 全六类、四 shots、三 seeds 正式实验与 Part 2 精确评估（72/72）。
-- [x] Part 2 结果表、曲线、五个真实失败案例、单图 CLI 演示和 B 的 Pre 讲稿。
-- [x] 最终 demo 的真实单图预测、56 秒字幕视频与代表性输出打包。
-- [x] Part 3 特征融合、单层消融、正式评价、五个同图困难案例和效率抽样。
-- [x] Part 3 448+672 多尺度对照、小缺陷专项统计和效率抽样。
-- [x] CVPR 报告草稿及源文件，正文含实验、消融和失败分析。
-
-**成员 B 的 Part 2 主实验已完成：11,520 条测试预测。** 8-shot 的六类图像 AUROC 为 **96.62±0.57%**，pixel AUROC 为 **98.21±0.02%**（三个 seed）。A 的 Part 1 全量也已完成，8-shot 图像/像素 AUROC 为 **60.80±0.32% / 76.91±0.33%**。[Part 2 结果与交接](docs/10_part2_results.md)
-
-B 的交付位于 **`codex/part2-anomalydino`**；A 的首个里程碑在其基础上的 **`codex/part1-integration`** 分支。数据、权重、完整异常图保留在各自服务器工作目录。
+Part 1、Part 2 的源码、工具、早期和正式实验结果均保留在原目录。期中 PPT、视频素材、初期计划和旧演示说明集中在[历史归档](archive/README.md)。历史文件中的待办对应记录当时的阶段。
 
 ## 从哪里开始
 
 | 文档 | 用途 |
 |---|---|
-| [课程要求](docs/01_course_requirements.md) | 必做、可选、最终提交与 Pre 阶段的区别 |
-| [A/B 详细分工](docs/02_team_workplan.md) | 每个人按顺序做什么、交付什么、如何验收 |
-| [服务器操作手册](docs/03_server_runbook.md) | 环境、官方依赖、数据处理、后台任务与复现 |
-| [实验与输出协议](docs/04_experiment_protocol.md) | 参考图选择、指标、阈值、文件格式与公平比较 |
-| [Pre 展示清单](docs/05_pre_checklist.md) | 必备结果、建议讲解顺序、现场演示和备份 |
-| [GitHub 协作](docs/06_github_workflow.md) | 分支、PR、任务清单与版本冻结 |
-| [来源与适配记录](docs/07_sources_and_adaptations.md) | 课程依据、上游版本与必须记录的修改 |
-| [成员 B 实际进展](docs/08_member_b_progress.md) | 真实数据路径、环境、可运行命令与验证边界 |
-| [GPU 实验记录](docs/09_gpu_experiments.md) | 完整矩阵命令、compact 异常图、精确评价与效率说明 |
-| [Part 2 结果与交接](docs/10_part2_results.md) | 已完成的成绩、错误分析、服务器复现和 A 的接入步骤 |
-| [A 的首个里程碑](docs/11_member_a_milestone.md) | 独立 venv、cashew 单配置、公共评估、同图演示与复现 |
-| [Part 3 实验结果](docs/15_part3_results.md) | 三个变体的完整矩阵、图像与像素 AUROC、类别差异 |
-| [Part 3 效率抽样](docs/17_part3_efficiency.md) | 同一会话的推理延迟及峰值 PyTorch 显存 |
-| [成员 B Pre 讲稿](presentation/member_b_notes.md) | 方法、实验、结果与答疑 |
-
-## 第一个里程碑
-
-**A：一个类别的 Part 1；B：同一类别的 Part 2。** 两人使用同一份参考图名单、同一批测试图和公共评估，输出能接入同一个演示。
-
-然后扩展至六类别 × 四种 shot × 三个 seed：每种方法 72 个类别配置，两种方法共 144 个；这不是 144 次训练，方法均无需训练基础模型。
+| [复现手册](docs/21_final_reproduction.md) | 环境、数据、权重与五种方法的公开源码复跑 |
+| [演示入口](demo/README.md) | 新产品图推理、代表输出和视频 ZIP 打包 |
+| [课程要求](docs/01_course_requirements.md) | 必做内容、指标和最终交付要求 |
+| [实验协议](docs/04_experiment_protocol.md) | 参考图、校准、评价、计时和输出格式 |
+| [Part 1 全量结果](docs/13_member_a_full_results.md) | 模板差分的 72 配置与两方法比较 |
+| [Part 2 结果](docs/10_part2_results.md) | 官方方法适配、全量指标与错误分析 |
+| [多层消融](docs/15_part3_results.md) | 第 6/12 层特征对照 |
+| [多尺度结果](docs/19_part3_multiscale_results.md) | 448、672、融合及小缺陷分析 |
+| [效率测量](docs/20_part3_multiscale_efficiency.md) | 同会话延迟、显存和测量范围 |
+| [OAS 模块](docs/25_multiscale_oas.md) | 度量改进、完整结果和检测/定位取舍 |
+| [来源记录](docs/07_sources_and_adaptations.md) | 数据、预训练模型、代码及适配来源 |
+| [历史归档](archive/README.md) | 期中材料、初期计划和对应生成工具 |
 
 ## 目录
 
@@ -82,7 +58,7 @@ src/                 RGB 模板、冻结特征与多尺度匹配
 demo/                实测代表输出和演示说明
 results/             可提交的指标表与精选可视化
 docs/                详细操作文档
-presentation/        Pre 讲稿与导出文件说明
+archive/             期中展示、初期计划与旧演示说明
 report/              CVPR 报告草稿、LaTeX 源稿和配图
 tests/               数据隔离、Part 2 数值、异常图与评价检查
 .github/             Issue 和 PR 模板
@@ -104,7 +80,7 @@ python scripts/prepare_manifests.py --help
 python scripts/prepare_manifests.py --data-root /srv/cv-final/data/VisA_pytorch/1cls --output manifests/visa_1cls.json
 ```
 
-服务器实际路径由你们确定。不要把绝对路径写入共享配置；在运行时传入。模型命令、官方版本和课程适配步骤见服务器手册。
+服务器实际路径由你们确定。不要把绝对路径写入共享配置；在运行时传入。模型命令、固定版本和数据路径见[复现手册](docs/21_final_reproduction.md)。
 
 ## 贡献
 
@@ -112,8 +88,8 @@ python scripts/prepare_manifests.py --data-root /srv/cv-final/data/VisA_pytorch/
 
 官方资源：[AnomalyDINO](https://github.com/dammsi/AnomalyDINO)、[VisA / spot-diff](https://github.com/amazon-science/spot-diff)、[DINOv2](https://github.com/facebookresearch/dinov2)。第三方代码需保留许可证与来源。
 
-## 成员 B 实施入口
+## 运行入口
 
-`scripts/run_part2.py` 读取共享名单，复用固定官方版本的特征提取、PCA masking、旋转与异常图渲染；独立校准，不把校准图加入 reference 或正式测试。默认 CPU、两个线程，以便共享服务器先做小样例功能检查。
+统一单图检测使用 `scripts/inspect_product.py`。Part 1、Part 2 和多尺度全量实验分别使用 `scripts/run_part1.py`、`scripts/run_part2.py`、`scripts/run_part3.py`；OAS 使用 `scripts/run_oas.py`。原有模板矩阵、单图接口和严格评估工具仍可使用。
 
-正式结果和接入步骤见 [Part 2 结果与交接](docs/10_part2_results.md)，早期 CPU 检查见 [成员 B 工作记录](docs/08_member_b_progress.md)。共享 GPU 上本次实验已运行结束。Part 1 与公共演示由 A 接入；Part 2 原始浮点输出和已完成评估可供交叉核对。
+详细参数和已核验命令见[复现手册](docs/21_final_reproduction.md)。数据集、第三方代码与权重按手册准备，完整浮点异常图保存在服务器运行目录。

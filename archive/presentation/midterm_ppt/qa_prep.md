@@ -1,3 +1,5 @@
+> 历史归档。本文保留当时的阶段状态，日期、待办和结果范围以原记录为准。当前交付见[项目首页](../../../README.md)，目录见[归档索引](../../README.md)。
+
 # Midterm Q&A：英文短答与中文追问准备
 
 本文件对应 7 页视觉增强 PPT。老师提供的通知要求提交 ≤5 分钟视频，没有要求现场答辩；这里用于准备潜在追问，也用于检查讲稿。短答建议控制在 15–25 秒，先回答问题，再说明证据和边界。没有测过的效果直接说尚未验证。
@@ -8,7 +10,7 @@
 
 **English:** It is the number of distinct normal reference images used to build the template set or memory bank. We evaluate one, two, four and eight references. One image can still produce many local patch features.
 
-中文：shot 数的是原始正常参考图片，不是特征向量，也不是训练轮数。官方旋转增强来自同一图片，不增加独立 reference 数。证据：[共享名单](../../manifests/visa_1cls.json)。
+中文：shot 数的是原始正常参考图片，不是特征向量，也不是训练轮数。官方旋转增强来自同一图片，不增加独立 reference 数。证据：[共享名单](../../../manifests/visa_1cls.json)。
 
 ### 2. If it is 1-shot, why do you use 20 more normal images?【A/B，高频】
 
@@ -26,13 +28,13 @@
 
 **English:** We choose the reference with the smallest global mean absolute RGB difference. We average the channel differences, smooth the map with a Gaussian filter, and average the highest one percent of map values to obtain the image score.
 
-中文：先按相同几何设置缩放/裁剪；RGB 值范围 [0,1]，sigma=1。是先选整张图的最近模板，再形成差分图，不是每个像素各自选一个模板。取最高 1% 时向下取整，至少一个值。当前没有做 ECC 配准。证据：[实现](../../src/part1/inspector.py)。
+中文：先按相同几何设置缩放/裁剪；RGB 值范围 [0,1]，sigma=1。是先选整张图的最近模板，再形成差分图，不是每个像素各自选一个模板。取最高 1% 时向下取整，至少一个值。当前没有做 ECC 配准。证据：[实现](../../../src/part1/inspector.py)。
 
 ### 5. How does AnomalyDINO compute the anomaly score?【B，高频】
 
 **English:** Frozen DINOv2 produces patch features. For each foreground test patch, we find the nearest normalized normal feature in the memory bank. Larger distances indicate stronger deviations from normality. We average the highest one percent of patch scores for image-level detection.
 
-中文：L2 归一化特征后，距离为 squared L2 / 2，对应 1−cosine similarity。保留官方前景处理，背景 patch 分数为零。图像分数取原 patch 距离最高 1% 的均值；热力图再上采样并按官方方式平滑。不能把“平滑热力图最高值”误说成当前图像评分公式。证据：[适配器](../../src/part2/inspector.py)。
+中文：L2 归一化特征后，距离为 squared L2 / 2，对应 1−cosine similarity。保留官方前景处理，背景 patch 分数为零。图像分数取原 patch 距离最高 1% 的均值；热力图再上采样并按官方方式平滑。不能把“平滑热力图最高值”误说成当前图像评分公式。证据：[适配器](../../../src/part2/inspector.py)。
 
 ### 6. Why might pretrained features work better than pixel differences?【B】
 
@@ -52,7 +54,7 @@
 
 **English:** The full comparison uses identical reference filenames, test images and masks, and the same input geometry and AUROC definition. We verified all eleven thousand five hundred and twenty prediction identities. Pixel evaluation is exact at the original resolution for both methods. Part One and Part Two use their own calibrated thresholds.
 
-中文：输入短边 448，右/下裁到 14 的倍数；方法各自必要的特征归一化/差分处理不同，需要披露。两方法 CPU/GPU 及运行时负载不同，所以不能宣称受控速度优势。Part 3 将固定预处理、448 输入、参考名单和评价协议。证据：[比较表](../../results/tables/part1_part2_cashew_milestone.csv)、[A 里程碑](../../docs/11_member_a_milestone.md)。
+中文：输入短边 448，右/下裁到 14 的倍数；方法各自必要的特征归一化/差分处理不同，需要披露。两方法 CPU/GPU 及运行时负载不同，所以不能宣称受控速度优势。Part 3 将固定预处理、448 输入、参考名单和评价协议。证据：[比较表](../../../results/tables/part1_part2_cashew_milestone.csv)、[A 里程碑](../../../docs/11_member_a_milestone.md)。
 
 ### 9. Are seeds random samples, and are larger shot sets nested?【B】
 
@@ -76,7 +78,7 @@
 
 **English:** The course specifies these six categories and the official one-class split. We follow that scope so we can focus on reproducible experiments, analysis and a justified improvement. All twelve categories are optional.
 
-中文：不是跑全 12 类才有高分；也不需要为了本次 checkpoint 扩大数据集。类别为 candle、capsules、cashew、chewinggum、fryum、pipe_fryum。证据：[课程要求转述](../../docs/01_course_requirements.md)。
+中文：不是跑全 12 类才有高分；也不需要为了本次 checkpoint 扩大数据集。类别为 candle、capsules、cashew、chewinggum、fryum、pipe_fryum。证据：[课程要求转述](../../../docs/01_course_requirements.md)。
 
 ## 三、结果与指标
 
@@ -114,7 +116,7 @@
 
 **English:** It is Part Two’s eight-shot image AUROC. We first average the six category AUROCs equally for each seed, then report the mean and population standard deviation across three seeds. The plus-minus value is not a confidence interval.
 
-中文：标准差为 0.57 个百分点，ddof=0；不是跨类别标准差，也不是图片误差比例。像素结果为 98.21±0.02%。不要把这组整体成绩直接与 Part 1 单类 65.34% 比较。证据：[整体汇总](../../results/tables/part2_gpu_overall_by_shot.csv)。
+中文：标准差为 0.57 个百分点，ddof=0；不是跨类别标准差，也不是图片误差比例。像素结果为 98.21±0.02%。不要把这组整体成绩直接与 Part 1 单类 65.34% 比较。证据：[整体汇总](../../../results/tables/part2_gpu_overall_by_shot.csv)。
 
 ### 19. Does more reference data always improve the result?【B】
 
@@ -140,7 +142,7 @@
 
 **English:** We retain the official features, preprocessing, reference selection and scoring rule. The primary run uses exhaustive GPU nearest-neighbor search, with the CPU FAISS path retained as a reference. We disclose this backend change and validate numerical and metric agreement instead of claiming bitwise identity.
 
-中文：TF32 关闭，归一化 FP32 特征做全量 k=1 squared L2；不是 ANN。19 个完整重叠配置的 image AUROC 差为零，pixel AUROC 最大绝对差约 6.05e-8。不是 72 个配置都做了完整 CPU/GPU 双跑，更不能说所有距离逐位一致。若被要求严格的官方 CPU 后端完整复现，需补完该后端全量参照，而不是隐瞒差异。此加速不是 Part 3 已完成的算法改进。证据：[后端核验 CSV](../../results/tables/cpu_gpu_configuration_parity.csv)、[GPU 记录](../../docs/09_gpu_experiments.md)。
+中文：TF32 关闭，归一化 FP32 特征做全量 k=1 squared L2；不是 ANN。19 个完整重叠配置的 image AUROC 差为零，pixel AUROC 最大绝对差约 6.05e-8。不是 72 个配置都做了完整 CPU/GPU 双跑，更不能说所有距离逐位一致。若被要求严格的官方 CPU 后端完整复现，需补完该后端全量参照，而不是隐瞒差异。此加速不是 Part 3 已完成的算法改进。证据：[后端核验 CSV](../../../results/tables/cpu_gpu_configuration_parity.csv)、[GPU 记录](../../../docs/09_gpu_experiments.md)。
 
 ### 23. How did you compute pixel AUROC without storing huge full maps?【B，技术追问】
 

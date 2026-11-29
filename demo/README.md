@@ -1,11 +1,11 @@
-# Pre 演示（A 主负责）
+# 最终产品检测演示
 
-接收产品图片，切换 Part 1 / Part 2，展示分数、阈值、OK/NG、热力图。Part 1 额外显示最近正常模板；真值仅用于解释。实时推理与预计算播放必须明确区分。
+[演示说明与打包命令](final_demo.md)包含真实产品图推理、代表输出和 `anomaly_demo.zip` 的生成步骤。
 
-首个里程碑已有单图 CLI，完整命令见 [A 的说明](../docs/11_member_a_milestone.md)。`scripts/predict_part1.py` 对任意产品图片执行 Part 1 实时推理，输出图像分数、独立校准阈值、OK/NG、最近模板及原图尺寸热图；GT 不进入推理。
+运行 [inspect_product.py](../scripts/inspect_product.py) 可选择模板差分、AnomalyDINO 448、单尺度 672、多尺度融合或 OAS。输出包含图像分数、正常图校准阈值、OK/NG、原图尺寸热图和叠加图。
 
-对于已保存的 cashew/1-shot/seed=0 测试图，附加 B 的历史分数回放；bad/000.JPG 的联合图还展示 B 已发布的相同参考配置示例，所有回放均有明确标注。它不是 A 环境中的第二个实时模型。Part 2 真正实时推理仍使用 B 的 `scripts/predict_part2.py` 和独立模型环境。
+[代表输出](examples/final)由服务器实际执行四种原始对照方法生成，覆盖正常通过、融合检出和持续漏检。现有视频使用这四种方法；可选 OAS 入口和结果见 [OAS 说明](../docs/25_multiscale_oas.md)。
 
-![同图演示：A 实时推理与 B 已发布结果回放](examples/part1_milestone/comparison.png)
+[复现手册](../docs/21_final_reproduction.md)列出环境、数据、第三方代码和权重的固定版本。脚本接受新产品图片，推理时只使用选定的正常参考图和 20 张正常校准图。
 
-完整双模型交互界面、正式视频和 `anomaly_demo.zip` 尚未完成，不属于本次单类别里程碑。
+早期里程碑演示、保存结果回放和期中资料已移至[历史归档](../archive/README.md)。

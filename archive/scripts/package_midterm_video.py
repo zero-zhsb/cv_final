@@ -8,8 +8,8 @@ import shutil
 import textwrap
 import zipfile
 
-ROOT=Path(__file__).resolve().parents[1]
-BASE=ROOT/'presentation/midterm_video'
+ROOT=Path(__file__).resolve().parents[2]
+BASE=ROOT/'archive/presentation/midterm_video'
 
 
 def stamp(seconds, srt=False):
@@ -43,9 +43,9 @@ def main():
     (BASE/'script_en.md').write_text('\n'.join(md)+'\n',encoding='utf-8')
     (BASE/'subtitles_en.srt').write_text('\n'.join(srt).rstrip()+'\n',encoding='utf-8')
     (BASE/'data').mkdir(exist_ok=True)
-    for source,target in [('part1_part2_cashew_milestone.csv','preliminary_comparison.csv'),
-                          ('part2_gpu_overall_by_shot.csv','part2_overall_by_shot.csv')]:
-        shutil.copyfile(ROOT/'results/tables'/source,BASE/'data'/target)
+    for source,target in [('results/tables/part1_part2_cashew_milestone.csv','preliminary_comparison.csv'),
+                          ('results/tables/part2_gpu_overall_by_shot.csv','part2_overall_by_shot.csv')]:
+        shutil.copyfile(ROOT/source,BASE/'data'/target)
     for source,target in [('part1_full/overall_by_shot.csv','part1_overall_by_shot.csv'),
                           ('part1_full/comparison.csv','full_comparison.csv'),
                           ('part1_full/audit.json','full_comparison_audit.json')]:
@@ -89,15 +89,23 @@ setInterval(()=>{const now=performance.now();if(playing){elapsed+=(now-last)/100
     with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED) as z:
         for p in sorted(BASE.rglob('*')):
             if p.is_file() and p.name!='.gitignore':z.write(p,'midterm_video/'+p.relative_to(BASE).as_posix())
-        for path in ['scripts/package_midterm_video.py']:
+        for path in ['archive/scripts/package_midterm_video.py']:
             z.write(ROOT/path,'repository_helpers/'+path)
-        z.write(ROOT/'scripts/export_midterm_video_from_ppt.mjs','repository_helpers/scripts/export_midterm_video_from_ppt.mjs')
-        z.write(ROOT/'presentation/midterm_ppt/CV_Midterm_FullComparison_Final.pptx','midterm_video/CV_Midterm_FullComparison_Final.pptx')
-        z.write(ROOT/'presentation/midterm_ppt/speaker_notes_full.md','midterm_video/speaker_notes_full.md')
-        z.write(ROOT/'presentation/midterm_ppt/talk_track_full.md','midterm_video/talk_track_full.md')
+        z.write(ROOT/'archive/scripts/export_midterm_video_from_ppt.mjs','repository_helpers/scripts/export_midterm_video_from_ppt.mjs')
+        z.write(ROOT/'archive/presentation/midterm_ppt/CV_Midterm_FullComparison_Final.pptx','midterm_video/CV_Midterm_FullComparison_Final.pptx')
+        z.write(ROOT/'archive/presentation/midterm_ppt/speaker_notes_full.md','midterm_video/speaker_notes_full.md')
+        z.write(ROOT/'archive/presentation/midterm_ppt/talk_track_full.md','midterm_video/talk_track_full.md')
         for name in ['qa_prep.md','qa_quick_card.md']:
-            content=(ROOT/'presentation/midterm_ppt'/name).read_text(encoding='utf-8')
-            content=content.replace('](../../','](https://github.com/zero-zhsb/cv_final/blob/codex/midterm-video-materials/')
+            content=(ROOT/'archive/presentation/midterm_ppt'/name).read_text(encoding='utf-8')
+            def portable_link(match):
+                target = match.group(2)
+                if re.match(r'\w+:', target) or target.startswith(('#', '/')):
+                    return match.group(0)
+                address, separator, anchor = target.partition('#')
+                resolved = (ROOT/'archive/presentation/midterm_ppt'/address).resolve()
+                relative = resolved.relative_to(ROOT).as_posix()
+                return match.group(1)+'https://github.com/zero-zhsb/cv_final/blob/main/'+relative+separator+anchor+match.group(3)
+            content=re.sub(r'(!?\[[^\]\n]*\]\()([^\)\n]+)(\))', portable_link, content)
             z.writestr('midterm_video/'+name,content)
     print(json.dumps({'english_words':total,'planned_seconds':280,'subtitle_cues':counter,'zip':str(target),'zip_bytes':target.stat().st_size},indent=2))
 
