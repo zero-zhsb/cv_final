@@ -1,0 +1,78 @@
+{
+  "source": "report_efficiency matched diagnostic inference",
+  "shot": 8,
+  "seed": 0,
+  "raw_vmax": 0.3322314918041229,
+  "cases": [
+    {
+      "score": 0.29003175497055056,
+      "threshold": 0.13993824243545536,
+      "decision": "NG",
+      "image_path": "pipe_fryum/test/good/400.JPG",
+      "roi_xyxy": [
+        736,
+        449,
+        871,
+        584
+      ],
+      "gt_pixels": 0,
+      "image_pixels": 1500200
+    },
+    {
+      "score": 0.20736836945569073,
+      "threshold": 0.1223824992775917,
+      "decision": "NG",
+      "image_path": "chewinggum/test/good/467.JPG",
+      "roi_xyxy": [
+        301,
+        753,
+        436,
+        888
+      ],
+      "gt_pixels": 0,
+      "image_pixels": 1500356
+    },
+    {
+      "score": 0.22402006139357886,
+      "threshold": 0.13981718501696982,
+      "decision": "NG",
+      "image_path": "candle/test/good/0427.JPG",
+      "roi_xyxy": [
+        812,
+        654,
+        947,
+        789
+      ],
+      "gt_pixels": 0,
+      "image_pixels": 1499712
+    },
+    {
+      "score": 0.11659726851126727,
+      "threshold": 0.15232469882158672,
+      "decision": "OK",
+      "image_path": "capsules/test/bad/066.JPG",
+      "roi_xyxy": [
+        169,
+        0,
+        478,
+        272
+      ],
+      "gt_pixels": 20264,
+      "image_pixels": 1500000
+    },
+    {
+      "score": 0.10876784225304921,
+      "threshold": 0.14135354508956274,
+      "decision": "OK",
+      "image_path": "cashew/test/bad/071.JPG",
+      "roi_xyxy": [
+        658,
+        582,
+        876,
+        693
+      ],
+      "gt_pixels": 362,
+      "image_pixels": 1498224
+    }
+  ]
+}

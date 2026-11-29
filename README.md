@@ -1,12 +1,12 @@
 # CV Final · Few-Shot Industrial Visual Anomaly Detection
 
-**最终交付代码。** [CVPR 报告草稿](report/AIAA3201_Report_Draft.pdf) · [环境、数据与权重复现](docs/21_final_reproduction.md) · [可运行 demo 与打包](demo/final_demo.md) · [多尺度完整结果](docs/19_part3_multiscale_results.md)
+**最终交付代码。** [CVPR 报告](report/AIAA3201_Report.pdf) · [环境、数据与权重复现](docs/21_final_reproduction.md) · [可运行 demo 与打包](demo/final_demo.md) · [多尺度完整结果](docs/19_part3_multiscale_results.md)
 
 **可选 OAS 定位模块。** 在原多尺度融合上拟合正常参考特征的自动收缩协方差。8-shot 像素 AUROC **98.30% → 98.63%**，图像 AUROC **97.19% → 97.08%**，存在检测/定位取舍；原融合仍作为默认对照。见 [方法、完整结果与复现](docs/25_multiscale_oas.md)。
 
 实际单图推理入口 `scripts/inspect_product.py` 接受新产品图，使用选定的正常参考图和另留的 20 张正常校准图输出分数、OK/NG 和原图尺寸热图。仓库中的 [代表输出](demo/examples/final) 来自服务器重新执行四种方法，覆盖正常通过、融合检出与持续漏检。环境、数据与权重的固定版本见 [复现手册](docs/21_final_reproduction.md)。
 
-**Part 3 的多尺度实验已完成。** 448+672 特征融合使四种 shot 的图像 AUROC 比原 Part 2 高 **0.58–1.11 个百分点**，8-shot 从 **96.62% 提到 97.19%**。在原三个尺度变体中，单尺度 672 的整体像素 AUROC 最高。8-shot 下，融合在相同约 4.33% 的正常图误报率下，将小缺陷漏检率从 **29.36% 降到 25.75%**，共享 RTX A6000 同会话抽样的推理用时由 73.30 增至 205.81 ms/图。[全量结果与困难案例](docs/19_part3_multiscale_results.md) · [效率](docs/20_part3_multiscale_efficiency.md) · [复现](docs/18_part3_multiscale_protocol.md)
+**Part 3 的多尺度实验已完成。** 448+672 特征融合使四种 shot 的图像 AUROC 比原 Part 2 高 **0.58–1.11 个百分点**，8-shot 从 **96.62% 提到 97.19%**。在原三个尺度变体中，单尺度 672 的整体像素 AUROC 最高。8-shot 下，融合在相同约 4.33% 的正常图误报率下，将小缺陷漏检率从 **29.36% 降到 25.75%**，最新共享 RTX A6000 同会话补测中，推理用时由 76.01 增至 201.93 ms/图。[全量结果与困难案例](docs/19_part3_multiscale_results.md) · [效率补测](docs/26_report_efficiency.md) · [复现](docs/18_part3_multiscale_protocol.md)
 
 **Part 3 前期探索。** 448 输入下融合第 6、12 层带来 **0.19–0.28 个百分点**的图像 AUROC 增益，像素定位改善有限。这组消融用于解释后续图像尺度实验的动机。[多层结果](docs/15_part3_results.md)
 
@@ -26,7 +26,7 @@
 
 ## 当前状态
 
-`main` 已整合双方的 Part 1、Part 2、Part 3 和 OAS。正式实验、单图推理、演示打包与公开源码复跑记录均已提供。提交前仍需填入报告作者姓名、确认最终报告与演示 ZIP，并完成 Canvas 上传。
+`main` 已整合双方的 Part 1、Part 2、Part 3 和 OAS。正式实验、单图推理、演示打包与公开源码复跑记录均已提供。报告已署名 Shuhan Shen、Zihan Zhang，补齐五方法效率与定性比较；报告和演示 ZIP 已生成，Canvas 上传由组员完成。
 
 Part 1、Part 2 的源码、工具、早期和正式实验结果均保留在原目录。期中 PPT、视频素材、初期计划和旧演示说明集中在[历史归档](archive/README.md)。历史文件中的待办对应记录当时的阶段。
 
@@ -42,7 +42,7 @@ Part 1、Part 2 的源码、工具、早期和正式实验结果均保留在原�
 | [Part 2 结果](docs/10_part2_results.md) | 官方方法适配、全量指标与错误分析 |
 | [多层消融](docs/15_part3_results.md) | 第 6/12 层特征对照 |
 | [多尺度结果](docs/19_part3_multiscale_results.md) | 448、672、融合及小缺陷分析 |
-| [效率测量](docs/20_part3_multiscale_efficiency.md) | 同会话延迟、显存和测量范围 |
+| [报告效率补测](docs/26_report_efficiency.md) | 五方法同会话延迟、建库、显存与测量范围 |
 | [OAS 模块](docs/25_multiscale_oas.md) | 度量改进、完整结果和检测/定位取舍 |
 | [来源记录](docs/07_sources_and_adaptations.md) | 数据、预训练模型、代码及适配来源 |
 | [历史归档](archive/README.md) | 期中材料、初期计划和对应生成工具 |
@@ -59,7 +59,7 @@ demo/                实测代表输出和演示说明
 results/             可提交的指标表与精选可视化
 docs/                详细操作文档
 archive/             期中展示、初期计划与旧演示说明
-report/              CVPR 报告草稿、LaTeX 源稿和配图
+report/              CVPR 报告、LaTeX 源稿和配图
 tests/               数据隔离、Part 2 数值、异常图与评价检查
 .github/             Issue 和 PR 模板
 ```

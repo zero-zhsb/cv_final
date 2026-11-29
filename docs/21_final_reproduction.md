@@ -1,6 +1,6 @@
 # 最终结果复现
 
-完整的 448+672 对照冻结于 `cd336a4`。本分支在这组已测结果上提供报告与单图推理。独立的效率实验可以从该提交另起分支，并为运行创建独立目录。比较优化前后使用同一 manifest、参考图、shot、seed、设备和计时范围。
+完整的 448+672 对照冻结于 `cd336a4`。当前 `main` 在这组已测结果上整合报告、OAS 与单图推理。五方法效率补测使用独立运行目录，详见 [补测记录](26_report_efficiency.md)。比较优化前后使用同一 manifest、参考图、shot、seed、设备和计时范围。
 
 ## 环境和数据
 
@@ -29,14 +29,14 @@ sha256sum weights/dinov2_vits14_pretrain.pth
 
 - [单图输入、实时推理、代表输出和 ZIP 生成](../demo/final_demo.md)
 - [模板基线实验](13_member_a_full_results.md) · [448 对照实验](09_gpu_experiments.md) · [672 与融合实验](18_part3_multiscale_protocol.md)
-- [完整 AUROC 与小缺陷分析](19_part3_multiscale_results.md) · [同一 A6000 会话的效率结果](20_part3_multiscale_efficiency.md)
+- [完整 AUROC 与小缺陷分析](19_part3_multiscale_results.md) · [五方法同会话效率补测](26_report_efficiency.md)
 - [CVPR 报告及构建方式](../report/README.md)
 
 多尺度 672 组与融合组使用同一 fine-grid PCA mask。计划比较检测质量时应核对相同参考图、图像及掩码身份。计划比较推理速度时应优先使用同会话抽样协议，记录按方法拆分的端到端耗时与显存，同时保留小缺陷漏检率和总体指标。
 
 ## 从公开版本复跑一个完整配置
 
-从公开的 `codex/final-delivery` 分支开始。以下命令处理 **cashew 的全部 150 张测试图**，使用相同的 8 张参考和 seed 0。它们各自创建新的运行目录。若使用符号链接版 VisA，在推理命令后加 `--allow-image-root "$VISA_ORIGINAL_ROOT"`，将参数指向官方图像与掩码所在的只读数据根目录。
+从公开的 `main` 分支开始。以下命令处理 **cashew 的全部 150 张测试图**，使用相同的 8 张参考和 seed 0。它们各自创建新的运行目录。若使用符号链接版 VisA，在推理命令后加 `--allow-image-root "$VISA_ORIGINAL_ROOT"`，将参数指向官方图像与掩码所在的只读数据根目录。
 
 ```bash
 common=(--data-root "$VISA_1CLS" --categories cashew --shots 8 --seeds 0)

@@ -1,0 +1,5432 @@
+{
+  "measured_at_utc": "2026-11-29T12:12:27.051671+00:00",
+  "manifest_id": "51934290ccd342f9f7fa03f9f56c712494cb7b576b7038516efdb41d43b9b2c5",
+  "code_commit": "025bd137228cbe75a37a5f5a0d0d6e2d2f595c69",
+  "device": "NVIDIA RTX A6000",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC 7763 64-Core Processor\nCPU family:                              25\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per socket:                      12\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                4890.80\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core invpcid_single ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor fsrm arch_capabilities\nVirtualization:                          AMD-V\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               768 KiB (12 instances)\nL1i cache:                               768 KiB (12 instances)\nL2 cache:                                6 MiB (12 instances)\nL3 cache:                                192 MiB (12 instances)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl and seccomp\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "python": "3.10.12 (main, Jun 22 2026, 18:55:27) [GCC 11.4.0]",
+  "torch": "2.5.1+cu124",
+  "source_sha256": "a7cf68ba1671af362445003830468904597c7f2d369852e6d04605c32df9686b",
+  "protocol": {
+    "shots": [
+      1,
+      8
+    ],
+    "seed": 0,
+    "categories": 6,
+    "images_per_category": 4,
+    "repeats": 3,
+    "threads": 2,
+    "model_warmup": 25,
+    "pipeline_warmup": 3,
+    "scope": "RGB read, transforms, features (where applicable), masking and exact search; no map rendering or export",
+    "bank_scope": "reference transforms, extraction and indexing, including covariance/whitening for OAS; excludes model loading",
+    "memory_scope": "peak PyTorch allocated in prediction with resident model/bank; build peak recorded separately",
+    "order": "cyclic rotation of five methods across category/shot blocks; shared GPU",
+    "admission": "at least 8 GiB GPU memory free; utilization recorded without an exclusivity requirement"
+  },
+  "summary": [
+    {
+      "method": "template",
+      "shot": 1,
+      "categories": 6,
+      "mean_inference_ms": 56.757097016088665,
+      "mean_bank_ms": 62.627296739568315,
+      "max_inference_gpu_mib": null,
+      "max_build_gpu_mib": null
+    },
+    {
+      "method": "part2_448",
+      "shot": 1,
+      "categories": 6,
+      "mean_inference_ms": 74.53539053029898,
+      "mean_bank_ms": 655.0807439877341,
+      "max_inference_gpu_mib": 149.5537109375,
+      "max_build_gpu_mib": 129.24853515625
+    },
+    {
+      "method": "scale672",
+      "shot": 1,
+      "categories": 6,
+      "mean_inference_ms": 121.9921934664146,
+      "mean_bank_ms": 1106.3518397665273,
+      "max_inference_gpu_mib": 233.509765625,
+      "max_build_gpu_mib": 174.30712890625
+    },
+    {
+      "method": "fusion448_672",
+      "shot": 1,
+      "categories": 6,
+      "mean_inference_ms": 183.01598287265128,
+      "mean_bank_ms": 1696.9888956130792,
+      "max_inference_gpu_mib": 277.2919921875,
+      "max_build_gpu_mib": 257.30712890625
+    },
+    {
+      "method": "fusion448_672_oas",
+      "shot": 1,
+      "categories": 6,
+      "mean_inference_ms": 206.95516716740613,
+      "mean_bank_ms": 3842.742460158964,
+      "max_inference_gpu_mib": 277.2919921875,
+      "max_build_gpu_mib": 339.41259765625
+    },
+    {
+      "method": "template",
+      "shot": 8,
+      "categories": 6,
+      "mean_inference_ms": 56.938794428586135,
+      "mean_bank_ms": 309.7837685296933,
+      "max_inference_gpu_mib": null,
+      "max_build_gpu_mib": null
+    },
+    {
+      "method": "part2_448",
+      "shot": 8,
+      "categories": 6,
+      "mean_inference_ms": 76.01032426787746,
+      "mean_bank_ms": 5376.84702516223,
+      "max_inference_gpu_mib": 288.1630859375,
+      "max_build_gpu_mib": 381.57666015625
+    },
+    {
+      "method": "scale672",
+      "shot": 8,
+      "categories": 6,
+      "mean_inference_ms": 133.44177324324846,
+      "mean_bank_ms": 10944.9908650325,
+      "max_inference_gpu_mib": 517.748046875,
+      "max_build_gpu_mib": 742.04541015625
+    },
+    {
+      "method": "fusion448_672",
+      "shot": 8,
+      "categories": 6,
+      "mean_inference_ms": 201.93481507400676,
+      "mean_bank_ms": 18941.651426178094,
+      "max_inference_gpu_mib": 844.0302734375,
+      "max_build_gpu_mib": 1390.04541015625
+    },
+    {
+      "method": "fusion448_672_oas",
+      "shot": 8,
+      "categories": 6,
+      "mean_inference_ms": 216.9847372570075,
+      "mean_bank_ms": 53911.07011446729,
+      "max_inference_gpu_mib": 844.0302734375,
+      "max_build_gpu_mib": 2038.88916015625
+    }
+  ],
+  "configurations": [
+    {
+      "category": "candle",
+      "shot": 1,
+      "seed": 0,
+      "method": "template",
+      "backend": "cpu",
+      "references": [
+        "candle/train/good/0023.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 68.15624702721834
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 55.38045894354582
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 55.74518721550703
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 68.13497608527541
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 51.77142517641187
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 63.83107230067253
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 52.35185008496046
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 62.16566218063235
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 51.51731474325061
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 63.39131295681
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 50.803139340132475
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 63.443440943956375
+        }
+      ],
+      "mean_ms": 58.89100724986444,
+      "bank_ms": 139.4467931240797,
+      "build_peak_gpu_mib": null,
+      "inference_peak_gpu_mib": null,
+      "gpu_before": "24276, 0",
+      "gpu_after": "24276, 0"
+    },
+    {
+      "category": "candle",
+      "shot": 1,
+      "seed": 0,
+      "method": "part2_448",
+      "backend": "cuda:0",
+      "references": [
+        "candle/train/good/0023.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 71.40559703111649
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 68.21015384048223
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 70.82439074292779
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 68.36348213255405
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 70.75174385681748
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 68.19311110302806
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 72.56725803017616
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 67.36084166914225
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 69.73454728722572
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 68.4195188805461
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 70.54069684818387
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 71.1459182202816
+        }
+      ],
+      "mean_ms": 69.79310497020681,
+      "bank_ms": 769.5512748323381,
+      "build_peak_gpu_mib": 119.42333984375,
+      "inference_peak_gpu_mib": 127.57568359375,
+      "gpu_before": "47809, 0",
+      "gpu_after": "47589, 12"
+    },
+    {
+      "category": "candle",
+      "shot": 1,
+      "seed": 0,
+      "method": "scale672",
+      "backend": "cuda:0",
+      "references": [
+        "candle/train/good/0023.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 107.1640900336206
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 108.79529500380158
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 107.56053682416677
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 106.78592696785927
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 107.01658204197884
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 106.20226711034775
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 106.53822124004364
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 105.7616570033133
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 109.7217807546258
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 106.79928259924054
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 108.56772493571043
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 109.07879890874028
+        }
+      ],
+      "mean_ms": 107.49934695195407,
+      "bank_ms": 1153.6191808991134,
+      "build_peak_gpu_mib": 153.27783203125,
+      "inference_peak_gpu_mib": 194.630859375,
+      "gpu_before": "47733, 12",
+      "gpu_after": "47453, 23"
+    },
+    {
+      "category": "candle",
+      "shot": 1,
+      "seed": 0,
+      "method": "fusion448_672",
+      "backend": "cuda:0",
+      "references": [
+        "candle/train/good/0023.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 165.54093221202493
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 161.674743052572
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 166.30460089072585
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 162.6823740079999
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 164.26617931574583
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 162.9007956944406
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 165.14713037759066
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 162.35681902617216
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 162.87903394550085
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 163.78392884507775
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 165.9393929876387
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 163.67253102362156
+        }
+      ],
+      "mean_ms": 163.92903844825923,
+      "bank_ms": 2005.9984792023897,
+      "build_peak_gpu_mib": 210.27783203125,
+      "inference_peak_gpu_mib": 224.76416015625,
+      "gpu_before": "47733, 23",
+      "gpu_after": "47429, 35"
+    },
+    {
+      "category": "candle",
+      "shot": 1,
+      "seed": 0,
+      "method": "fusion448_672_oas",
+      "backend": "cuda:0",
+      "references": [
+        "candle/train/good/0023.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 190.7800412736833
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 189.16628835722804
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 189.0374948270619
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 192.3928209580481
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 189.12727385759354
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 189.97299810871482
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 188.2248637266457
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 191.3741989992559
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 189.29429911077023
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 191.99629174545407
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 187.67030676826835
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 188.6283033527434
+        }
+      ],
+      "mean_ms": 189.80543175712228,
+      "bank_ms": 6865.56150065735,
+      "build_peak_gpu_mib": 268.85400390625,
+      "inference_peak_gpu_mib": 224.76416015625,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47405, 3"
+    },
+    {
+      "category": "candle",
+      "shot": 8,
+      "seed": 0,
+      "method": "part2_448",
+      "backend": "cuda:0",
+      "references": [
+        "candle/train/good/0023.JPG",
+        "candle/train/good/0025.JPG",
+        "candle/train/good/0028.JPG",
+        "candle/train/good/0029.JPG",
+        "candle/train/good/0030.JPG",
+        "candle/train/good/0031.JPG",
+        "candle/train/good/0032.JPG",
+        "candle/train/good/0033.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 70.9921051748097
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 70.75804192572832
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 71.26254308968782
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 71.359405759722
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 70.37978991866112
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 71.73922285437584
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 70.36093389615417
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 70.94424311071634
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 71.27628987655044
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 71.60924607887864
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 70.4863821156323
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 70.92995615676045
+        }
+      ],
+      "mean_ms": 71.00817999647309,
+      "bank_ms": 5004.137095995247,
+      "build_peak_gpu_mib": 305.47509765625,
+      "inference_peak_gpu_mib": 234.73681640625,
+      "gpu_before": "47733, 3",
+      "gpu_after": "47409, 23"
+    },
+    {
+      "category": "candle",
+      "shot": 8,
+      "seed": 0,
+      "method": "scale672",
+      "backend": "cuda:0",
+      "references": [
+        "candle/train/good/0023.JPG",
+        "candle/train/good/0025.JPG",
+        "candle/train/good/0028.JPG",
+        "candle/train/good/0029.JPG",
+        "candle/train/good/0030.JPG",
+        "candle/train/good/0031.JPG",
+        "candle/train/good/0032.JPG",
+        "candle/train/good/0033.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 123.22840699926019
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 124.20944590121508
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 123.47245728597045
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 122.06356087699533
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 118.76029381528497
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 120.5272451043129
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 121.40812491998076
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 121.43782107159495
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 121.07998691499233
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 124.05577581375837
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 121.17294128984213
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 127.81389057636261
+        }
+      ],
+      "mean_ms": 122.43582921413083,
+      "bank_ms": 11196.544084697962,
+      "build_peak_gpu_mib": 561.81103515625,
+      "inference_peak_gpu_mib": 399.1640625,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47117, 40"
+    },
+    {
+      "category": "candle",
+      "shot": 8,
+      "seed": 0,
+      "method": "fusion448_672",
+      "backend": "cuda:0",
+      "references": [
+        "candle/train/good/0023.JPG",
+        "candle/train/good/0025.JPG",
+        "candle/train/good/0028.JPG",
+        "candle/train/good/0029.JPG",
+        "candle/train/good/0030.JPG",
+        "candle/train/good/0031.JPG",
+        "candle/train/good/0032.JPG",
+        "candle/train/good/0033.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 188.58431605622172
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 191.82221964001656
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 186.16788228973746
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 188.12943901866674
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 186.34412437677383
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 189.76131360977888
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 187.19093967229128
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 189.1004592180252
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 188.8015572912991
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 187.79163202270865
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 195.30534697696567
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 185.82035694271326
+        }
+      ],
+      "mean_ms": 188.7349655929332,
+      "bank_ms": 18740.279543213546,
+      "build_peak_gpu_mib": 1029.81103515625,
+      "inference_peak_gpu_mib": 634.79736328125,
+      "gpu_before": "47733, 24",
+      "gpu_after": "46649, 23"
+    },
+    {
+      "category": "candle",
+      "shot": 8,
+      "seed": 0,
+      "method": "fusion448_672_oas",
+      "backend": "cuda:0",
+      "references": [
+        "candle/train/good/0023.JPG",
+        "candle/train/good/0025.JPG",
+        "candle/train/good/0028.JPG",
+        "candle/train/good/0029.JPG",
+        "candle/train/good/0030.JPG",
+        "candle/train/good/0031.JPG",
+        "candle/train/good/0032.JPG",
+        "candle/train/good/0033.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 209.33290477842093
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 215.19670961424708
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 208.7126960977912
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 213.0421600304544
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 204.67157615348697
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 206.9041389040649
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 207.69247086718678
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 206.57181087881327
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 208.26422795653343
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 208.63424893468618
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 208.76650977879763
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 206.06423588469625
+        }
+      ],
+      "mean_ms": 208.65447415659824,
+      "bank_ms": 49509.63597884402,
+      "build_peak_gpu_mib": 1498.42041015625,
+      "inference_peak_gpu_mib": 634.79736328125,
+      "gpu_before": "47733, 0",
+      "gpu_after": "46181, 27"
+    },
+    {
+      "category": "candle",
+      "shot": 8,
+      "seed": 0,
+      "method": "template",
+      "backend": "cpu",
+      "references": [
+        "candle/train/good/0023.JPG",
+        "candle/train/good/0025.JPG",
+        "candle/train/good/0028.JPG",
+        "candle/train/good/0029.JPG",
+        "candle/train/good/0030.JPG",
+        "candle/train/good/0031.JPG",
+        "candle/train/good/0032.JPG",
+        "candle/train/good/0033.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 55.49629172310233
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 56.15497613325715
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 56.87264306470752
+        },
+        {
+          "repeat": 0,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 56.31342902779579
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 56.01793387904763
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 56.31521390751004
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 57.08270613104105
+        },
+        {
+          "repeat": 1,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 56.063579861074686
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0011.JPG",
+          "inference_ms": 56.298501789569855
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/good/0013.JPG",
+          "inference_ms": 56.013694033026695
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/000.JPG",
+          "inference_ms": 56.65179900825024
+        },
+        {
+          "repeat": 2,
+          "image_path": "candle/test/bad/001.JPG",
+          "inference_ms": 56.89927376806736
+        }
+      ],
+      "mean_ms": 56.34833686053753,
+      "bank_ms": 309.99418068677187,
+      "build_peak_gpu_mib": null,
+      "inference_peak_gpu_mib": null,
+      "gpu_before": "47733, 23",
+      "gpu_after": "47733, 0"
+    },
+    {
+      "category": "capsules",
+      "shot": 1,
+      "seed": 0,
+      "method": "scale672",
+      "backend": "cuda:0",
+      "references": [
+        "capsules/train/good/023.JPG"
+      ],
+      "order": [
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 173.91223879531026
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 160.9679851680994
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 160.0490096025169
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 154.45861220359802
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 155.7758692651987
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 159.82890874147415
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 142.01774401590228
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 141.3309909403324
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 140.45746624469757
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 140.79373190179467
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 142.8900700993836
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 141.66652504354715
+        }
+      ],
+      "mean_ms": 151.17909600182125,
+      "bank_ms": 1257.8218718990684,
+      "build_peak_gpu_mib": 174.30712890625,
+      "inference_peak_gpu_mib": 233.509765625,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47257, 31"
+    },
+    {
+      "category": "capsules",
+      "shot": 1,
+      "seed": 0,
+      "method": "fusion448_672",
+      "backend": "cuda:0",
+      "references": [
+        "capsules/train/good/023.JPG"
+      ],
+      "order": [
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 210.55018296465278
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 211.65785612538457
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 209.96979670599103
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 211.51988906785846
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 213.05007301270962
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 215.250751003623
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 215.69505287334323
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 212.784084957093
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 213.8553960248828
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 211.50666195899248
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 213.78568233922124
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 210.98797721788287
+        }
+      ],
+      "mean_ms": 212.5511170209696,
+      "bank_ms": 1884.670008905232,
+      "build_peak_gpu_mib": 257.30712890625,
+      "inference_peak_gpu_mib": 277.2919921875,
+      "gpu_before": "47733, 31",
+      "gpu_after": "47275, 6"
+    },
+    {
+      "category": "capsules",
+      "shot": 1,
+      "seed": 0,
+      "method": "fusion448_672_oas",
+      "backend": "cuda:0",
+      "references": [
+        "capsules/train/good/023.JPG"
+      ],
+      "order": [
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 261.34038157761097
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 259.77342668920755
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 260.75987983494997
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 255.78574184328318
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 262.9688670858741
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 250.17282692715526
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 256.5570711158216
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 250.3772359341383
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 252.39433022215962
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 246.83912424370646
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 256.97264401242137
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 255.3124180994928
+        }
+      ],
+      "mean_ms": 255.77116229881844,
+      "bank_ms": 4332.323472946882,
+      "build_peak_gpu_mib": 339.41259765625,
+      "inference_peak_gpu_mib": 277.2919921875,
+      "gpu_before": "47733, 6",
+      "gpu_after": "47291, 33"
+    },
+    {
+      "category": "capsules",
+      "shot": 1,
+      "seed": 0,
+      "method": "template",
+      "backend": "cpu",
+      "references": [
+        "capsules/train/good/023.JPG"
+      ],
+      "order": [
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 60.33843429759145
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 61.17095984518528
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 62.03579669818282
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 61.40482798218727
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 60.19133189693093
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 61.30989594385028
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 61.75119103863835
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 61.92026613280177
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 60.618541203439236
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 61.09520420432091
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 61.723827850073576
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 61.21073616668582
+        }
+      ],
+      "mean_ms": 61.23091777165731,
+      "bank_ms": 43.66536717861891,
+      "build_peak_gpu_mib": null,
+      "inference_peak_gpu_mib": null,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47733, 0"
+    },
+    {
+      "category": "capsules",
+      "shot": 1,
+      "seed": 0,
+      "method": "part2_448",
+      "backend": "cuda:0",
+      "references": [
+        "capsules/train/good/023.JPG"
+      ],
+      "order": [
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 85.14479594305158
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 82.72311789914966
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 83.91853794455528
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 84.05214408412576
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 85.0455379113555
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 83.61645694822073
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 82.65187591314316
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 84.1281246393919
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 85.42070118710399
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 84.77581525221467
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 85.06490010768175
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 84.90158710628748
+        }
+      ],
+      "mean_ms": 84.28696624469012,
+      "bank_ms": 723.5239609144628,
+      "build_peak_gpu_mib": 129.24853515625,
+      "inference_peak_gpu_mib": 149.5537109375,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47531, 14"
+    },
+    {
+      "category": "capsules",
+      "shot": 8,
+      "seed": 0,
+      "method": "fusion448_672",
+      "backend": "cuda:0",
+      "references": [
+        "capsules/train/good/023.JPG",
+        "capsules/train/good/025.JPG",
+        "capsules/train/good/028.JPG",
+        "capsules/train/good/029.JPG",
+        "capsules/train/good/030.JPG",
+        "capsules/train/good/031.JPG",
+        "capsules/train/good/032.JPG",
+        "capsules/train/good/033.JPG"
+      ],
+      "order": [
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 243.01450327038765
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 246.51154596358538
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 247.88788193836808
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 245.7079072482884
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 247.42225697264075
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 246.65645230561495
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 245.28673011809587
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 249.11787314340472
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 248.36056120693684
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 246.81280832737684
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 244.9583886191249
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 244.94634615257382
+        }
+      ],
+      "mean_ms": 246.39027127219984,
+      "bank_ms": 23254.90725506097,
+      "build_peak_gpu_mib": 1390.04541015625,
+      "inference_peak_gpu_mib": 844.0302734375,
+      "gpu_before": "47733, 1",
+      "gpu_after": "46241, 24"
+    },
+    {
+      "category": "capsules",
+      "shot": 8,
+      "seed": 0,
+      "method": "fusion448_672_oas",
+      "backend": "cuda:0",
+      "references": [
+        "capsules/train/good/023.JPG",
+        "capsules/train/good/025.JPG",
+        "capsules/train/good/028.JPG",
+        "capsules/train/good/029.JPG",
+        "capsules/train/good/030.JPG",
+        "capsules/train/good/031.JPG",
+        "capsules/train/good/032.JPG",
+        "capsules/train/good/033.JPG"
+      ],
+      "order": [
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 281.38828789815307
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 278.8957878947258
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 285.04092898219824
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 278.96338794380426
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 281.014297157526
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 275.7163126952946
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 286.3485259003937
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 277.43105590343475
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 283.4556270390749
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 282.8714298084378
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 286.4650646224618
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 280.5703650228679
+        }
+      ],
+      "mean_ms": 281.5134225723644,
+      "bank_ms": 64531.85143182054,
+      "build_peak_gpu_mib": 2038.88916015625,
+      "inference_peak_gpu_mib": 844.0302734375,
+      "gpu_before": "47733, 0",
+      "gpu_after": "45593, 43"
+    },
+    {
+      "category": "capsules",
+      "shot": 8,
+      "seed": 0,
+      "method": "template",
+      "backend": "cpu",
+      "references": [
+        "capsules/train/good/023.JPG",
+        "capsules/train/good/025.JPG",
+        "capsules/train/good/028.JPG",
+        "capsules/train/good/029.JPG",
+        "capsules/train/good/030.JPG",
+        "capsules/train/good/031.JPG",
+        "capsules/train/good/032.JPG",
+        "capsules/train/good/033.JPG"
+      ],
+      "order": [
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 67.00855121016502
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 70.59431914240122
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 68.50984785705805
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 68.77033598721027
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 66.11346220597625
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 70.25861693546176
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 69.16945474222302
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 68.61436506733298
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 66.67494028806686
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 70.50322322174907
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 68.17128788679838
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 68.0175838060677
+        }
+      ],
+      "mean_ms": 68.53383236254255,
+      "bank_ms": 337.72020787000656,
+      "build_peak_gpu_mib": null,
+      "inference_peak_gpu_mib": null,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47733, 0"
+    },
+    {
+      "category": "capsules",
+      "shot": 8,
+      "seed": 0,
+      "method": "part2_448",
+      "backend": "cuda:0",
+      "references": [
+        "capsules/train/good/023.JPG",
+        "capsules/train/good/025.JPG",
+        "capsules/train/good/028.JPG",
+        "capsules/train/good/029.JPG",
+        "capsules/train/good/030.JPG",
+        "capsules/train/good/031.JPG",
+        "capsules/train/good/032.JPG",
+        "capsules/train/good/033.JPG"
+      ],
+      "order": [
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 89.2776120454073
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 93.44630083069205
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 89.26377398893237
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 93.09228602796793
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 88.89577211812139
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 90.93068819493055
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 91.72225976362824
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 89.46058200672269
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 88.18802889436483
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 88.24492525309324
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 90.22775199264288
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 90.22789308801293
+        }
+      ],
+      "mean_ms": 90.2481561837097,
+      "bank_ms": 6029.614151921123,
+      "build_peak_gpu_mib": 381.57666015625,
+      "inference_peak_gpu_mib": 288.1630859375,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47313, 20"
+    },
+    {
+      "category": "capsules",
+      "shot": 8,
+      "seed": 0,
+      "method": "scale672",
+      "backend": "cuda:0",
+      "references": [
+        "capsules/train/good/023.JPG",
+        "capsules/train/good/025.JPG",
+        "capsules/train/good/028.JPG",
+        "capsules/train/good/029.JPG",
+        "capsules/train/good/030.JPG",
+        "capsules/train/good/031.JPG",
+        "capsules/train/good/032.JPG",
+        "capsules/train/good/033.JPG"
+      ],
+      "order": [
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 197.56094412878156
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 199.39919095486403
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 198.88838892802596
+        },
+        {
+          "repeat": 0,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 196.80218771100044
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 198.653990868479
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 199.14762396365404
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 196.97467610239983
+        },
+        {
+          "repeat": 1,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 197.14119704440236
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/011.JPG",
+          "inference_ms": 199.55206802114844
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/good/013.JPG",
+          "inference_ms": 195.5819008871913
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/000.JPG",
+          "inference_ms": 200.41174814105034
+        },
+        {
+          "repeat": 2,
+          "image_path": "capsules/test/bad/001.JPG",
+          "inference_ms": 199.20711871236563
+        }
+      ],
+      "mean_ms": 198.27675295528024,
+      "bank_ms": 12995.552755892277,
+      "build_peak_gpu_mib": 742.04541015625,
+      "inference_peak_gpu_mib": 517.748046875,
+      "gpu_before": "47733, 0",
+      "gpu_after": "46889, 25"
+    },
+    {
+      "category": "cashew",
+      "shot": 1,
+      "seed": 0,
+      "method": "fusion448_672_oas",
+      "backend": "cuda:0",
+      "references": [
+        "cashew/train/good/024.JPG"
+      ],
+      "order": [
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 199.50229115784168
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 196.79086795076728
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 199.18223517015576
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 199.76326078176498
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 196.07022544369102
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 188.7707058340311
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 193.77375300973654
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 192.10754986852407
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 191.4883847348392
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 194.0703820437193
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 193.77391412854195
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 193.42896668240428
+        }
+      ],
+      "mean_ms": 194.89354473383477,
+      "bank_ms": 2865.3198652900755,
+      "build_peak_gpu_mib": 268.85400390625,
+      "inference_peak_gpu_mib": 197.611328125,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47405, 2"
+    },
+    {
+      "category": "cashew",
+      "shot": 1,
+      "seed": 0,
+      "method": "template",
+      "backend": "cpu",
+      "references": [
+        "cashew/train/good/024.JPG"
+      ],
+      "order": [
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 52.990085911005735
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 54.26646210253239
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 55.85639690980315
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 55.614474695175886
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 53.64450579509139
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 53.915641736239195
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 55.56015996262431
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 54.860662668943405
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 52.209905814379454
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 53.104201797395945
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 55.32329576089978
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 54.85127726569772
+        }
+      ],
+      "mean_ms": 54.3497558683157,
+      "bank_ms": 43.1791883893311,
+      "build_peak_gpu_mib": null,
+      "inference_peak_gpu_mib": null,
+      "gpu_before": "47733, 2",
+      "gpu_after": "47733, 0"
+    },
+    {
+      "category": "cashew",
+      "shot": 1,
+      "seed": 0,
+      "method": "part2_448",
+      "backend": "cuda:0",
+      "references": [
+        "cashew/train/good/024.JPG"
+      ],
+      "order": [
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 70.85769902914762
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 71.60791009664536
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 72.59864918887615
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 72.69470300525427
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 71.88775204122066
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 71.57496502622962
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 77.12623523548245
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 92.1315117739141
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 93.6279478482902
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 109.12749776616693
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 114.55151718109846
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 109.30846305564046
+        }
+      ],
+      "mean_ms": 85.59123760399719,
+      "bank_ms": 634.7720781341195,
+      "build_peak_gpu_mib": 118.73486328125,
+      "inference_peak_gpu_mib": 125.99658203125,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47607, 13"
+    },
+    {
+      "category": "cashew",
+      "shot": 1,
+      "seed": 0,
+      "method": "scale672",
+      "backend": "cuda:0",
+      "references": [
+        "cashew/train/good/024.JPG"
+      ],
+      "order": [
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 116.74182210117579
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 120.2728389762342
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 116.07856815680861
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 124.74885769188404
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 117.94925713911653
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 121.28780595958233
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 120.43094029650092
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 121.69380486011505
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 117.57950717583299
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 121.99399806559086
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 122.65982897952199
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 120.79050205647945
+        }
+      ],
+      "mean_ms": 120.1856442882369,
+      "bank_ms": 1028.1002270057797,
+      "build_peak_gpu_mib": 153.27783203125,
+      "inference_peak_gpu_mib": 169.111328125,
+      "gpu_before": "47733, 12",
+      "gpu_after": "47503, 18"
+    },
+    {
+      "category": "cashew",
+      "shot": 1,
+      "seed": 0,
+      "method": "fusion448_672",
+      "backend": "cuda:0",
+      "references": [
+        "cashew/train/good/024.JPG"
+      ],
+      "order": [
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 189.32530283927917
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 179.19138399884105
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 186.6559819318354
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 185.93840301036835
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 193.50474467501044
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 181.27980455756187
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 183.5135631263256
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 180.44173438102007
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 138.0467126145959
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 136.6665419191122
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 137.6390173099935
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 130.2069411613047
+        }
+      ],
+      "mean_ms": 168.53417762710401,
+      "bank_ms": 1631.8244421854615,
+      "build_peak_gpu_mib": 210.27783203125,
+      "inference_peak_gpu_mib": 197.611328125,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47465, 27"
+    },
+    {
+      "category": "cashew",
+      "shot": 8,
+      "seed": 0,
+      "method": "template",
+      "backend": "cpu",
+      "references": [
+        "cashew/train/good/024.JPG",
+        "cashew/train/good/025.JPG",
+        "cashew/train/good/026.JPG",
+        "cashew/train/good/027.JPG",
+        "cashew/train/good/028.JPG",
+        "cashew/train/good/029.JPG",
+        "cashew/train/good/030.JPG",
+        "cashew/train/good/031.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 39.33885972946882
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 39.18477473780513
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 41.20601015165448
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 39.76355912163854
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 39.296505972743034
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 39.72374089062214
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 40.678292978554964
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 39.74301787093282
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 39.33505993336439
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 39.82656681910157
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 40.867092087864876
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 39.95113493874669
+        }
+      ],
+      "mean_ms": 39.90955126937479,
+      "bank_ms": 286.97347920387983,
+      "build_peak_gpu_mib": null,
+      "inference_peak_gpu_mib": null,
+      "gpu_before": "47733, 27",
+      "gpu_after": "47733, 0"
+    },
+    {
+      "category": "cashew",
+      "shot": 8,
+      "seed": 0,
+      "method": "part2_448",
+      "backend": "cuda:0",
+      "references": [
+        "cashew/train/good/024.JPG",
+        "cashew/train/good/025.JPG",
+        "cashew/train/good/026.JPG",
+        "cashew/train/good/027.JPG",
+        "cashew/train/good/028.JPG",
+        "cashew/train/good/029.JPG",
+        "cashew/train/good/030.JPG",
+        "cashew/train/good/031.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 73.07577366009355
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 72.1683232113719
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 72.92925380170345
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 73.63780494779348
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 71.36998977512121
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 72.46436923742294
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 71.97549473494291
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 73.14977515488863
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 71.42211124300957
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 71.22769998386502
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 73.17654509097338
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 72.56479607895017
+        }
+      ],
+      "mean_ms": 72.43016141001135,
+      "bank_ms": 4944.281314034015,
+      "build_peak_gpu_mib": 297.46728515625,
+      "inference_peak_gpu_mib": 215.93408203125,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47417, 16"
+    },
+    {
+      "category": "cashew",
+      "shot": 8,
+      "seed": 0,
+      "method": "scale672",
+      "backend": "cuda:0",
+      "references": [
+        "cashew/train/good/024.JPG",
+        "cashew/train/good/025.JPG",
+        "cashew/train/good/026.JPG",
+        "cashew/train/good/027.JPG",
+        "cashew/train/good/028.JPG",
+        "cashew/train/good/029.JPG",
+        "cashew/train/good/030.JPG",
+        "cashew/train/good/031.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 94.87657295539975
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 94.52669508755207
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 93.75376999378204
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 94.0678883343935
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 97.01924491673708
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 93.37846376001835
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 93.10728777199984
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 95.48597177490592
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 94.91536533460021
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 93.49082875996828
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 93.81769225001335
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 95.5909420736134
+        }
+      ],
+      "mean_ms": 94.50256025108199,
+      "bank_ms": 8896.031264681369,
+      "build_peak_gpu_mib": 561.81103515625,
+      "inference_peak_gpu_mib": 373.64453125,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47117, 34"
+    },
+    {
+      "category": "cashew",
+      "shot": 8,
+      "seed": 0,
+      "method": "fusion448_672",
+      "backend": "cuda:0",
+      "references": [
+        "cashew/train/good/024.JPG",
+        "cashew/train/good/025.JPG",
+        "cashew/train/good/026.JPG",
+        "cashew/train/good/027.JPG",
+        "cashew/train/good/028.JPG",
+        "cashew/train/good/029.JPG",
+        "cashew/train/good/030.JPG",
+        "cashew/train/good/031.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 176.96893401443958
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 179.22171484678984
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 174.79219334200025
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 176.7553873360157
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 176.3313370756805
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 177.2091598249972
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 174.67726906761527
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 174.89969404414296
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 174.82605203986168
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 174.94515981525183
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 173.6973817460239
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 175.40360009297729
+        }
+      ],
+      "mean_ms": 175.81065693714967,
+      "bank_ms": 13166.639155242592,
+      "build_peak_gpu_mib": 1029.81103515625,
+      "inference_peak_gpu_mib": 607.64453125,
+      "gpu_before": "47733, 0",
+      "gpu_after": "46649, 13"
+    },
+    {
+      "category": "cashew",
+      "shot": 8,
+      "seed": 0,
+      "method": "fusion448_672_oas",
+      "backend": "cuda:0",
+      "references": [
+        "cashew/train/good/024.JPG",
+        "cashew/train/good/025.JPG",
+        "cashew/train/good/026.JPG",
+        "cashew/train/good/027.JPG",
+        "cashew/train/good/028.JPG",
+        "cashew/train/good/029.JPG",
+        "cashew/train/good/030.JPG",
+        "cashew/train/good/031.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 155.4143698886037
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 153.81741896271706
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 155.27541423216462
+        },
+        {
+          "repeat": 0,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 153.31211499869823
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 156.29759011790156
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 153.49981421604753
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 151.8963212147355
+        },
+        {
+          "repeat": 1,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 152.35596196725965
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/006.JPG",
+          "inference_ms": 159.93533190339804
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/good/012.JPG",
+          "inference_ms": 153.40230334550142
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/000.JPG",
+          "inference_ms": 154.0227341465652
+        },
+        {
+          "repeat": 2,
+          "image_path": "cashew/test/bad/001.JPG",
+          "inference_ms": 152.6054861024022
+        }
+      ],
+      "mean_ms": 154.31957175799957,
+      "bank_ms": 37750.46112202108,
+      "build_peak_gpu_mib": 1498.42041015625,
+      "inference_peak_gpu_mib": 607.64453125,
+      "gpu_before": "47733, 0",
+      "gpu_after": "46181, 41"
+    },
+    {
+      "category": "chewinggum",
+      "shot": 1,
+      "seed": 0,
+      "method": "part2_448",
+      "backend": "cuda:0",
+      "references": [
+        "chewinggum/train/good/023.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 59.01878233999014
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 56.91701313480735
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 84.6218029037118
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 77.18331413343549
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 58.99383686482906
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 59.181803837418556
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 60.86774216964841
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 61.06746196746826
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 59.073134791105986
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 60.33133156597614
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 58.70341183617711
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 58.924532029777765
+        }
+      ],
+      "mean_ms": 62.907013964528836,
+      "bank_ms": 491.0588078200817,
+      "build_peak_gpu_mib": 121.73876953125,
+      "inference_peak_gpu_mib": 129.826171875,
+      "gpu_before": "47733, 35",
+      "gpu_after": "47605, 13"
+    },
+    {
+      "category": "chewinggum",
+      "shot": 1,
+      "seed": 0,
+      "method": "scale672",
+      "backend": "cuda:0",
+      "references": [
+        "chewinggum/train/good/023.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 101.99689492583275
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 102.34437743201852
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 103.82133908569813
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 101.69348772615194
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 102.58841142058372
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 102.1538320928812
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 101.47493984550238
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 101.35598201304674
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 103.45591977238655
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 137.16863188892603
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 116.24254798516631
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 103.33390766754746
+        }
+      ],
+      "mean_ms": 106.46918932131182,
+      "bank_ms": 981.9437288679183,
+      "build_peak_gpu_mib": 157.41015625,
+      "inference_peak_gpu_mib": 180.24755859375,
+      "gpu_before": "47733, 13",
+      "gpu_after": "47487, 29"
+    },
+    {
+      "category": "chewinggum",
+      "shot": 1,
+      "seed": 0,
+      "method": "fusion448_672",
+      "backend": "cuda:0",
+      "references": [
+        "chewinggum/train/good/023.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 152.10605785250664
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 156.09272569417953
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 151.75056783482432
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 155.41660599410534
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 221.33152233436704
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 227.91548306122422
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 176.83567199856043
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 165.48048565164208
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 173.6066029407084
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 203.83369317278266
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 200.18761279061437
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 193.0201011709869
+        }
+      ],
+      "mean_ms": 181.4647608747085,
+      "bank_ms": 1427.6114939711988,
+      "build_peak_gpu_mib": 221.53515625,
+      "inference_peak_gpu_mib": 213.37744140625,
+      "gpu_before": "47733, 29",
+      "gpu_after": "47451, 22"
+    },
+    {
+      "category": "chewinggum",
+      "shot": 1,
+      "seed": 0,
+      "method": "fusion448_672_oas",
+      "backend": "cuda:0",
+      "references": [
+        "chewinggum/train/good/023.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 194.45775588974357
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 190.39498502388597
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 192.56663834676147
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 191.23307010158896
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 193.58954997733235
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 191.06106692925096
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 193.2022818364203
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 192.5824205391109
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 195.9750480018556
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 192.9332879371941
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 193.80289874970913
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 191.10196875408292
+        }
+      ],
+      "mean_ms": 192.74174767391136,
+      "bank_ms": 2896.5967278927565,
+      "build_peak_gpu_mib": 285.74365234375,
+      "inference_peak_gpu_mib": 213.37744140625,
+      "gpu_before": "47733, 22",
+      "gpu_after": "47385, 9"
+    },
+    {
+      "category": "chewinggum",
+      "shot": 1,
+      "seed": 0,
+      "method": "template",
+      "backend": "cpu",
+      "references": [
+        "chewinggum/train/good/023.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 50.433412194252014
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 50.908745266497135
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 51.264062989503145
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 51.06969177722931
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 50.684940069913864
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 51.02139012888074
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 51.48090561851859
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 50.731007009744644
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 50.859352108091116
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 50.623142160475254
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 51.768902223557234
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 50.99774478003383
+        }
+      ],
+      "mean_ms": 50.98694136055807,
+      "bank_ms": 39.3128995783627,
+      "build_peak_gpu_mib": null,
+      "inference_peak_gpu_mib": null,
+      "gpu_before": "47733, 9",
+      "gpu_after": "47733, 0"
+    },
+    {
+      "category": "chewinggum",
+      "shot": 8,
+      "seed": 0,
+      "method": "scale672",
+      "backend": "cuda:0",
+      "references": [
+        "chewinggum/train/good/023.JPG",
+        "chewinggum/train/good/024.JPG",
+        "chewinggum/train/good/025.JPG",
+        "chewinggum/train/good/026.JPG",
+        "chewinggum/train/good/027.JPG",
+        "chewinggum/train/good/028.JPG",
+        "chewinggum/train/good/029.JPG",
+        "chewinggum/train/good/030.JPG"
+      ],
+      "order": [
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 124.65017195791006
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 124.00887114927173
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 126.02844415232539
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 123.459342867136
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 124.94402565062046
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 123.37576178833842
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 124.71227580681443
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 123.72533790767193
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 126.70941697433591
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 124.86998504027724
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 125.91167679056525
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 123.62094689160585
+        }
+      ],
+      "mean_ms": 124.66802141473939,
+      "bank_ms": 10180.304168257862,
+      "build_peak_gpu_mib": 606.86962890625,
+      "inference_peak_gpu_mib": 405.26953125,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47067, 36"
+    },
+    {
+      "category": "chewinggum",
+      "shot": 8,
+      "seed": 0,
+      "method": "fusion448_672",
+      "backend": "cuda:0",
+      "references": [
+        "chewinggum/train/good/023.JPG",
+        "chewinggum/train/good/024.JPG",
+        "chewinggum/train/good/025.JPG",
+        "chewinggum/train/good/026.JPG",
+        "chewinggum/train/good/027.JPG",
+        "chewinggum/train/good/028.JPG",
+        "chewinggum/train/good/029.JPG",
+        "chewinggum/train/good/030.JPG"
+      ],
+      "order": [
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 183.96466923877597
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 190.14194188639522
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 186.9184928946197
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 186.6780649870634
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 189.4035479053855
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 188.97185707464814
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 192.42747407406569
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 189.5882929675281
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 189.47823392227292
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 187.33369698747993
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 188.682712148875
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 187.92354594916105
+        }
+      ],
+      "mean_ms": 188.45937750302255,
+      "bank_ms": 18313.561998773366,
+      "build_peak_gpu_mib": 1121.86962890625,
+      "inference_peak_gpu_mib": 663.8369140625,
+      "gpu_before": "47733, 13",
+      "gpu_after": "46555, 18"
+    },
+    {
+      "category": "chewinggum",
+      "shot": 8,
+      "seed": 0,
+      "method": "fusion448_672_oas",
+      "backend": "cuda:0",
+      "references": [
+        "chewinggum/train/good/023.JPG",
+        "chewinggum/train/good/024.JPG",
+        "chewinggum/train/good/025.JPG",
+        "chewinggum/train/good/026.JPG",
+        "chewinggum/train/good/027.JPG",
+        "chewinggum/train/good/028.JPG",
+        "chewinggum/train/good/029.JPG",
+        "chewinggum/train/good/030.JPG"
+      ],
+      "order": [
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 206.7267899401486
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 211.65835997089744
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 210.3593610227108
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 208.61437218263745
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 209.06718308106065
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 211.31393080577254
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 210.737484972924
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 206.5370730124414
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 211.99861681088805
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 211.35122701525688
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 205.66176809370518
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 209.6538431942463
+        }
+      ],
+      "mean_ms": 209.4733341752241,
+      "bank_ms": 53660.40370380506,
+      "build_peak_gpu_mib": 1636.53759765625,
+      "inference_peak_gpu_mib": 663.8369140625,
+      "gpu_before": "47733, 27",
+      "gpu_after": "46041, 16"
+    },
+    {
+      "category": "chewinggum",
+      "shot": 8,
+      "seed": 0,
+      "method": "template",
+      "backend": "cpu",
+      "references": [
+        "chewinggum/train/good/023.JPG",
+        "chewinggum/train/good/024.JPG",
+        "chewinggum/train/good/025.JPG",
+        "chewinggum/train/good/026.JPG",
+        "chewinggum/train/good/027.JPG",
+        "chewinggum/train/good/028.JPG",
+        "chewinggum/train/good/029.JPG",
+        "chewinggum/train/good/030.JPG"
+      ],
+      "order": [
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 56.30421591922641
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 56.34796805679798
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 56.63813976570964
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 56.84088636189699
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 55.988054256886244
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 57.01338266953826
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 56.3944261521101
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 57.0376287214458
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 55.78562896698713
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 56.585850194096565
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 56.460530031472445
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 56.64513120427728
+        }
+      ],
+      "mean_ms": 56.5034868583704,
+      "bank_ms": 300.9545602835715,
+      "build_peak_gpu_mib": null,
+      "inference_peak_gpu_mib": null,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47733, 0"
+    },
+    {
+      "category": "chewinggum",
+      "shot": 8,
+      "seed": 0,
+      "method": "part2_448",
+      "backend": "cuda:0",
+      "references": [
+        "chewinggum/train/good/023.JPG",
+        "chewinggum/train/good/024.JPG",
+        "chewinggum/train/good/025.JPG",
+        "chewinggum/train/good/026.JPG",
+        "chewinggum/train/good/027.JPG",
+        "chewinggum/train/good/028.JPG",
+        "chewinggum/train/good/029.JPG",
+        "chewinggum/train/good/030.JPG"
+      ],
+      "order": [
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 71.76056411117315
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 71.98408711701632
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 73.78181489184499
+        },
+        {
+          "repeat": 0,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 72.70451774820685
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 72.78440007939935
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 71.59030996263027
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 72.62254180386662
+        },
+        {
+          "repeat": 1,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 71.29030069336295
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/006.JPG",
+          "inference_ms": 73.41903541237116
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/good/012.JPG",
+          "inference_ms": 73.05205706506968
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/000.JPG",
+          "inference_ms": 71.83559611439705
+        },
+        {
+          "repeat": 2,
+          "image_path": "chewinggum/test/bad/001.JPG",
+          "inference_ms": 73.01458483561873
+        }
+      ],
+      "mean_ms": 72.48665081957976,
+      "bank_ms": 5615.54708192125,
+      "build_peak_gpu_mib": 321.49853515625,
+      "inference_peak_gpu_mib": 234.82470703125,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47393, 27"
+    },
+    {
+      "category": "fryum",
+      "shot": 1,
+      "seed": 0,
+      "method": "fusion448_672",
+      "backend": "cuda:0",
+      "references": [
+        "fryum/train/good/024.JPG"
+      ],
+      "order": [
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 207.7996232546866
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 207.77598768472672
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 215.344350785017
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 207.4584299698472
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 205.73122892528772
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 206.76035294309258
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 207.34532456845045
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 205.01760998740792
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 210.81268740817904
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 205.76553884893656
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 207.28451618924737
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 210.90867975726724
+        }
+      ],
+      "mean_ms": 208.16702752684554,
+      "bank_ms": 1796.4028241112828,
+      "build_peak_gpu_mib": 257.30712890625,
+      "inference_peak_gpu_mib": 239.71826171875,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47373, 47"
+    },
+    {
+      "category": "fryum",
+      "shot": 1,
+      "seed": 0,
+      "method": "fusion448_672_oas",
+      "backend": "cuda:0",
+      "references": [
+        "fryum/train/good/024.JPG"
+      ],
+      "order": [
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 233.67359908297658
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 227.7774098329246
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 229.90598995238543
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 230.7466552592814
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 233.0178190022707
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 223.8286780193448
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 226.6093958169222
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 229.68844138085842
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 229.15640007704496
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 222.02662006020546
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 221.982816234231
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 222.34758595004678
+        }
+      ],
+      "mean_ms": 227.56345088904104,
+      "bank_ms": 3630.1839812658727,
+      "build_peak_gpu_mib": 339.41259765625,
+      "inference_peak_gpu_mib": 239.71826171875,
+      "gpu_before": "47733, 47",
+      "gpu_after": "47291, 3"
+    },
+    {
+      "category": "fryum",
+      "shot": 1,
+      "seed": 0,
+      "method": "template",
+      "backend": "cpu",
+      "references": [
+        "fryum/train/good/024.JPG"
+      ],
+      "order": [
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 59.41926594823599
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 57.82782379537821
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 59.15459292009473
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 59.41896606236696
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 59.47429034858942
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 58.10447921976447
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 59.40546886995435
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 59.634353034198284
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 59.6972331404686
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 58.74417396262288
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 59.059713035821915
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 60.05447218194604
+        }
+      ],
+      "mean_ms": 59.16623604328682,
+      "bank_ms": 42.95983724296093,
+      "build_peak_gpu_mib": null,
+      "inference_peak_gpu_mib": null,
+      "gpu_before": "47733, 3",
+      "gpu_after": "47733, 0"
+    },
+    {
+      "category": "fryum",
+      "shot": 1,
+      "seed": 0,
+      "method": "part2_448",
+      "backend": "cuda:0",
+      "references": [
+        "fryum/train/good/024.JPG"
+      ],
+      "order": [
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 76.97402872145176
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 77.6369571685791
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 76.5689192339778
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 76.9752818159759
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 78.4237808547914
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 77.2550618276
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 76.87829714268446
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 76.67591189965606
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 77.0197850652039
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 76.33484480902553
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 76.14493323490024
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 77.14728638529778
+        }
+      ],
+      "mean_ms": 77.00292401326199,
+      "bank_ms": 696.588926948607,
+      "build_peak_gpu_mib": 129.24853515625,
+      "inference_peak_gpu_mib": 139.4599609375,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47581, 14"
+    },
+    {
+      "category": "fryum",
+      "shot": 1,
+      "seed": 0,
+      "method": "scale672",
+      "backend": "cuda:0",
+      "references": [
+        "fryum/train/good/024.JPG"
+      ],
+      "order": [
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 142.99565879628062
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 144.58288392052054
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 149.14046600461006
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 148.54936534538865
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 139.3032679334283
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 141.63086423650384
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 135.87561389431357
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 140.3927430510521
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 135.48679696395993
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 137.2442147694528
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 138.57800792902708
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 135.93854382634163
+        }
+      ],
+      "mean_ms": 140.80986888923994,
+      "bank_ms": 1229.072798974812,
+      "build_peak_gpu_mib": 174.30712890625,
+      "inference_peak_gpu_mib": 197.2626953125,
+      "gpu_before": "47733, 14",
+      "gpu_after": "47391, 34"
+    },
+    {
+      "category": "fryum",
+      "shot": 8,
+      "seed": 0,
+      "method": "fusion448_672_oas",
+      "backend": "cuda:0",
+      "references": [
+        "fryum/train/good/024.JPG",
+        "fryum/train/good/025.JPG",
+        "fryum/train/good/026.JPG",
+        "fryum/train/good/027.JPG",
+        "fryum/train/good/028.JPG",
+        "fryum/train/good/029.JPG",
+        "fryum/train/good/030.JPG",
+        "fryum/train/good/031.JPG"
+      ],
+      "order": [
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 248.98606073111296
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 246.44683068618178
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 251.036137342453
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 250.84017496556044
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 248.2080110348761
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 248.64971777424216
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 247.76130868121982
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 250.83105359226465
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 251.20261823758483
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 246.02663610130548
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 250.96127577126026
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 250.77289808541536
+        }
+      ],
+      "mean_ms": 249.3102269169564,
+      "bank_ms": 68682.53178196028,
+      "build_peak_gpu_mib": 2038.88916015625,
+      "inference_peak_gpu_mib": 806.45654296875,
+      "gpu_before": "47733, 34",
+      "gpu_after": "45593, 47"
+    },
+    {
+      "category": "fryum",
+      "shot": 8,
+      "seed": 0,
+      "method": "template",
+      "backend": "cpu",
+      "references": [
+        "fryum/train/good/024.JPG",
+        "fryum/train/good/025.JPG",
+        "fryum/train/good/026.JPG",
+        "fryum/train/good/027.JPG",
+        "fryum/train/good/028.JPG",
+        "fryum/train/good/029.JPG",
+        "fryum/train/good/030.JPG",
+        "fryum/train/good/031.JPG"
+      ],
+      "order": [
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 64.69752732664347
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 65.37396088242531
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 67.14358692988753
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 65.99279399961233
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 64.7751553915441
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 65.34722819924355
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 66.28489680588245
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 65.37397997453809
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 63.280445989221334
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 64.7606048732996
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 65.54221780970693
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 65.14981389045715
+        }
+      ],
+      "mean_ms": 65.31018433937182,
+      "bank_ms": 327.0520861260593,
+      "build_peak_gpu_mib": null,
+      "inference_peak_gpu_mib": null,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47733, 0"
+    },
+    {
+      "category": "fryum",
+      "shot": 8,
+      "seed": 0,
+      "method": "part2_448",
+      "backend": "cuda:0",
+      "references": [
+        "fryum/train/good/024.JPG",
+        "fryum/train/good/025.JPG",
+        "fryum/train/good/026.JPG",
+        "fryum/train/good/027.JPG",
+        "fryum/train/good/028.JPG",
+        "fryum/train/good/029.JPG",
+        "fryum/train/good/030.JPG",
+        "fryum/train/good/031.JPG"
+      ],
+      "order": [
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 80.52314026281238
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 80.41165908798575
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 81.38743974268436
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 80.56798484176397
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 78.36222974583507
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 78.0197000131011
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 79.27242713049054
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 81.4164848998189
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 79.63851001113653
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 80.87601000443101
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 80.2140929736197
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 80.71781042963266
+        }
+      ],
+      "mean_ms": 80.11729076194267,
+      "bank_ms": 5701.48291811347,
+      "build_peak_gpu_mib": 381.57666015625,
+      "inference_peak_gpu_mib": 265.7880859375,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47313, 21"
+    },
+    {
+      "category": "fryum",
+      "shot": 8,
+      "seed": 0,
+      "method": "scale672",
+      "backend": "cuda:0",
+      "references": [
+        "fryum/train/good/024.JPG",
+        "fryum/train/good/025.JPG",
+        "fryum/train/good/026.JPG",
+        "fryum/train/good/027.JPG",
+        "fryum/train/good/028.JPG",
+        "fryum/train/good/029.JPG",
+        "fryum/train/good/030.JPG",
+        "fryum/train/good/031.JPG"
+      ],
+      "order": [
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 158.1125441007316
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 157.32879657298326
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 158.1961838528514
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 155.84059618413448
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 153.37748313322663
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 155.51066910848022
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 154.06513586640358
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 155.3808692842722
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 154.50106095522642
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 153.1688440591097
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 154.54804012551904
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 156.8674398586154
+        }
+      ],
+      "mean_ms": 155.57480525846282,
+      "bank_ms": 13181.81678187102,
+      "build_peak_gpu_mib": 742.04541015625,
+      "inference_peak_gpu_mib": 481.5009765625,
+      "gpu_before": "47733, 21",
+      "gpu_after": "46889, 51"
+    },
+    {
+      "category": "fryum",
+      "shot": 8,
+      "seed": 0,
+      "method": "fusion448_672",
+      "backend": "cuda:0",
+      "references": [
+        "fryum/train/good/024.JPG",
+        "fryum/train/good/025.JPG",
+        "fryum/train/good/026.JPG",
+        "fryum/train/good/027.JPG",
+        "fryum/train/good/028.JPG",
+        "fryum/train/good/029.JPG",
+        "fryum/train/good/030.JPG",
+        "fryum/train/good/031.JPG"
+      ],
+      "order": [
+        "fusion448_672_oas",
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 229.44936016574502
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 230.32620269805193
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 237.40447405725718
+        },
+        {
+          "repeat": 0,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 226.75669100135565
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 223.53261522948742
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 228.70027599856257
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 228.97759126499295
+        },
+        {
+          "repeat": 1,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 231.9560176692903
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/006.JPG",
+          "inference_ms": 229.47766771540046
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/good/012.JPG",
+          "inference_ms": 231.62473924458027
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/000.JPG",
+          "inference_ms": 236.00504407659173
+        },
+        {
+          "repeat": 2,
+          "image_path": "fryum/test/bad/001.JPG",
+          "inference_ms": 232.0978930220008
+        }
+      ],
+      "mean_ms": 230.52571434527636,
+      "bank_ms": 22634.017249103636,
+      "build_peak_gpu_mib": 1390.04541015625,
+      "inference_peak_gpu_mib": 806.45654296875,
+      "gpu_before": "47733, 51",
+      "gpu_after": "46241, 13"
+    },
+    {
+      "category": "pipe_fryum",
+      "shot": 1,
+      "seed": 0,
+      "method": "template",
+      "backend": "cpu",
+      "references": [
+        "pipe_fryum/train/good/024.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 60.98036002367735
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 55.2905909717083
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 58.058819733560085
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 67.42195691913366
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 54.52114110812545
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 54.39525283873081
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 53.72146517038345
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 53.11910202726722
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 53.11092594638467
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 53.69656719267368
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 53.73258609324694
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 52.96391760930419
+        }
+      ],
+      "mean_ms": 55.91772380284965,
+      "bank_ms": 67.19969492405653,
+      "build_peak_gpu_mib": null,
+      "inference_peak_gpu_mib": null,
+      "gpu_before": "47733, 13",
+      "gpu_after": "47733, 0"
+    },
+    {
+      "category": "pipe_fryum",
+      "shot": 1,
+      "seed": 0,
+      "method": "part2_448",
+      "backend": "cuda:0",
+      "references": [
+        "pipe_fryum/train/good/024.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 69.18681832030416
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 69.33181406930089
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 68.19179095327854
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 68.04691720753908
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 66.6016056202352
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 66.66436465457082
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 66.89519202336669
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 66.26930506899953
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 67.21657328307629
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 67.18907924368978
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 68.1394119746983
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 67.84028420224786
+        }
+      ],
+      "mean_ms": 67.63109638510893,
+      "bank_ms": 614.9894152767956,
+      "build_peak_gpu_mib": 120.73681640625,
+      "inference_peak_gpu_mib": 128.4375,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47607, 13"
+    },
+    {
+      "category": "pipe_fryum",
+      "shot": 1,
+      "seed": 0,
+      "method": "scale672",
+      "backend": "cuda:0",
+      "references": [
+        "pipe_fryum/train/good/024.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 106.07905685901642
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 105.33680021762848
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 106.88137914985418
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 105.83672812208533
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 105.73744075372815
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 106.48247273638844
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 104.83262175694108
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 107.13396780192852
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 107.3341160081327
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 104.23510009422898
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 105.22745223715901
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 104.60304841399193
+        }
+      ],
+      "mean_ms": 105.8100153459236,
+      "bank_ms": 987.5532309524715,
+      "build_peak_gpu_mib": 154.03076171875,
+      "inference_peak_gpu_mib": 177.0546875,
+      "gpu_before": "47733, 13",
+      "gpu_after": "47453, 21"
+    },
+    {
+      "category": "pipe_fryum",
+      "shot": 1,
+      "seed": 0,
+      "method": "fusion448_672",
+      "backend": "cuda:0",
+      "references": [
+        "pipe_fryum/train/good/024.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 163.51136984303594
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 163.54232002049685
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 163.03293500095606
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 164.46416778489947
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 163.93399285152555
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 164.56662118434906
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 162.69122529774904
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 163.5904787108302
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 163.16968202590942
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 162.2635032981634
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 161.33707575500011
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 165.29393708333373
+        }
+      ],
+      "mean_ms": 163.44977573802075,
+      "bank_ms": 1435.4261253029108,
+      "build_peak_gpu_mib": 214.78076171875,
+      "inference_peak_gpu_mib": 208.4267578125,
+      "gpu_before": "47733, 0",
+      "gpu_after": "47427, 6"
+    },
+    {
+      "category": "pipe_fryum",
+      "shot": 1,
+      "seed": 0,
+      "method": "fusion448_672_oas",
+      "backend": "cuda:0",
+      "references": [
+        "pipe_fryum/train/good/024.JPG"
+      ],
+      "order": [
+        "template",
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 180.996289011091
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 180.6327886879444
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 179.38473261892796
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 180.09166093543172
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 180.20758079364896
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 180.63848791643977
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 177.48810490593314
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 185.0919588468969
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 179.32769190520048
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 186.00442027673125
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 180.5763286538422
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 181.0279432684183
+        }
+      ],
+      "mean_ms": 180.95566565170884,
+      "bank_ms": 2466.469212900847,
+      "build_peak_gpu_mib": 275.60986328125,
+      "inference_peak_gpu_mib": 208.4267578125,
+      "gpu_before": "47733, 6",
+      "gpu_after": "47399, 37"
+    },
+    {
+      "category": "pipe_fryum",
+      "shot": 8,
+      "seed": 0,
+      "method": "part2_448",
+      "backend": "cuda:0",
+      "references": [
+        "pipe_fryum/train/good/024.JPG",
+        "pipe_fryum/train/good/025.JPG",
+        "pipe_fryum/train/good/026.JPG",
+        "pipe_fryum/train/good/027.JPG",
+        "pipe_fryum/train/good/028.JPG",
+        "pipe_fryum/train/good/029.JPG",
+        "pipe_fryum/train/good/030.JPG",
+        "pipe_fryum/train/good/031.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 70.38404420018196
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 70.56742208078504
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 69.48834517970681
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 69.4474489428103
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 70.5678821541369
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 70.7921669818461
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 68.76080576330423
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 69.49604023247957
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 69.1481102257967
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 69.82992170378566
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 69.06706700101495
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 69.70882276073098
+        }
+      ],
+      "mean_ms": 69.77150643554826,
+      "bank_ms": 4966.019588988274,
+      "build_peak_gpu_mib": 309.48291015625,
+      "inference_peak_gpu_mib": 227.65771484375,
+      "gpu_before": "47733, 37",
+      "gpu_after": "47405, 18"
+    },
+    {
+      "category": "pipe_fryum",
+      "shot": 8,
+      "seed": 0,
+      "method": "scale672",
+      "backend": "cuda:0",
+      "references": [
+        "pipe_fryum/train/good/024.JPG",
+        "pipe_fryum/train/good/025.JPG",
+        "pipe_fryum/train/good/026.JPG",
+        "pipe_fryum/train/good/027.JPG",
+        "pipe_fryum/train/good/028.JPG",
+        "pipe_fryum/train/good/029.JPG",
+        "pipe_fryum/train/good/030.JPG",
+        "pipe_fryum/train/good/031.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 123.03033284842968
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 123.93882498145103
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 116.19339091703296
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 98.89170620590448
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 101.82936303317547
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 100.76245199888945
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 98.69872033596039
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 99.71146984025836
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 98.41502318158746
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 100.06759501993656
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 96.386285033077
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 104.38688099384308
+        }
+      ],
+      "mean_ms": 105.1926703657955,
+      "bank_ms": 9219.696134794503,
+      "build_peak_gpu_mib": 581.83447265625,
+      "inference_peak_gpu_mib": 391.2333984375,
+      "gpu_before": "47733, 15",
+      "gpu_after": "47097, 38"
+    },
+    {
+      "category": "pipe_fryum",
+      "shot": 8,
+      "seed": 0,
+      "method": "fusion448_672",
+      "backend": "cuda:0",
+      "references": [
+        "pipe_fryum/train/good/024.JPG",
+        "pipe_fryum/train/good/025.JPG",
+        "pipe_fryum/train/good/026.JPG",
+        "pipe_fryum/train/good/027.JPG",
+        "pipe_fryum/train/good/028.JPG",
+        "pipe_fryum/train/good/029.JPG",
+        "pipe_fryum/train/good/030.JPG",
+        "pipe_fryum/train/good/031.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 182.91365029290318
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 180.83512084558606
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 177.00829776003957
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 182.9660669900477
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 184.2025900259614
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 181.74122413620353
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 180.67869078367949
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 183.6911397986114
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 180.15418481081724
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 183.3440507762134
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 180.7025452144444
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 182.0172960869968
+        }
+      ],
+      "mean_ms": 181.68790479345867,
+      "bank_ms": 17540.503355674446,
+      "build_peak_gpu_mib": 1065.83447265625,
+      "inference_peak_gpu_mib": 634.23046875,
+      "gpu_before": "47733, 0",
+      "gpu_after": "46613, 15"
+    },
+    {
+      "category": "pipe_fryum",
+      "shot": 8,
+      "seed": 0,
+      "method": "fusion448_672_oas",
+      "backend": "cuda:0",
+      "references": [
+        "pipe_fryum/train/good/024.JPG",
+        "pipe_fryum/train/good/025.JPG",
+        "pipe_fryum/train/good/026.JPG",
+        "pipe_fryum/train/good/027.JPG",
+        "pipe_fryum/train/good/028.JPG",
+        "pipe_fryum/train/good/029.JPG",
+        "pipe_fryum/train/good/030.JPG",
+        "pipe_fryum/train/good/031.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 200.07234206423163
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 198.40226788073778
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 197.4342130124569
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 199.21790109947324
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 200.00243885442615
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 201.84580981731415
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 195.04224183037877
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 200.1654952764511
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 197.21380295231938
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 198.59976787120104
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 194.04669292271137
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 201.6057539731264
+        }
+      ],
+      "mean_ms": 198.63739396290234,
+      "bank_ms": 49331.53666835278,
+      "build_peak_gpu_mib": 1552.46728515625,
+      "inference_peak_gpu_mib": 634.23046875,
+      "gpu_before": "47733, 0",
+      "gpu_after": "46127, 40"
+    },
+    {
+      "category": "pipe_fryum",
+      "shot": 8,
+      "seed": 0,
+      "method": "template",
+      "backend": "cpu",
+      "references": [
+        "pipe_fryum/train/good/024.JPG",
+        "pipe_fryum/train/good/025.JPG",
+        "pipe_fryum/train/good/026.JPG",
+        "pipe_fryum/train/good/027.JPG",
+        "pipe_fryum/train/good/028.JPG",
+        "pipe_fryum/train/good/029.JPG",
+        "pipe_fryum/train/good/030.JPG",
+        "pipe_fryum/train/good/031.JPG"
+      ],
+      "order": [
+        "part2_448",
+        "scale672",
+        "fusion448_672",
+        "fusion448_672_oas",
+        "template"
+      ],
+      "timings": [
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 54.420900996774435
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 55.09115103632212
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 54.666324984282255
+        },
+        {
+          "repeat": 0,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 55.555261205881834
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 55.26730604469776
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 55.17132254317403
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 54.84254891052842
+        },
+        {
+          "repeat": 1,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 55.281061213463545
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/006.JPG",
+          "inference_ms": 54.89235371351242
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/good/012.JPG",
+          "inference_ms": 55.22520514205098
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/000.JPG",
+          "inference_ms": 54.605770856142044
+        },
+        {
+          "repeat": 2,
+          "image_path": "pipe_fryum/test/bad/001.JPG",
+          "inference_ms": 55.30929192900658
+        }
+      ],
+      "mean_ms": 55.0273748813197,
+      "bank_ms": 296.0080970078707,
+      "build_peak_gpu_mib": null,
+      "inference_peak_gpu_mib": null,
+      "gpu_before": "47733, 33",
+      "gpu_after": "47733, 0"
+    }
+  ]
+}
