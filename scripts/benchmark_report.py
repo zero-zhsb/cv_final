@@ -62,7 +62,8 @@ def main():
     manifest = json.loads((ROOT/'manifests/visa_1cls.json').read_text())
     source = json.loads((ROOT/'results/tables/part3_multiscale/sources.json').read_text())['fusion448_672']
     for folder, expected in [(args.upstream, source['upstream_commit']), (args.dinov2, source['dinov2_commit'])]:
-        actual = subprocess.check_output(['git', '-C', str(folder), 'rev-parse', 'HEAD'], text=True).strip()
+        actual = subprocess.check_output(['git', '-c', f'safe.directory={folder.resolve()}',
+                                          '-C', str(folder), 'rev-parse', 'HEAD'], text=True).strip()
         if actual != expected:
             raise ValueError('Source version differs from published study')
     if hashlib.sha256(args.weights.read_bytes()).hexdigest() != source['weights_sha256']:
@@ -155,7 +156,10 @@ def main():
                 'mean_bank_ms': float(np.mean([x['bank_ms'] for x in group])),
                 'max_inference_gpu_mib': None if method == 'template' else max(x['inference_peak_gpu_mib'] for x in group),
                 'max_build_gpu_mib': None if method == 'template' else max(x['build_peak_gpu_mib'] for x in group)})
+    source_commit = ((ROOT/'SOURCE_COMMIT').read_text().strip() if (ROOT/'SOURCE_COMMIT').exists()
+                     else subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip())
     report = {'measured_at_utc': datetime.now(timezone.utc).isoformat(), 'manifest_id': manifest['manifest_id'],
+        'code_commit': source_commit,
         'device': torch.cuda.get_device_name(), 'cpu': subprocess.check_output(['lscpu'], text=True),
         'python': sys.version, 'torch': torch.__version__, 'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'protocol': {'shots': [1, 8], 'seed': 0, 'categories': 6, 'images_per_category': 4, 'repeats': 3,
