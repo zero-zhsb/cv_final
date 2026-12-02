@@ -1,5 +1,7 @@
 # CV Final · Few-Shot Industrial Visual Anomaly Detection
 
+**独立 1-shot 对标。** 在相同的六类、三套参考图和 960 张测试图上，多尺度融合与 SubspaceAD 的图像 AUROC 分别为 95.72% 和 96.36%。融合减去 SubspaceAD 的配对 95% 区间为 −1.67 至 +0.30 个百分点。[实验、逐类结果与复现](docs/26_subspacead_one_shot.md)
+
 **最终交付草稿。** [CVPR 报告](report/AIAA3201_Report_Draft.pdf) · [环境、数据与权重复现](docs/21_final_reproduction.md) · [可运行 demo 与打包](demo/final_demo.md) · [多尺度完整结果](docs/19_part3_multiscale_results.md)
 
 **可选 OAS 定位模块。** 在原多尺度融合上拟合正常参考特征的自动收缩协方差。8-shot 像素 AUROC **98.30% → 98.63%**，图像 AUROC **97.19% → 97.08%**，存在检测/定位取舍；原融合仍作为默认对照。见 [方法、完整结果与复现](docs/25_multiscale_oas.md)。
