@@ -4,6 +4,8 @@
 
 **可选 OAS 定位模块。** 在原多尺度融合上拟合正常参考特征的自动收缩协方差。8-shot 像素 AUROC **98.30% → 98.63%**，图像 AUROC **97.19% → 97.08%**，存在检测/定位取舍；原融合仍作为默认对照。见 [方法、完整结果与复现](docs/25_multiscale_oas.md)。
 
+**子空间＋密度校正评分。** 在同一冻结 ViT-S/14 多尺度特征上，组合评分的 1-shot 图像/像素 AUROC 为 **95.83% / 98.37%**，8-shot 为 **97.39% / 98.57%**。已完成六类、三个 seed 的 1/8-shot 对照，新增独立模块、单图推理入口及原始结果；未验证 2/4-shot，也未更新既有报告。见 [方法、对照与运行命令](docs/29_local_statistics.md)。
+
 实际单图推理入口 `scripts/inspect_product.py` 接受新产品图，使用选定的正常参考图和另留的 20 张正常校准图输出分数、OK/NG 和原图尺寸热图。仓库中的 [代表输出](demo/examples/final) 来自服务器重新执行四种方法，覆盖正常通过、融合检出与持续漏检。环境、数据与权重的固定版本见 [复现手册](docs/21_final_reproduction.md)。
 
 **Part 3 的多尺度实验已完成。** 448+672 特征融合使四种 shot 的图像 AUROC 比原 Part 2 高 **0.58–1.11 个百分点**，8-shot 从 **96.62% 提到 97.19%**。在原三个尺度变体中，单尺度 672 的整体像素 AUROC 最高。8-shot 下，融合在相同约 4.33% 的正常图误报率下，将小缺陷漏检率从 **29.36% 降到 25.75%**，最新共享 RTX A6000 同会话补测中，推理用时由 76.01 增至 201.93 ms/图。[全量结果与困难案例](docs/19_part3_multiscale_results.md) · [效率补测](docs/26_report_efficiency.md) · [复现](docs/18_part3_multiscale_protocol.md)
@@ -44,6 +46,7 @@ Part 1、Part 2 的源码、工具、早期和正式实验结果均保留在原�
 | [多尺度结果](docs/19_part3_multiscale_results.md) | 448、672、融合及小缺陷分析 |
 | [报告效率补测](docs/26_report_efficiency.md) | 五方法同会话延迟、建库、显存与测量范围 |
 | [OAS 模块](docs/25_multiscale_oas.md) | 度量改进、完整结果和检测/定位取舍 |
+| [子空间与密度校正](docs/29_local_statistics.md) | 三种评分、1/8-shot 对照和新图推理 |
 | [来源记录](docs/07_sources_and_adaptations.md) | 数据、预训练模型、代码及适配来源 |
 | [历史归档](archive/README.md) | 期中材料、初期计划和对应生成工具 |
 

@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "case_scope": "cashew, 1/8-shot, seed0; five images and three scoring modes per backend/shot",
+  "comparisons": 45,
+  "cases": [
+    {
+      "backend": "torch-gpu",
+      "shot": 1,
+      "comparisons": 15,
+      "max_patch_delta": 1.4901161193847656e-08,
+      "all_background_passed": true
+    },
+    {
+      "backend": "torch-gpu",
+      "shot": 8,
+      "comparisons": 15,
+      "max_patch_delta": 7.450580596923828e-09,
+      "all_background_passed": true
+    },
+    {
+      "backend": "cpu-faiss",
+      "shot": 1,
+      "comparisons": 15,
+      "max_patch_delta": 7.450580596923828e-09,
+      "all_background_passed": true
+    }
+  ],
+  "local_unit_tests": {
+    "total": 38,
+    "passed": 31,
+    "skipped": 7
+  },
+  "matrix_audit": {
+    "configurations": 36,
+    "results": 144,
+    "passed": true
+  },
+  "feature_device": "cuda:0",
+  "source_sha256": {
+    "src\\part3\\local_inspector.py": "f411c77b1c74ec3623281c3fb9105e591d02e5c1201195adec839ef3cb242ec2",
+    "src\\part3\\local_statistics.py": "680f57658762e867ce37f3d0f5583c8a34c50e81149e728316388882583442cf",
+    "scripts\\inspect_product.py": "ff97cbdd0a811b8cceb11f3b640f3f61a5cddae5a809b7a521bb416b735490b4"
+  }
+}

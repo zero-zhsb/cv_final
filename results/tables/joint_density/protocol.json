@@ -1,0 +1,34 @@
+{
+  "method": "joint_density",
+  "controls": [
+    "fusion",
+    "joint_nn_subspace",
+    "density_normalized"
+  ],
+  "source_run": "/data/disk1/scratch/zzhang657/cv_frozen_bf_20261209/runs/full_v1",
+  "source_protocol_sha256": "81b3daad19469f7ada270d1020daa50231729c06fa98832d409388717a3dbbb8",
+  "manifest_id": "51934290ccd342f9f7fa03f9f56c712494cb7b576b7038516efdb41d43b9b2c5",
+  "backbone": "frozen dinov2_vits14",
+  "resolution": [
+    448,
+    672
+  ],
+  "shots": [
+    1,
+    8
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "smoke": false,
+  "script_sha256": "1e4e062f6154bc6b32b91af0e27106b0b8d9a7ce52811e960f96e2605f84ab5b",
+  "formula": "joint_score * sqrt(density_score / original_nn_score); zero where nn=0",
+  "fixed_before_run": true,
+  "parameter_search": false,
+  "calibration": "20 normal images, threshold only; repeated component scores checked against source",
+  "controls_evaluation": "carried forward, not independently remeasured",
+  "new_test_maps": "algebraic composition of original-resolution-independent float32 patch scores",
+  "test_role": "exploratory follow-up on familiar test set; not independent confirmation"
+}

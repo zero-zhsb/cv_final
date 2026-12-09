@@ -15,7 +15,8 @@ for name in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--method", choices=("template", "part2_448", "scale672", "fusion448_672", "fusion448_672_oas"),
+    parser.add_argument("--method", choices=("template", "part2_448", "scale672", "fusion448_672", "fusion448_672_oas",
+                                           "fusion448_672_nn_subspace", "fusion448_672_density", "fusion448_672_joint_density"),
                         default="fusion448_672")
     parser.add_argument("--image", type=Path, nargs="+", required=True)
     parser.add_argument("--category", required=True)
@@ -62,7 +63,9 @@ def main():
         dinov2 = ROOT / "third_party/dinov2"
         weights = ROOT / "weights/dinov2_vits14_pretrain.pth"
         sources = json.loads((ROOT / "results/tables/part3_multiscale/sources.json").read_text())
-        source = sources["fusion448_672" if args.method == "fusion448_672_oas" else args.method]
+        local_modes = {'fusion448_672_nn_subspace': 'nn_subspace',
+                       'fusion448_672_density': 'density', 'fusion448_672_joint_density': 'joint_density'}
+        source = sources["fusion448_672" if args.method == "fusion448_672_oas" or args.method in local_modes else args.method]
         if not weights.is_file() or not upstream.is_dir() or not dinov2.is_dir():
             parser.error("Set up the pinned DINOv2 weights and source repositories first")
         if (digest(weights) != source["weights_sha256"]
@@ -72,7 +75,11 @@ def main():
         if args.device.startswith("cuda"):
             torch.cuda.set_per_process_memory_fraction(.15, args.device)
         backend = "torch-gpu" if args.device.startswith("cuda") else "cpu-faiss"
-        if args.method == "fusion448_672_oas":
+        if args.method in local_modes:
+            from src.part3.local_inspector import LocalStatisticsInspector
+            inspector = LocalStatisticsInspector(upstream, dinov2, weights, args.device,
+                                                 knn_backend=backend, mode=local_modes[args.method])
+        elif args.method == "fusion448_672_oas":
             from src.part3.oas import OASInspector
             inspector = OASInspector(upstream, dinov2, weights, args.device, knn_backend=backend)
         else:
@@ -99,7 +106,8 @@ def main():
                   "backend": backend, "manifest_id": manifest["manifest_id"],
                   "score": score, "threshold": threshold, "decision": decision,
                   "image_shape": pred["image_shape"], "inference_ms": pred["inference_ms"],
-                  "reference_images": references, "calibration_count": len(calibration)}
+                  "reference_images": references, "calibration_count": len(calibration),
+                  "fit_details": getattr(inspector, 'fit_details', {})}
         target = args.output / f"{index:02d}_{path.stem}"
         target.mkdir()
         (target / "prediction.json").write_text(json.dumps(result, indent=2) + "\n")
