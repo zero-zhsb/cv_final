@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from dataclasses import dataclass
 import hashlib
 import json
 import os
@@ -15,10 +16,30 @@ from time import perf_counter
 from run_part2 import ROOT, digest, git_commit, manifest_path
 
 UPSTREAM = "ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7"
-WEIGHTS = "c03832d44691e99b62ae28c4dfa2f134853a3614b3756c94f525109cce5a5051"
-RESOLUTION = 672
-LAYERS = [-12, -13, -14, -15, -16, -17, -18]
 AUGMENTATION_SEED = 42
+
+
+@dataclass(frozen=True)
+class Backbone:
+    name: str
+    weights_sha256: str
+    resolution: int
+    layers: tuple[int, ...]
+    width: int
+
+    @property
+    def grid_edge(self):
+        return self.resolution // 14
+
+
+BACKBONES = {
+    "giant": Backbone("facebook/dinov2-with-registers-giant",
+                      "c03832d44691e99b62ae28c4dfa2f134853a3614b3756c94f525109cce5a5051",
+                      672, (-12, -13, -14, -15, -16, -17, -18), 1536),
+    "small": Backbone("facebook/dinov2-small",
+                      "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+                      448, (-4, -5), 384),
+}
 
 
 def write_json(path, content):
@@ -42,16 +63,17 @@ def read_rgb(path):
         return image.convert("RGB")
 
 
-def extract(extractor, image):
+def extract(extractor, image, backbone):
     tokens, grid, _ = extractor.extract_tokens(
-        [image], RESOLUTION, LAYERS, "mean", dino_saliency_layer=6
+        [image], backbone.resolution, list(backbone.layers), "mean", dino_saliency_layer=6
     )
-    if grid != (48, 48) or tokens.shape != (1, 48, 48, 1536):
-        raise ValueError(f"Unexpected giant/672 feature shape: {tokens.shape}, {grid}")
-    return tokens.reshape(-1, 1536)
+    edge = backbone.grid_edge
+    if grid != (edge, edge) or tokens.shape != (1, edge, edge, backbone.width):
+        raise ValueError(f"Unexpected {backbone.name} feature shape: {tokens.shape}, {grid}")
+    return tokens.reshape(-1, backbone.width)
 
 
-def fit(extractor, reference):
+def fit(extractor, reference, backbone):
     import numpy as np
     import torch
     from subspacead.core.pca import PCAModel
@@ -61,18 +83,18 @@ def fit(extractor, reference):
     torch.manual_seed(AUGMENTATION_SEED)
     random.seed(AUGMENTATION_SEED)
     np.random.seed(AUGMENTATION_SEED)
-    rotate = get_augmentation_transform(["rotate"], RESOLUTION)
+    rotate = get_augmentation_transform(["rotate"], backbone.resolution)
     image = read_rgb(reference)
 
     def features():
-        yield extract(extractor, image)
+        yield extract(extractor, image, backbone)
         for _ in range(30):
-            yield extract(extractor, rotate(image))
+            yield extract(extractor, rotate(image), backbone)
 
-    return PCAModel(ev=0.99).fit(features, 1536, 31 * 48 * 48, 31)
+    return PCAModel(ev=0.99).fit(features, backbone.width, 31 * backbone.grid_edge**2, 31)
 
 
-def evaluate_pixels(grids, rows, checked, memory_fraction):
+def evaluate_pixels(grids, rows, checked, memory_fraction, resolution):
     import cv2
     import numpy as np
     from PIL import Image
@@ -81,7 +103,7 @@ def evaluate_pixels(grids, rows, checked, memory_fraction):
 
     def pairs():
         for grid, row in zip(grids, rows, strict=True):
-            raw = post_process_map(grid, RESOLUTION)
+            raw = post_process_map(grid, resolution)
             with Image.open(checked(row["image_path"])) as image:
                 size = image.size
             # Course metric operates in original coordinates. Upstream uses a square
@@ -97,7 +119,7 @@ def evaluate_pixels(grids, rows, checked, memory_fraction):
     return gpu_pixel_auc_positive_keys(pairs, "cuda:0", memory_fraction)
 
 
-def run_category(args, category, item, checked, extractor):
+def run_category(args, category, item, checked, extractor, backbone):
     import numpy as np
     import torch
     from sklearn.metrics import roc_auc_score
@@ -122,7 +144,7 @@ def run_category(args, category, item, checked, extractor):
         print(f"FIT {category} seed {seed} {ref}", flush=True)
         torch.cuda.synchronize()
         start = perf_counter()
-        params[seed] = fit(extractor, checked(ref))
+        params[seed] = fit(extractor, checked(ref), backbone)
         torch.cuda.synchronize()
         fit_ms[seed] = (perf_counter() - start) * 1000
 
@@ -134,13 +156,14 @@ def run_category(args, category, item, checked, extractor):
     # queries. Each score below uses only that seed's normal-reference PCA.
     for i, path in enumerate([*calibrations, *(t["image_path"] for t in tests)]):
         start = perf_counter()
-        tokens = extract(extractor, read_rgb(checked(path)))
+        tokens = extract(extractor, read_rgb(checked(path)), backbone)
         torch.cuda.synchronize()
         feature_ms = (perf_counter() - start) * 1000
         for seed in pending:
             start = perf_counter()
-            grid = calculate_anomaly_scores(tokens, params[seed], "reconstruction").reshape(48, 48)
-            score = aggregate_image_score(post_process_map(grid, RESOLUTION), "mtop1p")
+            scores = calculate_anomaly_scores(tokens, params[seed], "reconstruction")
+            grid = scores.reshape(backbone.grid_edge, backbone.grid_edge)
+            score = aggregate_image_score(post_process_map(grid, backbone.resolution), "mtop1p")
             latency = feature_ms + (perf_counter() - start) * 1000
             if not np.isfinite(score) or not np.isfinite(grid).all():
                 raise ValueError(f"Non-finite prediction: {category} {seed} {path}")
@@ -171,7 +194,9 @@ def run_category(args, category, item, checked, extractor):
         with (directory / "patch_maps.tmp").open("wb") as handle:
             np.save(handle, patch_maps, allow_pickle=False)
         (directory / "patch_maps.tmp").replace(directory / "patch_maps.npy")
-        pixel_auc, details = evaluate_pixels(patch_maps, predictions, checked, args.gpu_memory_fraction)
+        pixel_auc, details = evaluate_pixels(
+            patch_maps, predictions, checked, args.gpu_memory_fraction, backbone.resolution
+        )
         labels = [r["label"] for r in predictions]
         result = dict(configuration=f"{category}/shot_1/seed_{seed}", category=category,
                       seed=seed, shot=1, references=ref_lists[str(seed)], threshold=threshold,
@@ -187,7 +212,8 @@ def run_category(args, category, item, checked, extractor):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, required=True)
-    parser.add_argument("--checkpoint", type=Path, required=True, help="Pinned local Hugging Face giant snapshot")
+    parser.add_argument("--backbone", choices=BACKBONES, default="giant")
+    parser.add_argument("--checkpoint", type=Path, required=True, help="Pinned local Hugging Face snapshot")
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--allow-image-root", type=Path, action="append", default=[])
     parser.add_argument("--manifest", type=Path, default=ROOT / "manifests/visa_1cls.json")
@@ -196,6 +222,7 @@ def main():
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--gpu-memory-fraction", type=float, default=0.72)
     args = parser.parse_args()
+    backbone = BACKBONES[args.backbone]
     if not 0 < args.gpu_memory_fraction <= 1:
         parser.error("Invalid GPU cap")
     if set(args.seeds) - {0, 1, 2} or len(set(args.seeds)) != len(args.seeds):
@@ -226,20 +253,21 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / ".lock").open("a+") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if digest(args.checkpoint / "model.safetensors") != WEIGHTS:
+        if digest(args.checkpoint / "model.safetensors") != backbone.weights_sha256:
             parser.error("Unexpected weights checksum")
         metadata = dict(method="SubspaceAD", upstream=UPSTREAM, manifest_id=identity,
-                        weight_sha256=WEIGHTS, pretrained_model="facebook/dinov2-with-registers-giant",
+                        weight_sha256=backbone.weights_sha256, pretrained_model=backbone.name,
                         checkpoint_config_sha256=digest(args.checkpoint / "config.json"),
                         processor_sha256=digest(args.checkpoint / "preprocessor_config.json"),
                         script_sha256=digest(Path(__file__)), gpu=torch.cuda.get_device_name(),
                         torch=str(torch.__version__), transformers=transformers.__version__,
                         opencv=cv2.__version__, numpy=np.__version__, pillow=pil_version,
-                        resolution=RESOLUTION, layers=LAYERS, aug_count=30, augmentation_seed=AUGMENTATION_SEED,
+                        resolution=backbone.resolution, layers=list(backbone.layers),
+                        aug_count=30, augmentation_seed=AUGMENTATION_SEED,
                         batch_size=1, pca_ev=0.99, score_method="reconstruction", image_aggregation="mtop1p",
                         inference_ms_scope="RGB decode, shared same-image extraction + individual PCA score, official map, aggregation",
                         peak_gpu_scope="PyTorch allocated during calibration and test, before pixel evaluation",
-                        pixel_geometry="official 672x672 map -> bilinear original size; all tests; raw float32")
+                        pixel_geometry=f"official {backbone.resolution} square map -> bilinear original size; all tests; raw float32")
         meta = args.output / "protocol.json"
         if meta.exists() and json.loads(meta.read_text()) != metadata:
             parser.error("Run provenance differs; choose a separate output")
@@ -253,7 +281,7 @@ def main():
         def checked(path):
             return manifest_path(args.data_root, path, args.allow_image_root)
         for category in categories:
-            run_category(args, category, manifest["categories"][category], checked, extractor)
+            run_category(args, category, manifest["categories"][category], checked, extractor, backbone)
 
 
 if __name__ == "__main__":

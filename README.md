@@ -1,5 +1,7 @@
 # CV Final · Few-Shot Industrial Visual Anomaly Detection
 
+**同骨干 1-shot 对标。** 在相同的 DINOv2-S/14 预训练权重及 VisA 课程划分下，448+672 融合的图像 AUROC 为 **95.72%**，官方 448 配置的 SubspaceAD-S 为 **92.80%**。配对差值为 **+2.91 个百分点**，95% 区间为 **[+1.58, +4.32]**。见 [同骨干实验与复现](docs/27_subspacead_small_one_shot.md)。
+
 **独立 1-shot 对标。** 在相同的六类、三套参考图和 960 张测试图上，多尺度融合与 SubspaceAD 的图像 AUROC 分别为 95.72% 和 96.36%。融合减去 SubspaceAD 的配对 95% 区间为 −1.67 至 +0.30 个百分点。[实验、逐类结果与复现](docs/26_subspacead_one_shot.md)
 
 **最终交付草稿。** [CVPR 报告](report/AIAA3201_Report_Draft.pdf) · [环境、数据与权重复现](docs/21_final_reproduction.md) · [可运行 demo 与打包](demo/final_demo.md) · [多尺度完整结果](docs/19_part3_multiscale_results.md)
