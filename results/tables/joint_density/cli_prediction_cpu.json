@@ -1,0 +1,42 @@
+{
+  "method": "fusion448_672_joint_density",
+  "image": "044.JPG",
+  "category": "cashew",
+  "shot": 1,
+  "seed": 0,
+  "device": "cpu",
+  "backend": "cpu-faiss",
+  "manifest_id": "51934290ccd342f9f7fa03f9f56c712494cb7b576b7038516efdb41d43b9b2c5",
+  "score": 0.08638129383325577,
+  "threshold": 0.095031675696373,
+  "decision": "OK",
+  "image_shape": [
+    1176,
+    1274
+  ],
+  "inference_ms": 7259.675303474069,
+  "reference_images": [
+    "cashew/train/good/024.JPG"
+  ],
+  "calibration_count": 20,
+  "fit_details": {
+    "mode": "joint_density",
+    "reference_count": 1,
+    "bank_patches": 19968,
+    "sample_count": 16000,
+    "cluster_count": 8,
+    "pca_variance": 0.99,
+    "ranks": [
+      182,
+      177,
+      229,
+      184,
+      219,
+      181,
+      182,
+      173
+    ],
+    "radius_floor": 0.01,
+    "backbone_frozen": true
+  }
+}
