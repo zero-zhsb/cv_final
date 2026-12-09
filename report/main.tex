@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Small industrial defects must be distinguished from normal appearance changes using only a few defect-free examples. We implement an RGB template baseline, reproduce frozen AnomalyDINO, and evaluate aligned multiscale patch matching on six VisA categories. Our descriptor combines final-layer DINOv2 features from 448- and 672-pixel inputs at corresponding fine-grid locations. A 672-only control separates the effect of finer sampling from the contribution of fusion. Across four shot settings and three reference selections, fusion improves category-macro image AUROC over the 448 baseline by 0.58--1.11 percentage points. At 8-shot, image AUROC increases from 96.62\% to 97.19\%. Single-scale 672 gives better pixel AUROC than fusion, while an exploratory OAS distance metric increases fusion's pixel AUROC from 98.30\% to 98.63\% and lowers its image AUROC to 97.08\%. Matched examples and small-defect analysis explain the distinction between local responses and image decisions. We report the computational cost of all five methods and identify remaining false alarms and misses. Code: \url{https://github.com/zero-zhsb/cv_final}.
+Small industrial defects must be distinguished from normal appearance changes using only a few defect-free examples. We implement an RGB template baseline, reproduce frozen AnomalyDINO, and evaluate aligned multiscale patch matching on six VisA categories. Our descriptor combines final-layer DINOv2 features from 448- and 672-pixel inputs at corresponding fine-grid locations. A 672-only control separates the effect of finer sampling from the contribution of fusion. Across four shot settings and three reference selections, fusion improves category-macro image AUROC over the 448 baseline by 0.58--1.11 percentage points. At 8-shot, image AUROC increases from 96.62\% to 97.19\%. Single-scale 672 improves pixel AUROC over fusion. An exploratory local-subspace and density-corrected score improves both AUROCs at 1 and 8 shots while increasing misses at the normal-calibrated thresholds. We retain the original fusion as our primary detector and report its computational cost and remaining errors. Code: \url{https://github.com/zero-zhsb/cv_final}.
 \end{abstract}
 
 \section{Introduction}
@@ -133,6 +133,28 @@ The layer ablation provides a fixed-grid comparison. Block 6 alone ranks images 
 
 OAS improves pixel AUROC at all four shot counts, by 0.32--0.52 points relative to fusion. Image AUROC decreases at every shot, with the largest loss at 1-shot (1.21 points). At 8-shot, the pair changes from 97.19\% image / 98.30\% pixel AUROC to 97.08\% / 98.63\%. Reference covariance therefore changes the trade-off between local ranking and image ranking. The original fusion remains our primary image-detection method, and OAS provides an exploratory localization alternative.
 
+\subsection{Local subspaces and density correction}
+An exploratory variant fits local PCA subspaces to eight clusters of the same normal-reference fusion descriptors, following subspace-based normality modeling~\cite{lendering2026subspacead,proell2026localsubspacead}. For each query patch, it combines its nearest-neighbor distance $b$ and minimum subspace residual energy $e$ as $\sqrt{(b/r)e/2}$, where $r$ is the RMS radius of the query's assigned cluster with a floor of 0.01. We reuse the reference selections and fit each method's OK/NG threshold on the same 20 held-out normal images per category.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Exploratory scoring comparison at 1 and 8 shots. Values are percentages averaged equally across categories and reference selections. FPR and FNR use each method's normal-calibrated threshold.}
+\label{tab:jointdensity}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{clrrrr}
+\toprule
+Shot & Method & Image AUROC & Pixel AUROC & FPR & FNR \\
+\midrule
+1 & Fusion & 95.72 & 97.89 & 12.96 & 15.11 \\
+1 & Joint score & 95.83 & 98.37 & 13.63 & 17.78 \\
+8 & Fusion & 97.19 & 98.30 & 15.22 & 9.83 \\
+8 & Joint score & 97.39 & 98.57 & 14.81 & 11.78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:jointdensity} shows higher pixel AUROC for the joint score at both reference counts and higher miss rates at the calibrated thresholds. The comparisons are descriptive and the false-alarm rates differ. A separate comparison at matched false-alarm rates would test whether the ranking gains translate into fewer misses. The original fusion remains our primary detector.
+
 \subsection{Small-defect localization and decisions}
 At 8-shot, the proportion of tiny-defect GT pixels in the highest-scoring 1\% of heatmap pixels is 88.78\% for 448, 92.26\% for 672 and 92.50\% for fusion. The finer grid supplies most of this concentration gain. At the matched 4.33\% mean normal FPR, the tiny-defect miss rate is 29.36\%, 29.47\% and 25.75\%, respectively.
 
@@ -172,14 +194,13 @@ At 8-shot, OAS increases measured prediction time from 201.93 to 216.98 ms/image
 The runnable product-image CLI accepts a new image, builds the selected normal bank, calibrates its threshold and exports the score, OK/NG, heatmap and overlay. Ground-truth masks are used after prediction for diagnostic figures. The recorded demonstration shows a normal pass, a defect recovered by fusion and a persistent miss. The submission ZIP includes the video and representative outputs.
 
 \section{Conclusion and limitations}
-Aligned multiscale matching improves image AUROC on the six-category average across all four shot counts. The 672-only control improves pixel localization with less computation than fusion in the original scale study. OAS further improves pixel ranking but reduces image ranking, particularly at low shot counts. These results distinguish the benefits of finer sampling, combined contextual descriptors and reference-based distance adjustment.
+Aligned multiscale matching improves image AUROC on the six-category average across all four shot counts. The 672-only control improves pixel localization with less computation than fusion in the original scale study. OAS improves pixel ranking at a cost to image ranking, particularly with one reference. The local-subspace and density-corrected score improves image and pixel AUROC in the 1- and 8-shot follow-up, with higher miss rates at the normal-calibrated thresholds. This trade-off supports retaining the original fusion for the primary inspection pipeline.
 
 Our evidence covers one benchmark, six categories and three reference selections. Bootstrap intervals quantify image resampling uncertainty conditional on that setting, and the small-defect miss-rate intervals include zero. Test failures informed the scale hypothesis, and OAS was chosen after exploration on the same benchmark. Independent validation is needed to establish transfer across products or acquisition conditions. Future work can evaluate selective use of the coarse pass and validate alternative score aggregation or threshold calibration on a separate normal validation set.
 
 \paragraph{Reproducibility and attribution.}
 The public repository contains reference identities, version and weight pins, result tables, the new efficiency measurements and figure/table generation scripts. VisA images and masks are by Zou et al.~\cite{zou2022visa}, CC BY 4.0. Preprocessing and base scoring follow AnomalyDINO~\cite{damm2025anomalydino} with frozen DINOv2 weights~\cite{oquab2024dinov2}.
 
-\clearpage
 {\small
 \bibliographystyle{ieeenat_fullname}
 \bibliography{references}

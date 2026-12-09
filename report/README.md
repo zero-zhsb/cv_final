@@ -1,6 +1,6 @@
 # CVPR 格式报告
 
-[最终报告](AIAA3201_Report.pdf)；作者按英文姓名首字母排序：**Shuhan Shen、Zihan Zhang**。正文 7 页，参考文献另页。内容覆盖 Part 1 模板差分、Part 2 冻结 AnomalyDINO、Part 3 对齐多尺度、OAS、定量/定性比较、消融、五个困难案例与五方法效率补测。
+[最终报告](AIAA3201_Report.pdf)由 **Shuhan Shen、Zihan Zhang** 署名，正文与参考文献共 8 页。报告覆盖 Part 1 模板差分、Part 2 冻结 AnomalyDINO、Part 3 对齐多尺度、OAS、定量与定性比较、消融、五个困难案例和五方法效率补测。表 3 比较原融合和子空间＋密度校正评分的 1/8-shot AUROC、误报率和漏检率，原融合为主检测结果。
 
 `main.tex` 和 `references.bib` 是可编辑源稿。使用 [CVPR 官方 author kit](https://github.com/cvpr-org/author-kit) 的提交 `a2369342011145be8c85e5ad21a9b61f9fa53473`。保留 author kit 在独立目录。从本目录用 Tectonic 构建。
 
