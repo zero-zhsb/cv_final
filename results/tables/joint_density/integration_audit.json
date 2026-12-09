@@ -40,5 +40,12 @@
     "src\\part3\\local_inspector.py": "f411c77b1c74ec3623281c3fb9105e591d02e5c1201195adec839ef3cb242ec2",
     "src\\part3\\local_statistics.py": "680f57658762e867ce37f3d0f5583c8a34c50e81149e728316388882583442cf",
     "scripts\\inspect_product.py": "ff97cbdd0a811b8cceb11f3b640f3f61a5cddae5a809b7a521bb416b735490b4"
+  },
+  "full_cpu_cuda_cli": {
+    "passed": true,
+    "image": "044.JPG",
+    "score_delta": 5.21540641784668e-08,
+    "threshold_delta": 3.129243851540675e-08,
+    "same_decision": true
   }
 }

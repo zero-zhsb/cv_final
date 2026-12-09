@@ -52,3 +52,5 @@ python scripts/inspect_product.py \
 ## 模块化验证
 
 本地测试共 38 项，31 通过、7 项按环境条件跳过。服务器对照 cashew/seed0：GPU 精确搜索 1/8-shot、CPU FAISS 搜索 1-shot，各选五张图并验证三个评分模式，共 45 次 patch 比较，最大差为 1.49e-8，全部背景图输出零分。对照检查使用 CUDA 特征提取器，FAISS 分支单独验证 CPU 最近邻接口；另有实际单图入口导出记录。[数值核验](../results/tables/joint_density/integration_audit.json) · [CUDA 单图输出](../results/tables/joint_density/cli_prediction_cuda.json)。
+
+纯 CPU（含特征提取）和 CUDA 的单图入口均实际完成导出，示例图像分数差小于 6e-8，正常阈值差小于 4e-8，判定一致。[CPU 单图输出](../results/tables/joint_density/cli_prediction_cpu.json)。
