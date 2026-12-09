@@ -1,0 +1,63 @@
+{
+  "backbone": "frozen dinov2_vits14",
+  "resolution": [
+    448,
+    672
+  ],
+  "variants": [
+    "fusion",
+    "foreground_bank",
+    "coreset",
+    "global_subspace",
+    "local_subspaces",
+    "joint_nn_subspace",
+    "synthetic_head",
+    "density_normalized"
+  ],
+  "shots": [
+    1,
+    8
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "smoke": false,
+  "manifest_id": "51934290ccd342f9f7fa03f9f56c712494cb7b576b7038516efdb41d43b9b2c5",
+  "script_sha256": "01cb5411f29ab090f8273cff9ec88836531ff9573f261d934529bd7bfa9ffe0c",
+  "selection": "fixed methods before new test evaluation; no automatic winner selection",
+  "calibration": "20 normal training images used only for thresholds and selective decisions",
+  "fixed_design": {
+    "local_clusters": 8,
+    "pca_variance": 0.99,
+    "coreset_cap": 1024,
+    "coreset_fraction": 0.1,
+    "synthetic_per_ref": 4,
+    "head_C": 1.0
+  },
+  "test_use": "post-development evaluation; familiar categories, not an independent holdout",
+  "D_status": "not implemented; requires external AnomalyCLIP weights; no visual proxy called text fusion",
+  "device": "NVIDIA RTX A6000",
+  "started_utc": "2026-12-09T12:05:38.225856+00:00",
+  "upstream_commit": "b9d1c2648e3a5247437d4d953d907a8f3d994457",
+  "dinov2_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "source_sha256": {
+    "src/data/visa.py": "8830dc91d86f835ef2755d788e11ea5c2a24574c6e834da3ff3b20aa77a276d2",
+    "src/evaluation/float_keys.py": "991f6b8cd614c362445ba9f84a549cd741a92e5e92ac89aa2266cb00e5e510f6",
+    "src/part1/__init__.py": "2e9fd9a5ec513c61ebf8e7768ee5b47c3eb7e15faba4be41df2f9c762b75fe43",
+    "src/part1/inspector.py": "f7d533da8c4514739f847d4051627c7d6511a7563bff53232f6b5e816b81fc28",
+    "src/part2/__init__.py": "5cc3a517fa31aeeaed023065fd19892aec798d95fe79baa12dbdc415dc1140ba",
+    "src/part2/gpu_index.py": "e6f8f5f4604bdcf1607672fcf6e1853d20d32de86be05c38de0ea49cacf62d20",
+    "src/part2/gpu_metrics.py": "7f0fd80abc438f6013e249974b038752bf3e55abaa5a5bb34a03db9233eeebf9",
+    "src/part2/inspector.py": "234f99addb177667f9c6962e5439f490a86fc6f2284dfde5d9d3cb26efddac7b",
+    "src/part2/maps.py": "46e7ecbab80c03d15bcd628141b166bff76cef32d15b979a14b4cc0011c892b9",
+    "src/part2/metrics.py": "b0fafab4a5e57ebe6a842e376ea251a1e2ccf187c836fc529f609d3800001396",
+    "src/part3/__init__.py": "9e9744ea9391022f0d15e6179fa5053e0aec5d73e6be6d1992f663aad8b5741b",
+    "src/part3/features.py": "aaf16b7da00bb8ce2b146a35a1429e1626f543de1a516be3e6be757af35eb71c",
+    "src/part3/inspector.py": "1d992f88684a586a7c4f440c0b091b166195da9db59c792b8aa9d036825e269f",
+    "src/part3/multiscale.py": "3b6c12a735db5bca5e30a26ed7b7a1f7c6ba7b692e4ecc685c956d5921b4d5f8",
+    "src/part3/oas.py": "9bd81f20d01e271d2bc440d97222442f072cd4cee5985945bf7b5174bba5d726"
+  }
+}
