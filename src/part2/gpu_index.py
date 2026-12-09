@@ -16,6 +16,10 @@ class ExactGPUIndex:
         self.norms = (self.bank * self.bank).sum(dim=1)
         self.ntotal, self.d = bank.shape
 
+    def _distances(self, query, norms, begin, end):
+        scores = query @ self.bank[begin:end].T
+        return scores.mul_(-2).add_(norms).add_(self.norms[begin:end].unsqueeze(0)).clamp_(min=0)
+
     @torch.inference_mode()
     def search(self, queries, k=1):
         if k != 1:
@@ -31,8 +35,7 @@ class ExactGPUIndex:
         matches = torch.zeros(len(query), device=self.device, dtype=torch.int64)
         for begin in range(0, self.ntotal, self.chunk_size):
             end = min(begin + self.chunk_size, self.ntotal)
-            distance = query @ self.bank[begin:end].T
-            distance.mul_(-2).add_(norms).add_(self.norms[begin:end].unsqueeze(0)).clamp_(min=0)
+            distance = self._distances(query, norms, begin, end)
             candidate, indices = distance.min(dim=1)
             better = candidate < nearest
             matches = torch.where(better, indices + begin, matches)
