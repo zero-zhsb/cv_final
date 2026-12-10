@@ -1,0 +1,231 @@
+{
+  "exploratory": true,
+  "score_rule": "max mean of four adjacent raw patch scores in a 2x2 window",
+  "operating_point": "empirical test FPR cap; no deployment threshold fitted",
+  "manifest_id": "51934290ccd342f9f7fa03f9f56c712494cb7b576b7038516efdb41d43b9b2c5",
+  "frozen_predictions_sha256": "0f208ee5be1b7c8595857dc809f6f6cc2a528543ae0389188bdb55be6d405ba4",
+  "test_fpr_cap": 0.05,
+  "tiny_mask_fraction_max": 0.001,
+  "distinct_tiny_images": 195,
+  "n_configurations": 18,
+  "n_predictions": 2880,
+  "bootstrap_repeats": 4000,
+  "summary": {
+    "top1_image_auroc": 0.9571611111111111,
+    "top1_test_fpr": 0.043333333333333335,
+    "top1_tiny_fnr": 0.32648961377031555,
+    "local2x2_image_auroc": 0.9617296296296297,
+    "local2x2_test_fpr": 0.043333333333333335,
+    "local2x2_tiny_fnr": 0.2535781395430518,
+    "image_auroc_delta_pp": 0.4568518518518583,
+    "image_auroc_paired_ci95_pp": [
+      -0.2910416666666668,
+      1.228967592592593
+    ],
+    "tiny_fnr_delta_pp": -7.2911474227263735,
+    "tiny_fnr_paired_ci95_pp": [
+      -13.06939530623741,
+      7.149802889934476
+    ]
+  },
+  "by_configuration": [
+    {
+      "category": "candle",
+      "seed": 0,
+      "tiny_count": 37,
+      "top1_image_auroc": 0.9248999999999999,
+      "top1_test_fpr": 0.05,
+      "top1_tiny_fnr": 0.2702702702702703,
+      "local2x2_image_auroc": 0.9260999999999999,
+      "local2x2_test_fpr": 0.05,
+      "local2x2_tiny_fnr": 0.1891891891891892
+    },
+    {
+      "category": "candle",
+      "seed": 1,
+      "tiny_count": 37,
+      "top1_image_auroc": 0.9016000000000001,
+      "top1_test_fpr": 0.05,
+      "top1_tiny_fnr": 0.5945945945945946,
+      "local2x2_image_auroc": 0.8813000000000001,
+      "local2x2_test_fpr": 0.05,
+      "local2x2_tiny_fnr": 0.5405405405405406
+    },
+    {
+      "category": "candle",
+      "seed": 2,
+      "tiny_count": 37,
+      "top1_image_auroc": 0.94,
+      "top1_test_fpr": 0.05,
+      "top1_tiny_fnr": 0.2702702702702703,
+      "local2x2_image_auroc": 0.9477,
+      "local2x2_test_fpr": 0.05,
+      "local2x2_tiny_fnr": 0.16216216216216217
+    },
+    {
+      "category": "capsules",
+      "seed": 0,
+      "tiny_count": 39,
+      "top1_image_auroc": 0.9895,
+      "top1_test_fpr": 0.05,
+      "top1_tiny_fnr": 0.05128205128205128,
+      "local2x2_image_auroc": 0.9891666666666666,
+      "local2x2_test_fpr": 0.05,
+      "local2x2_tiny_fnr": 0.02564102564102564
+    },
+    {
+      "category": "capsules",
+      "seed": 1,
+      "tiny_count": 39,
+      "top1_image_auroc": 0.9846666666666667,
+      "top1_test_fpr": 0.05,
+      "top1_tiny_fnr": 0.1282051282051282,
+      "local2x2_image_auroc": 0.9891666666666667,
+      "local2x2_test_fpr": 0.05,
+      "local2x2_tiny_fnr": 0.05128205128205128
+    },
+    {
+      "category": "capsules",
+      "seed": 2,
+      "tiny_count": 39,
+      "top1_image_auroc": 0.9838333333333333,
+      "top1_test_fpr": 0.05,
+      "top1_tiny_fnr": 0.1794871794871795,
+      "local2x2_image_auroc": 0.9855,
+      "local2x2_test_fpr": 0.05,
+      "local2x2_tiny_fnr": 0.1282051282051282
+    },
+    {
+      "category": "cashew",
+      "seed": 0,
+      "tiny_count": 38,
+      "top1_image_auroc": 0.956,
+      "top1_test_fpr": 0.04,
+      "top1_tiny_fnr": 0.42105263157894735,
+      "local2x2_image_auroc": 0.9336,
+      "local2x2_test_fpr": 0.04,
+      "local2x2_tiny_fnr": 0.631578947368421
+    },
+    {
+      "category": "cashew",
+      "seed": 1,
+      "tiny_count": 38,
+      "top1_image_auroc": 0.9592,
+      "top1_test_fpr": 0.04,
+      "top1_tiny_fnr": 0.47368421052631576,
+      "local2x2_image_auroc": 0.9554,
+      "local2x2_test_fpr": 0.04,
+      "local2x2_tiny_fnr": 0.2894736842105263
+    },
+    {
+      "category": "cashew",
+      "seed": 2,
+      "tiny_count": 38,
+      "top1_image_auroc": 0.9308,
+      "top1_test_fpr": 0.04,
+      "top1_tiny_fnr": 0.4473684210526316,
+      "local2x2_image_auroc": 0.9242,
+      "local2x2_test_fpr": 0.04,
+      "local2x2_tiny_fnr": 0.47368421052631576
+    },
+    {
+      "category": "chewinggum",
+      "seed": 0,
+      "tiny_count": 6,
+      "top1_image_auroc": 0.9816,
+      "top1_test_fpr": 0.04,
+      "top1_tiny_fnr": 0.16666666666666666,
+      "local2x2_image_auroc": 0.9780000000000001,
+      "local2x2_test_fpr": 0.04,
+      "local2x2_tiny_fnr": 0.3333333333333333
+    },
+    {
+      "category": "chewinggum",
+      "seed": 1,
+      "tiny_count": 6,
+      "top1_image_auroc": 0.9922000000000001,
+      "top1_test_fpr": 0.04,
+      "top1_tiny_fnr": 0.16666666666666666,
+      "local2x2_image_auroc": 0.9842,
+      "local2x2_test_fpr": 0.04,
+      "local2x2_tiny_fnr": 0.16666666666666666
+    },
+    {
+      "category": "chewinggum",
+      "seed": 2,
+      "tiny_count": 6,
+      "top1_image_auroc": 0.9778,
+      "top1_test_fpr": 0.04,
+      "top1_tiny_fnr": 0.16666666666666666,
+      "local2x2_image_auroc": 0.9828,
+      "local2x2_test_fpr": 0.04,
+      "local2x2_tiny_fnr": 0.16666666666666666
+    },
+    {
+      "category": "fryum",
+      "seed": 0,
+      "tiny_count": 36,
+      "top1_image_auroc": 0.972,
+      "top1_test_fpr": 0.04,
+      "top1_tiny_fnr": 0.25,
+      "local2x2_image_auroc": 0.9770000000000001,
+      "local2x2_test_fpr": 0.04,
+      "local2x2_tiny_fnr": 0.2777777777777778
+    },
+    {
+      "category": "fryum",
+      "seed": 1,
+      "tiny_count": 36,
+      "top1_image_auroc": 0.9568,
+      "top1_test_fpr": 0.04,
+      "top1_tiny_fnr": 0.3333333333333333,
+      "local2x2_image_auroc": 0.9415999999999999,
+      "local2x2_test_fpr": 0.04,
+      "local2x2_tiny_fnr": 0.4166666666666667
+    },
+    {
+      "category": "fryum",
+      "seed": 2,
+      "tiny_count": 36,
+      "top1_image_auroc": 0.9834,
+      "top1_test_fpr": 0.04,
+      "top1_tiny_fnr": 0.1111111111111111,
+      "local2x2_image_auroc": 0.9812,
+      "local2x2_test_fpr": 0.04,
+      "local2x2_tiny_fnr": 0.25
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 0,
+      "tiny_count": 39,
+      "top1_image_auroc": 0.9363999999999999,
+      "top1_test_fpr": 0.04,
+      "top1_tiny_fnr": 0.46153846153846156,
+      "local2x2_image_auroc": 0.9598000000000001,
+      "local2x2_test_fpr": 0.04,
+      "local2x2_tiny_fnr": 0.1282051282051282
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 1,
+      "tiny_count": 39,
+      "top1_image_auroc": 0.9199999999999999,
+      "top1_test_fpr": 0.04,
+      "top1_tiny_fnr": 0.7692307692307693,
+      "local2x2_image_auroc": 0.9823999999999999,
+      "local2x2_test_fpr": 0.04,
+      "local2x2_tiny_fnr": 0.23076923076923078
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 2,
+      "tiny_count": 39,
+      "top1_image_auroc": 0.9381999999999998,
+      "top1_test_fpr": 0.04,
+      "top1_tiny_fnr": 0.6153846153846154,
+      "local2x2_image_auroc": 0.992,
+      "local2x2_test_fpr": 0.04,
+      "local2x2_tiny_fnr": 0.10256410256410256
+    }
+  ]
+}
