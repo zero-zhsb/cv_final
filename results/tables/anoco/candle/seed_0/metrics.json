@@ -1,0 +1,42 @@
+{
+  "category": "candle",
+  "seed": 0,
+  "reference": "candle/train/good/0023.JPG",
+  "n": 200,
+  "n_tiny": 37,
+  "shared_inference_ms": 201.8328836420551,
+  "elapsed_s": 190.3716333201155,
+  "thresholds": {
+    "mean_5nn": 0.2461347594857216,
+    "anoco_adapted": 0.02160728555172682
+  },
+  "metrics": {
+    "fusion_1nn": {
+      "test_fpr": 0.05,
+      "test_fnr": 0.23,
+      "tiny_fnr": 0.2702702702702703,
+      "image_auroc": 0.9248999999999999,
+      "pixel_auroc": 0.9892556854057306,
+      "calibrated_fpr": 0.15,
+      "calibrated_fnr": 0.15
+    },
+    "mean_5nn": {
+      "test_fpr": 0.05,
+      "test_fnr": 0.23,
+      "tiny_fnr": 0.2702702702702703,
+      "image_auroc": 0.9203,
+      "pixel_auroc": 0.9878141912685058,
+      "calibrated_fpr": 0.14,
+      "calibrated_fnr": 0.18
+    },
+    "anoco_adapted": {
+      "test_fpr": 0.05,
+      "test_fnr": 0.27,
+      "tiny_fnr": 0.2702702702702703,
+      "image_auroc": 0.9393,
+      "pixel_auroc": 0.9904003446149712,
+      "calibrated_fpr": 0.11,
+      "calibrated_fnr": 0.13
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "category": "capsules",
+  "seed": 0,
+  "reference": "capsules/train/good/023.JPG",
+  "n": 160,
+  "n_tiny": 39,
+  "shared_inference_ms": 394.2781438934617,
+  "elapsed_s": 197.742838752456,
+  "thresholds": {
+    "mean_5nn": 0.19378467723727227,
+    "anoco_adapted": 0.011753984307870271
+  },
+  "metrics": {
+    "fusion_1nn": {
+      "test_fpr": 0.05,
+      "test_fnr": 0.04,
+      "tiny_fnr": 0.05128205128205128,
+      "image_auroc": 0.9895,
+      "pixel_auroc": 0.9400339149822917,
+      "calibrated_fpr": 0.016666666666666666,
+      "calibrated_fnr": 0.15
+    },
+    "mean_5nn": {
+      "test_fpr": 0.05,
+      "test_fnr": 0.04,
+      "tiny_fnr": 0.05128205128205128,
+      "image_auroc": 0.9895,
+      "pixel_auroc": 0.9404965668949616,
+      "calibrated_fpr": 0.016666666666666666,
+      "calibrated_fnr": 0.16
+    },
+    "anoco_adapted": {
+      "test_fpr": 0.05,
+      "test_fnr": 0.07,
+      "tiny_fnr": 0.1282051282051282,
+      "image_auroc": 0.9876666666666666,
+      "pixel_auroc": 0.9439524208910275,
+      "calibrated_fpr": 0.016666666666666666,
+      "calibrated_fnr": 0.08
+    }
+  }
+}

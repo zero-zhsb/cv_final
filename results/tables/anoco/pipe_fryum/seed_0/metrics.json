@@ -1,0 +1,46 @@
+{
+  "category": "pipe_fryum",
+  "seed": 0,
+  "reference": "pipe_fryum/train/good/024.JPG",
+  "n": 150,
+  "n_tiny": 39,
+  "shared_inference_ms": 211.15082615986466,
+  "elapsed_s": 132.18460346385837,
+  "thresholds": {
+    "mean_5nn": 0.22780839800834657,
+    "anoco_adapted": 0.026119897514581686
+  },
+  "metrics": {
+    "fusion_1nn": {
+      "test_fpr": 0.04,
+      "test_fnr": 0.3,
+      "tiny_fnr": 0.46153846153846156,
+      "image_auroc": 0.9363999999999999,
+      "pixel_auroc": 0.9916913685783793,
+      "calibrated_fpr": 0.36,
+      "calibrated_fnr": 0.04
+    },
+    "mean_5nn": {
+      "test_fpr": 0.04,
+      "test_fnr": 0.27,
+      "tiny_fnr": 0.4358974358974359,
+      "image_auroc": 0.9408,
+      "pixel_auroc": 0.9914805056143003,
+      "calibrated_fpr": 0.3,
+      "calibrated_fnr": 0.05
+    },
+    "anoco_adapted": {
+      "test_fpr": 0.04,
+      "test_fnr": 0.38,
+      "tiny_fnr": 0.6153846153846154,
+      "image_auroc": 0.9394,
+      "pixel_auroc": 0.991710884271756,
+      "calibrated_fpr": 0.32,
+      "calibrated_fnr": 0.04
+    }
+  },
+  "pixel_backends": {
+    "mean_5nn": "cuda_exact_positive_float32_keys",
+    "anoco_adapted": "cuda_exact_positive_float32_keys"
+  }
+}

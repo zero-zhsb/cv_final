@@ -1,0 +1,16 @@
+{
+  "manifest_id": "51934290ccd342f9f7fa03f9f56c712494cb7b576b7038516efdb41d43b9b2c5",
+  "code_commit": "4e84e103d08c725c86281b08a855cfdde11c274a",
+  "shot": 1,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "query_candidates": 5,
+  "anchor_weight": 1.0,
+  "test_fpr_cap": 0.05,
+  "tiny_mask_fraction_max": 0.001,
+  "smoke": false,
+  "exploratory": true
+}
