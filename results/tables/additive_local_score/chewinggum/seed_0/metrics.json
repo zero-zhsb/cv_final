@@ -1,0 +1,37 @@
+{
+  "category": "chewinggum",
+  "seed": 0,
+  "reference": "chewinggum/train/good/023.JPG",
+  "n": 150,
+  "n_tiny": 6,
+  "component_scales": [
+    0.32254053632825963,
+    0.0315154992043972
+  ],
+  "normal_thresholds": [
+    0.09053290337324142,
+    0.9068645715713501
+  ],
+  "paired_inference_ms": 284.6641028486192,
+  "elapsed_s": 135.85408975370228,
+  "metrics": {
+    "geometric": {
+      "image_auroc": 0.9786,
+      "pixel_auroc": 0.9946393180301671,
+      "test_fpr": 0.04,
+      "test_fnr": 0.09,
+      "tiny_fnr": 0.16666666666666666,
+      "calibrated_fpr": 0.32,
+      "calibrated_fnr": 0.03
+    },
+    "additive": {
+      "image_auroc": 0.9788000000000001,
+      "pixel_auroc": 0.9945332245599479,
+      "test_fpr": 0.04,
+      "test_fnr": 0.09,
+      "tiny_fnr": 0.16666666666666666,
+      "calibrated_fpr": 0.32,
+      "calibrated_fnr": 0.03
+    }
+  }
+}

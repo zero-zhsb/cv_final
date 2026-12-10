@@ -1,0 +1,37 @@
+{
+  "category": "pipe_fryum",
+  "seed": 2,
+  "reference": "pipe_fryum/train/good/026.JPG",
+  "n": 150,
+  "n_tiny": 39,
+  "component_scales": [
+    0.23866450594668248,
+    0.018855776637792587
+  ],
+  "normal_thresholds": [
+    0.14927552640438085,
+    2.417848277091981
+  ],
+  "paired_inference_ms": 337.67581339304644,
+  "elapsed_s": 141.44428332801908,
+  "metrics": {
+    "geometric": {
+      "image_auroc": 0.9268000000000001,
+      "pixel_auroc": 0.9930030231465188,
+      "test_fpr": 0.04,
+      "test_fnr": 0.36,
+      "tiny_fnr": 0.6153846153846154,
+      "calibrated_fpr": 0.22,
+      "calibrated_fnr": 0.11
+    },
+    "additive": {
+      "image_auroc": 0.9211999999999999,
+      "pixel_auroc": 0.993083680117921,
+      "test_fpr": 0.04,
+      "test_fnr": 0.41,
+      "tiny_fnr": 0.6153846153846154,
+      "calibrated_fpr": 0.24,
+      "calibrated_fnr": 0.12
+    }
+  }
+}

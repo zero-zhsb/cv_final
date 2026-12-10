@@ -1,0 +1,37 @@
+{
+  "category": "cashew",
+  "seed": 1,
+  "reference": "cashew/train/good/025.JPG",
+  "n": 150,
+  "n_tiny": 38,
+  "component_scales": [
+    0.21338127782087996,
+    0.014229938387870789
+  ],
+  "normal_thresholds": [
+    0.10916054286062718,
+    2.0488648653030395
+  ],
+  "paired_inference_ms": 363.28937142466503,
+  "elapsed_s": 165.9428945351392,
+  "metrics": {
+    "geometric": {
+      "image_auroc": 0.96,
+      "pixel_auroc": 0.994617026971825,
+      "test_fpr": 0.04,
+      "test_fnr": 0.29,
+      "tiny_fnr": 0.5789473684210527,
+      "calibrated_fpr": 0.0,
+      "calibrated_fnr": 0.48
+    },
+    "additive": {
+      "image_auroc": 0.9588,
+      "pixel_auroc": 0.9948690757996644,
+      "test_fpr": 0.04,
+      "test_fnr": 0.29,
+      "tiny_fnr": 0.5789473684210527,
+      "calibrated_fpr": 0.0,
+      "calibrated_fnr": 0.48
+    }
+  }
+}

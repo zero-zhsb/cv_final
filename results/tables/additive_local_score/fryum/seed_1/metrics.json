@@ -1,0 +1,37 @@
+{
+  "category": "fryum",
+  "seed": 1,
+  "reference": "fryum/train/good/025.JPG",
+  "n": 150,
+  "n_tiny": 36,
+  "component_scales": [
+    0.19264854891088326,
+    0.013285279273986816
+  ],
+  "normal_thresholds": [
+    0.08213117122650147,
+    1.6443685233592988
+  ],
+  "paired_inference_ms": 472.4124004691839,
+  "elapsed_s": 166.0719476668164,
+  "metrics": {
+    "geometric": {
+      "image_auroc": 0.9620000000000001,
+      "pixel_auroc": 0.9740747271347459,
+      "test_fpr": 0.04,
+      "test_fnr": 0.1,
+      "tiny_fnr": 0.2222222222222222,
+      "calibrated_fpr": 0.04,
+      "calibrated_fnr": 0.17
+    },
+    "additive": {
+      "image_auroc": 0.9620000000000001,
+      "pixel_auroc": 0.9751487469154039,
+      "test_fpr": 0.04,
+      "test_fnr": 0.11,
+      "tiny_fnr": 0.25,
+      "calibrated_fpr": 0.04,
+      "calibrated_fnr": 0.17
+    }
+  }
+}
