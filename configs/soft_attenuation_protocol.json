@@ -1,0 +1,14 @@
+{
+  "method": "dominant reference subspace soft attenuation",
+  "backbone": "frozen dinov2_vits14; aligned 448+672 fusion",
+  "fit": "centered covariance of unit-normalized patches in the normal reference bank",
+  "pca_directions": 64,
+  "attenuation": 0.5,
+  "transform": "subtract half the centered projection onto the top PCA subspace, then L2 normalize",
+  "mask": "original fine-grid PCA query foreground",
+  "matching": "exact cosine distance after transform",
+  "image_score": "mean of top 1% raw patch scores",
+  "calibration": "95th percentile of scores on 20 reserved normal images; threshold only",
+  "source": "https://arxiv.org/abs/2611.38044, Section 4.2 appearance branch",
+  "exploratory": true
+}
