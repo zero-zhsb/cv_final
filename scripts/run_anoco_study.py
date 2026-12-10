@@ -4,6 +4,7 @@ import csv
 import json
 import shutil
 from pathlib import Path
+from tempfile import mkdtemp
 from time import perf_counter
 
 from paired_image_auc import load_predictions, np
@@ -33,6 +34,7 @@ def main():
         parser.add_argument(f"--{name}", required=True, type=Path)
     parser.add_argument("--allow-image-root", type=Path, action="append", default=[])
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--resume", action="store_true", help="Reuse completed configurations from this run")
     args = parser.parse_args()
 
     import torch
@@ -57,11 +59,20 @@ def main():
         existing = {(r["category"], int(r["seed"])): r for r in csv.DictReader(handle)
                     if r["variant"] == "fusion448_672" and r["shot"] == "1"}
 
-    args.output.mkdir(parents=True, exist_ok=False)
-    publish(args.output / "protocol.json", dict(manifest_id=manifest_id, code_commit=git_commit(ROOT),
-            shot=1, seeds=[0] if args.smoke else [0, 1, 2], query_candidates=NEIGHBORS,
+    seeds = [0] if args.smoke else [0, 1, 2]
+    code_commit = git_commit(ROOT)
+    expected_protocol = dict(manifest_id=manifest_id, shot=1, seeds=seeds, query_candidates=NEIGHBORS,
             anchor_weight=ANCHOR_WEIGHT, test_fpr_cap=cap, tiny_mask_fraction_max=area_limit,
-            smoke=args.smoke, exploratory=True))
+            smoke=args.smoke, exploratory=True)
+    if args.resume:
+        original = json.loads((args.output / "protocol.json").read_text(encoding="utf-8"))
+        original.pop("code_commit")
+        if original != expected_protocol:
+            parser.error("Resume protocol differs from the original run")
+        print(f"RESUME {args.output} using {code_commit}", flush=True)
+    else:
+        args.output.mkdir(parents=True, exist_ok=False)
+        publish(args.output / "protocol.json", {**expected_protocol, "code_commit": code_commit})
     torch.cuda.set_per_process_memory_fraction(.15)
     inspector = PairedInspector(args.upstream, args.dinov2_repo, args.weights, "cuda:0")
     rng = np.random.default_rng(2618)
@@ -93,16 +104,39 @@ def main():
             raise ValueError(f"Missing normal or tiny-defect samples: {category}")
         normal_draws, tiny_draws = rng.integers(n, size=(4000, n)), rng.integers(t, size=(4000, t))
         ids = [(s["image_path"], s["mask_path"] or "", str(s["label"]), manifest_id) for s in tests]
-        for seed in ([0] if args.smoke else [0, 1, 2]):
+        for seed in seeds:
             start = perf_counter()
-            if shutil.disk_usage(args.output).free < 1024**3:
-                raise RuntimeError("Less than 1 GiB free on output filesystem")
             reference, = item["references"]["1"][str(seed)]
             if len(item["calibration"]) != 20 or reference in item["calibration"]:
                 raise ValueError("Normal reference and calibration images must be disjoint")
             old = baseline[category, 1, seed]
             if (not args.smoke and set(ids) != set(old)) or not set(ids) <= set(old):
                 raise ValueError(f"Baseline identities differ: {category} seed {seed}")
+            target = args.output / category / f"seed_{seed}"
+            metrics_path = target / "metrics.json"
+            if args.resume and metrics_path.exists():
+                result = json.loads(metrics_path.read_text(encoding="utf-8"))
+                if (result["category"], result["seed"], result["reference"], result["n"], result["n_tiny"]) != (
+                        category, seed, reference, len(ids), t):
+                    raise ValueError(f"Saved configuration differs: {target}")
+                scores = np.empty((len(ids), len(names)))
+                with (target / "scores.csv").open(newline="", encoding="utf-8") as handle:
+                    for i, (row, identity) in enumerate(zip(csv.DictReader(handle), ids, strict=True)):
+                        if ((row["image_path"], row["mask_path"], row["label"]) != identity[:3]
+                                or int(row["tiny"]) != int(tiny[i]) or float(row[names[0]]) != old[identity]):
+                            raise ValueError(f"Saved prediction or identity differs: {target}")
+                        scores[i] = [float(row[name]) for name in names]
+                for j, name in enumerate(names):
+                    _, samples = operating_points(labels, tiny, scores[:, j], cap, normal_draws, tiny_draws)
+                    bootstrap[name] += samples
+                completed.append(result)
+                print(f"REUSE {category} seed {seed}", flush=True)
+                continue
+            if shutil.disk_usage(args.output).free < 1024**3:
+                raise RuntimeError("Less than 1 GiB free on output filesystem")
+            if args.resume and target.exists():
+                archive = Path(mkdtemp(prefix=f"{target.name}.interrupted-", dir=target.parent))
+                target.rename(archive / "data")
             print(f"START {category} seed {seed}, {len(tests)} images", flush=True)
             inspector.fit_references([checked(reference)], seed)
             pca_rng = np.random.get_state()
@@ -112,7 +146,6 @@ def main():
             infer_start = perf_counter()
             predictions = [inspector.predict_both(checked(i[0])) for i in ids]
             infer_ms = (perf_counter() - infer_start) * 1000 / len(ids)
-            target = args.output / category / f"seed_{seed}"
             target.mkdir(parents=True)
             scores = np.column_stack(([old[i] for i in ids], np.array([p[1] for p in predictions])))
             with (target / "scores.csv").open("w", newline="", encoding="utf-8") as handle:
@@ -121,7 +154,7 @@ def main():
                 for identity, flag, pair in zip(ids, tiny, scores, strict=True):
                     writer.writerow((*identity[:3], int(flag), *pair))
             np.savez_compressed(target / "patch_maps.npz", maps=np.stack([p[0] for p in predictions]))
-            results = {}
+            results, pixel_backends = {}, {}
             for j, name in enumerate(names):
                 values = scores[:, j]
                 metrics, samples = operating_points(labels, tiny, values, cap, normal_draws, tiny_draws)
@@ -144,15 +177,25 @@ def main():
                             else:
                                 with Image.open(mask) as image:
                                     yield anomaly_map, np.asarray(image) > 0
-                    pixel, _ = gpu_pixel_auc_positive_keys(pairs, "cuda:0", .15)
+                    torch.cuda.empty_cache()
+                    try:
+                        pixel, pixel_info = gpu_pixel_auc_positive_keys(pairs, "cuda:0", .15)
+                    except (MemoryError, torch.cuda.OutOfMemoryError) as error:
+                        print(f"CPU PIXEL FALLBACK {category} seed {seed} {name}: {error}", flush=True)
+                        pixel_info = None
+                    if pixel_info is None:
+                        torch.cuda.empty_cache()
+                        pixel, pixel_info = gpu_pixel_auc_positive_keys(pairs, "cpu")
+                    pixel_backends[name] = pixel_info["backend"]
                     detected = values > thresholds[j - 1]
                     metrics.update(pixel_auroc=pixel, calibrated_fpr=float(detected[labels == 0].mean()),
                                    calibrated_fnr=float((~detected[labels == 1]).mean()))
                 results[name] = metrics
             result = dict(category=category, seed=seed, reference=reference, n=len(tests), n_tiny=t,
                           shared_inference_ms=infer_ms, elapsed_s=perf_counter() - start,
-                          thresholds=dict(zip(METHODS, thresholds.tolist())), metrics=results)
-            publish(target / "metrics.json", result)
+                          thresholds=dict(zip(METHODS, thresholds.tolist())), metrics=results,
+                          pixel_backends=pixel_backends)
+            publish(metrics_path, result)
             completed.append(result)
             print(f"COMPLETE {category} seed {seed}", flush=True)
     summary = {m: {key: float(np.mean([r["metrics"][m][key] for r in completed]))
