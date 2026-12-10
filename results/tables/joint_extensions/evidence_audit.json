@@ -1,0 +1,187 @@
+{
+  "prediction_sources": [
+    {
+      "path": "candle/shot_1/seed_0/predictions.csv",
+      "sha256": "010deeda77b93270ae05992e1ddde8a3c1f488c3c483503d35162f9599f89e60",
+      "rows": 1000
+    },
+    {
+      "path": "candle/shot_1/seed_1/predictions.csv",
+      "sha256": "c95f390a6cdc423cb39f4d96882766a3ce086fc4e2d27ef71ef956f1fe4e1e04",
+      "rows": 1000
+    },
+    {
+      "path": "candle/shot_1/seed_2/predictions.csv",
+      "sha256": "a7aa1869c46d96933149026ff8e4fe5fd729d9d6351596c6423ae81d4389fff9",
+      "rows": 1000
+    },
+    {
+      "path": "candle/shot_8/seed_0/predictions.csv",
+      "sha256": "6421d8ed2795f86e01f847c13fc1a94a1d14cb6f6828348e1d07c626392d2910",
+      "rows": 1000
+    },
+    {
+      "path": "candle/shot_8/seed_1/predictions.csv",
+      "sha256": "e14ed707cdb4ae241d7f0a69fdfd6b59a65a107eb73c2cbe173e59e56fc28eb6",
+      "rows": 1000
+    },
+    {
+      "path": "candle/shot_8/seed_2/predictions.csv",
+      "sha256": "f04e2f0004284dbf7523b935abecf3034055f6fccdf3e17b3d0fcbe3f9b56f35",
+      "rows": 1000
+    },
+    {
+      "path": "capsules/shot_1/seed_0/predictions.csv",
+      "sha256": "aa9e29442d0e68ef1bfb254265ec18982c830517290eccdccffeeeb1ba98fa48",
+      "rows": 800
+    },
+    {
+      "path": "capsules/shot_1/seed_1/predictions.csv",
+      "sha256": "f6c9971060330a7212a084df91035f3d11eaf00fecde7c2fafa7188a7517f28f",
+      "rows": 800
+    },
+    {
+      "path": "capsules/shot_1/seed_2/predictions.csv",
+      "sha256": "37b3b8f01d47abf26778365d1b410471121065b76d67a79c91424a057a181abf",
+      "rows": 800
+    },
+    {
+      "path": "capsules/shot_8/seed_0/predictions.csv",
+      "sha256": "1fd6d0ca43e434e57e0c542d949d6fe46fb9ff710ccfd6d9e69d7e8b7c33b02d",
+      "rows": 800
+    },
+    {
+      "path": "capsules/shot_8/seed_1/predictions.csv",
+      "sha256": "b7ba800cdd8b66df065b935d62d76e3cf36367b8d4dbf48bce82deb51e29ba05",
+      "rows": 800
+    },
+    {
+      "path": "capsules/shot_8/seed_2/predictions.csv",
+      "sha256": "0aebc2b6ac7d90e7269140a89b569696b5e26cf4b1d670a8dcec20202fe85ab5",
+      "rows": 800
+    },
+    {
+      "path": "cashew/shot_1/seed_0/predictions.csv",
+      "sha256": "2a4b51db6dcd88d4d396dca72591bdccdd5fba84e40562e2b35dc87454a4e49b",
+      "rows": 750
+    },
+    {
+      "path": "cashew/shot_1/seed_1/predictions.csv",
+      "sha256": "dcad7089cca8c1789cbed0ce02cd0e36f512b87f905f7fec0f0ad6daf7c70e7f",
+      "rows": 750
+    },
+    {
+      "path": "cashew/shot_1/seed_2/predictions.csv",
+      "sha256": "beca2dbbd91674f7f6085e5b41428103ef4c53bc863c3eca04352dab939720bd",
+      "rows": 750
+    },
+    {
+      "path": "cashew/shot_8/seed_0/predictions.csv",
+      "sha256": "c8ea13199c50845a8243ca76c7ea0d0114a1e4f87510258488c21a8b7a693725",
+      "rows": 750
+    },
+    {
+      "path": "cashew/shot_8/seed_1/predictions.csv",
+      "sha256": "54be5ca2da46f602c94d63a114b4ba7cb45b46c1eed8ac16d310b872bc3280ab",
+      "rows": 750
+    },
+    {
+      "path": "cashew/shot_8/seed_2/predictions.csv",
+      "sha256": "a8f29ea100610618d72897b183c68429d9cedfb392c3811fb6e1ae19bccc4fea",
+      "rows": 750
+    },
+    {
+      "path": "chewinggum/shot_1/seed_0/predictions.csv",
+      "sha256": "69b9eca04ae7838ae5a35fb18ce6054d93e8494f4e28d65a1517fe7dbabd72bf",
+      "rows": 750
+    },
+    {
+      "path": "chewinggum/shot_1/seed_1/predictions.csv",
+      "sha256": "a1265104656c6d95f499b1ba220342fcc7de4d3fe0e5d58048d0c6b540a25ce1",
+      "rows": 750
+    },
+    {
+      "path": "chewinggum/shot_1/seed_2/predictions.csv",
+      "sha256": "932fab69d61227bc7154092d48326c36a13c9fb69cfdd0799f78864bc3986810",
+      "rows": 750
+    },
+    {
+      "path": "chewinggum/shot_8/seed_0/predictions.csv",
+      "sha256": "b00cd92e49f9812def473a86247d0b76c0258f91939714e7a6c2654187625b2c",
+      "rows": 750
+    },
+    {
+      "path": "chewinggum/shot_8/seed_1/predictions.csv",
+      "sha256": "21464cf95afc19fd5d676e9e82f34b67102534f23b238f312f96837acb305394",
+      "rows": 750
+    },
+    {
+      "path": "chewinggum/shot_8/seed_2/predictions.csv",
+      "sha256": "b52a4e1916207ea29a88c3edad167f8cb3d849172ac4f1cc00ad7b7f5be174ed",
+      "rows": 750
+    },
+    {
+      "path": "fryum/shot_1/seed_0/predictions.csv",
+      "sha256": "50d72f6334fc4995d54213c1a9eb0a061e1fdf052e9eeb3695f70c8047377b16",
+      "rows": 750
+    },
+    {
+      "path": "fryum/shot_1/seed_1/predictions.csv",
+      "sha256": "69b3b41b35771301107ca520decb4cfdd42d1600696e4d5b2a035f358a7bd152",
+      "rows": 750
+    },
+    {
+      "path": "fryum/shot_1/seed_2/predictions.csv",
+      "sha256": "858d236dd618e73dd3d0a6155ffec63485cfd9ccd74d86241abb8e161276d6af",
+      "rows": 750
+    },
+    {
+      "path": "fryum/shot_8/seed_0/predictions.csv",
+      "sha256": "41531e9ed1c902a3a46a3d287f30d85bc015cd76a86d7f7a50d500ccd8762184",
+      "rows": 750
+    },
+    {
+      "path": "fryum/shot_8/seed_1/predictions.csv",
+      "sha256": "c706da8a5c32295c7f0fd64c1fae1819e2ae8bb7e9116fdfa0beda9ef7e37e7a",
+      "rows": 750
+    },
+    {
+      "path": "fryum/shot_8/seed_2/predictions.csv",
+      "sha256": "0a9d945d9b8864e671cbe12c9c94e6b634fda226271f32afea2f8103ac08e4dd",
+      "rows": 750
+    },
+    {
+      "path": "pipe_fryum/shot_1/seed_0/predictions.csv",
+      "sha256": "94446353b3f7e68437647ad39b076fc3d6fc11ce13f38b359283d824f08713cb",
+      "rows": 750
+    },
+    {
+      "path": "pipe_fryum/shot_1/seed_1/predictions.csv",
+      "sha256": "8cee78b3bd0e3b80b12be4908446e671a93c0ca492dca291243c701703a64632",
+      "rows": 750
+    },
+    {
+      "path": "pipe_fryum/shot_1/seed_2/predictions.csv",
+      "sha256": "0c7a060314ea4e8397571fe2388576ce012b49cfa769899ec2185f61e6a87e3c",
+      "rows": 750
+    },
+    {
+      "path": "pipe_fryum/shot_8/seed_0/predictions.csv",
+      "sha256": "d929ead661b00d8e35ea4c7251813f62ba00c78f8b39b328ead2d467455622fa",
+      "rows": 750
+    },
+    {
+      "path": "pipe_fryum/shot_8/seed_1/predictions.csv",
+      "sha256": "a5bd30936c46b6da41b8c1b78b409f703288c05c161af9e561cf4a65ec8a6f56",
+      "rows": 750
+    },
+    {
+      "path": "pipe_fryum/shot_8/seed_2/predictions.csv",
+      "sha256": "9e5840117b72452413015900f5f4b81a6f913fd8bc20d471feaa76466b4f0a40",
+      "rows": 750
+    }
+  ],
+  "selected_rows": 11520,
+  "baseline_parity_configurations": 36,
+  "max_baseline_patch_delta": 0.0
+}

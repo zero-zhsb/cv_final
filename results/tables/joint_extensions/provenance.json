@@ -1,0 +1,12 @@
+{
+  "study_source_commit": "30ba621c4144e91e47f85739198087817e54f5a9",
+  "source_hashes_verified_at_study_commit": true,
+  "method_results": 180,
+  "configurations": 36,
+  "completion_exit_code": 0,
+  "completion_log_sha256": "26c5dec0dfc5315f3dfec3952ecd3ed4245e8d5813536e4b14531047565aed8a",
+  "selected_method": "peak_preserving_diffusion",
+  "aggregation": "six equally weighted categories, then three seeds; population SD",
+  "source_protocol": "protocol.json",
+  "summary_recomputed_from_completed": true
+}

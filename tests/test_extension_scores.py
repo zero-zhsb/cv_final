@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from src.part3.extension_scores import edge_diffusion,appearance_distance
+from src.part3.extension_scores import edge_diffusion,appearance_distance,peak_preserving_diffusion
 
 
 class ExtensionTests(unittest.TestCase):
@@ -28,6 +28,17 @@ class ExtensionTests(unittest.TestCase):
         x=np.arange(32,dtype='float32').reshape(4,8)
         np.testing.assert_array_equal(appearance_distance(x,x,np.ones(8)),np.zeros(4))
         self.assertTrue((appearance_distance(x,x+1,np.ones(8))>0).all())
+
+    def test_peak_version_preserves_foreground_scores_and_matches_study(self):
+        rng=np.random.default_rng(9)
+        f=rng.normal(size=(4,5,3)).astype('float32')
+        f/=np.linalg.norm(f,axis=-1,keepdims=True)
+        m=rng.random((4,5))>.3
+        s=np.where(m,rng.random((4,5)),0).astype('float32')
+        out=peak_preserving_diffusion(s,f,m)
+        np.testing.assert_array_equal(out,np.maximum(s,edge_diffusion(s,f,m)))
+        self.assertTrue((out[m]>=s[m]).all())
+        self.assertTrue((out[~m]==0).all())
 
 
 if __name__=='__main__':unittest.main()

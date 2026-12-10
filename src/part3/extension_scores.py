@@ -32,6 +32,12 @@ def edge_diffusion(scores, features, mask, steps=2, restart=.5, temperature=.1):
     return current.astype('float32')
 
 
+def peak_preserving_diffusion(scores, features, mask):
+    """Keep original peaks while adding fixed feature-guided neighbor support."""
+    diffused = edge_diffusion(scores, features, mask)
+    return np.where(mask, np.maximum(scores, diffused), 0).astype('float32')
+
+
 def appearance_descriptors(image, grid):
     """Per-patch Lab mean/std and gradient magnitude mean/std, aligned to ViT."""
     import cv2

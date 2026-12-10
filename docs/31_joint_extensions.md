@@ -1,5 +1,44 @@
 # 在多尺度＋局部子空间＋密度校正上叠加空间与外观模块
 
+## 完整结果与可用版本
+
+五组方法均完成六类、1/8-shot、三个 seed，共 180 条结果，退出码为 0。选择保留峰值的空间传播作为新增可选方法，原方法仍可独立运行。图像分数仍为最高 1% patch 分数的平均值；传播在 patch 网格上、图像分数汇总及异常图插值之前执行。
+
+| Shot | 方法 | Image AUROC | Pixel AUROC | 校准漏检率 | 校准误报率 |
+|---|---|---:|---:|---:|---:|
+| 1 | 原 joint-density | 95.832% | 98.365% | 17.78% | 13.63% |
+| 1 | ＋保留峰值传播 | 95.840% | 98.407% | 17.61% | 13.46% |
+| 8 | 原 joint-density | 97.386% | 98.565% | 11.78% | 14.81% |
+| 8 | ＋保留峰值传播 | 97.395% | 98.593% | 11.89% | 14.81% |
+
+像素 AUROC 在全部 36 个配对配置中上升，1/8-shot 平均增益分别为 0.041/0.027 个百分点。图像 AUROC 平均仅增加 0.008/0.009 个百分点；部分配置下降，不将其表述为显著的检测提升。在每类经验误报率不超过 5% 的评估点，两种方法的平均实际误报率均为 4.33%；漏检率在 1-shot 为 19.72% → 19.56%，8-shot 为 13.94% → 14.06%。
+
+普通空间传播在 8-shot 的两个 AUROC 为 97.409%/98.637%，高于峰值版本，但在 1-shot 降低 Image AUROC。颜色/梯度融合的 1/8-shot Image AUROC 为 92.807%/91.716%，不作为推荐版本。五组完整数据和 seed 波动见 [summary.json](../results/tables/joint_extensions/summary.json)，逐配置记录见 [completed.json](../results/tables/joint_extensions/completed.json)。
+
+研究代码的版本及原始源文件哈希保存在 [provenance.json](../results/tables/joint_extensions/provenance.json) 与 [protocol.json](../results/tables/joint_extensions/protocol.json)。研究在已用于前期开发的六类测试集上进行，且新增版本是在比较这些结果后选定的；尚无独立测试集验证，也未证明图像指标增益有统计显著性。未补测新增版本的完整建库/推理成本，不沿用原版本效率数字代表新增版本。
+
+### 新产品图推理
+
+按复现手册准备固定版本的依赖、权重和数据后运行：
+
+```bash
+python scripts/inspect_product.py \
+  --method fusion448_672_joint_density_peak \
+  --image /path/to/product.jpg --category cashew --shot 8 --seed 0 \
+  --data-root /path/to/VisA_pytorch/1cls --device cuda:0 \
+  --output runs/product_peak
+```
+
+原方法名 `fusion448_672_joint_density` 保持可用。新增模式同样只使用正常参考图拟合统计，20 张正常校准图确定该模式自身的阈值，不使用测试标签拟合模型。
+
+### 验证范围
+
+本地测试共 43 项，36 项通过、7 项因 CUDA/模型环境或 Windows 符号链接条件跳过。新增测试验证峰值版本与研究公式逐元素一致、保留前景峰值且不向背景传播。
+
+服务器在 cashew、seed 0、1/8-shot 各两张正常图上复核新推理模式：与研究入口及全量实验保存的 patch 图、图像分数的最大差均为 0，见 [integration_audit.json](../results/tables/joint_extensions/integration_audit.json)。这是 CUDA 后端的集成核验，未单独核验新增模式的 CPU 后端。
+
+基线与峰值版本的 11,520 条逐图预测见 [selected_predictions.csv](../results/tables/joint_extensions/selected_predictions.csv)，已重算核对全部 72 组 Image AUROC、校准误报率和漏检率。原研究全部 36 个配置的基线与旧入口的最大 patch 分数差为 0；预测来源哈希见 [evidence_audit.json](../results/tables/joint_extensions/evidence_audit.json)。其余三组的逐配置指标保留在 completed.json，完整 patch 图仍保存在实验输出目录。
+
 ## 固定基线与问题
 
 基线是已合并 main 的 `fusion448_672_joint_density`：冻结 DINOv2 ViT-S/14，448+672 对齐特征，正常参考特征聚类、局部 PCA 残差与密度校正最近邻距离的几何均值。已有 1-shot 图像/像素 AUROC 为 95.83%/98.37%，8-shot 为 97.39%/98.57%。

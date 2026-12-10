@@ -16,7 +16,8 @@ for name in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--method", choices=("template", "part2_448", "scale672", "fusion448_672", "fusion448_672_oas",
-                                           "fusion448_672_nn_subspace", "fusion448_672_density", "fusion448_672_joint_density"),
+                                           "fusion448_672_nn_subspace", "fusion448_672_density", "fusion448_672_joint_density",
+                                           "fusion448_672_joint_density_peak"),
                         default="fusion448_672")
     parser.add_argument("--image", type=Path, nargs="+", required=True)
     parser.add_argument("--category", required=True)
@@ -64,7 +65,8 @@ def main():
         weights = ROOT / "weights/dinov2_vits14_pretrain.pth"
         sources = json.loads((ROOT / "results/tables/part3_multiscale/sources.json").read_text())
         local_modes = {'fusion448_672_nn_subspace': 'nn_subspace',
-                       'fusion448_672_density': 'density', 'fusion448_672_joint_density': 'joint_density'}
+                       'fusion448_672_density': 'density', 'fusion448_672_joint_density': 'joint_density',
+                       'fusion448_672_joint_density_peak': 'joint_density_peak'}
         source = sources["fusion448_672" if args.method == "fusion448_672_oas" or args.method in local_modes else args.method]
         if not weights.is_file() or not upstream.is_dir() or not dinov2.is_dir():
             parser.error("Set up the pinned DINOv2 weights and source repositories first")

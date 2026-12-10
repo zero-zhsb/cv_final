@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "backend": "torch-gpu",
+  "comparisons": [
+    {
+      "shot": 1,
+      "seed": 0,
+      "category": "cashew",
+      "image": "cashew/test/good/006.JPG",
+      "patch_delta": 0.0,
+      "cached_patch_delta": 0.0,
+      "image_score_delta": 0.0
+    },
+    {
+      "shot": 1,
+      "seed": 0,
+      "category": "cashew",
+      "image": "cashew/test/good/012.JPG",
+      "patch_delta": 0.0,
+      "cached_patch_delta": 0.0,
+      "image_score_delta": 0.0
+    },
+    {
+      "shot": 8,
+      "seed": 0,
+      "category": "cashew",
+      "image": "cashew/test/good/006.JPG",
+      "patch_delta": 0.0,
+      "cached_patch_delta": 0.0,
+      "image_score_delta": 0.0
+    },
+    {
+      "shot": 8,
+      "seed": 0,
+      "category": "cashew",
+      "image": "cashew/test/good/012.JPG",
+      "patch_delta": 0.0,
+      "cached_patch_delta": 0.0,
+      "image_score_delta": 0.0
+    }
+  ]
+}

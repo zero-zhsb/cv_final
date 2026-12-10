@@ -10,7 +10,7 @@ from src.part3.local_statistics import fit_local_statistics, compose_score
 
 class LocalStatisticsInspector(AnomalyDINOInspector):
     def __init__(self, *args, mode='joint_density', **kwargs):
-        if mode not in {'nn_subspace', 'density', 'joint_density'}:
+        if mode not in {'nn_subspace', 'density', 'joint_density', 'joint_density_peak'}:
             raise ValueError('Unknown local-statistics scoring mode')
         super().__init__(*args, resolution=672, **kwargs)
         attach_multiscale(self.backbone)
@@ -60,11 +60,15 @@ class LocalStatisticsInspector(AnomalyDINOInspector):
         residual = torch.stack(energies).min(0).values.cpu().numpy()
         output = np.zeros(len(mask), dtype='float32')
         output[mask] = compose_score(nearest.reshape(-1)/2, residual,
-                                     self.statistics['radii'][clusters], self.mode)
+                                     self.statistics['radii'][clusters],
+                                     'joint_density' if self.mode == 'joint_density_peak' else self.mode)
+        patch = output.reshape(grid)
+        if self.mode == 'joint_density_peak':
+            from src.part3.extension_scores import peak_preserving_diffusion
+            patch = peak_preserving_diffusion(patch, raw.reshape(*grid, -1), mask.reshape(grid))
         self.synchronize()
         elapsed = (time.perf_counter()-start)*1000
-        patch = output.reshape(grid)
-        return {'score': image_score(output), 'patch_map': patch,
+        return {'score': image_score(patch), 'patch_map': patch,
                 'anomaly_map': self.utils.dists2map(patch, image.shape).astype('float32') if render_map else None,
                 'inference_ms': elapsed, 'image_shape': list(image.shape[:2]),
                 'spatial_shape': list(tensor.shape[1:])}

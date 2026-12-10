@@ -47,6 +47,7 @@ Part 1、Part 2 的源码、工具、早期和正式实验结果均保留在原�
 | [报告效率补测](docs/26_report_efficiency.md) | 五方法同会话延迟、建库、显存与测量范围 |
 | [OAS 模块](docs/25_multiscale_oas.md) | 度量改进、完整结果和检测/定位取舍 |
 | [子空间与密度校正](docs/29_local_statistics.md) | 三种评分、1/8-shot 对照和新图推理 |
+| [保留峰值的空间传播](docs/31_joint_extensions.md) | 在多尺度＋子空间＋密度校正上叠加传播，完整 1/8-shot 对照 |
 | [来源记录](docs/07_sources_and_adaptations.md) | 数据、预训练模型、代码及适配来源 |
 | [历史归档](archive/README.md) | 期中材料、初期计划和对应生成工具 |
 
