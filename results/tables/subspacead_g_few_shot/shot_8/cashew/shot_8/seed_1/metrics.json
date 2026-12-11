@@ -1,0 +1,35 @@
+{
+  "configuration": "cashew/shot_8/seed_1",
+  "category": "cashew",
+  "seed": 1,
+  "shot": 8,
+  "references": [
+    "cashew/train/good/032.JPG",
+    "cashew/train/good/033.JPG",
+    "cashew/train/good/034.JPG",
+    "cashew/train/good/035.JPG",
+    "cashew/train/good/036.JPG",
+    "cashew/train/good/037.JPG",
+    "cashew/train/good/038.JPG",
+    "cashew/train/good/039.JPG"
+  ],
+  "threshold": 10.422221946716311,
+  "test_count": 150,
+  "normal_count": 50,
+  "anomaly_count": 100,
+  "pca_components": 1029,
+  "memory_bank_ms": 333068.8903387636,
+  "image_auroc": 0.9836,
+  "pixel_auroc": 0.9920176035681333,
+  "pixel_backend_details": {
+    "backend": "cuda_exact_positive_float32_keys",
+    "histogram_bytes": 18881716,
+    "positive_unique_keys": 2360214,
+    "positive_pixels": 2530212,
+    "negative_pixels": 222203388,
+    "peak_evaluator_gpu_mib": 4387.74365234375,
+    "gpu_fraction_cap": 0.25
+  },
+  "peak_gpu_memory_mib": 5924.40087890625,
+  "mean_inference_ms": 904.8679885889093
+}

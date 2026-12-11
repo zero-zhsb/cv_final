@@ -1,0 +1,31 @@
+{
+  "configuration": "fryum/shot_4/seed_0",
+  "category": "fryum",
+  "seed": 0,
+  "shot": 4,
+  "references": [
+    "fryum/train/good/024.JPG",
+    "fryum/train/good/025.JPG",
+    "fryum/train/good/026.JPG",
+    "fryum/train/good/027.JPG"
+  ],
+  "threshold": 11.376940155029297,
+  "test_count": 150,
+  "normal_count": 50,
+  "anomaly_count": 100,
+  "pca_components": 971,
+  "memory_bank_ms": 168947.91952241212,
+  "image_auroc": 0.9811999999999999,
+  "pixel_auroc": 0.9719124338898595,
+  "pixel_backend_details": {
+    "backend": "cuda_exact_positive_float32_keys",
+    "histogram_bytes": 35897348,
+    "positive_unique_keys": 4487168,
+    "positive_pixels": 5186101,
+    "negative_pixels": 219813899,
+    "peak_evaluator_gpu_mib": 4421.96337890625,
+    "gpu_fraction_cap": 0.25
+  },
+  "peak_gpu_memory_mib": 5923.93017578125,
+  "mean_inference_ms": 897.4322252472242
+}
