@@ -1,0 +1,50 @@
+{
+  "method": "fusion448_672_joint_density_peak_2x2",
+  "image": "006.JPG",
+  "category": "pipe_fryum",
+  "shot": 8,
+  "seed": 0,
+  "device": "cuda:0",
+  "backend": "torch-gpu",
+  "manifest_id": "51934290ccd342f9f7fa03f9f56c712494cb7b576b7038516efdb41d43b9b2c5",
+  "score": 0.05970672983676195,
+  "threshold": 0.07651696023531261,
+  "decision": "OK",
+  "image_shape": [
+    1154,
+    1300
+  ],
+  "inference_ms": 230.2578343078494,
+  "reference_images": [
+    "pipe_fryum/train/good/024.JPG",
+    "pipe_fryum/train/good/025.JPG",
+    "pipe_fryum/train/good/026.JPG",
+    "pipe_fryum/train/good/027.JPG",
+    "pipe_fryum/train/good/028.JPG",
+    "pipe_fryum/train/good/029.JPG",
+    "pipe_fryum/train/good/030.JPG",
+    "pipe_fryum/train/good/031.JPG"
+  ],
+  "calibration_count": 20,
+  "fit_details": {
+    "mode": "joint_density_peak",
+    "image_aggregation": "local2x2",
+    "reference_count": 8,
+    "bank_patches": 165888,
+    "sample_count": 16000,
+    "cluster_count": 8,
+    "pca_variance": 0.99,
+    "ranks": [
+      231,
+      227,
+      224,
+      241,
+      243,
+      237,
+      243,
+      265
+    ],
+    "radius_floor": 0.01,
+    "backbone_frozen": true
+  }
+}
