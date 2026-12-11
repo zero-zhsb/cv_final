@@ -40,7 +40,7 @@ def manifest_path(root: Path, relative: str, allowed_roots=()) -> Path:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.set_defaults(variant="oas")
+    parser.add_argument("--variant", choices=["oas", "soft_attenuation"], default="oas")
     parser.add_argument("--data-root", required=True, type=Path)
     parser.add_argument("--manifest", type=Path, default=ROOT / "manifests/visa_1cls.json")
     parser.add_argument("--upstream", type=Path, default=ROOT / "third_party/AnomalyDINO")
@@ -73,6 +73,15 @@ def main():
     import torch
     from src.part2.inspector import UPSTREAM_COMMIT
     from src.part3.oas import OASInspector as AnomalyDINOInspector
+    sources = [ROOT / "scripts/run_oas.py", ROOT / "src/part3/oas.py", ROOT / "src/part3/multiscale.py",
+               ROOT / "src/part3/features.py", ROOT / "src/part2/inspector.py", ROOT / "src/part2/maps.py",
+               ROOT / "src/part2/gpu_index.py"]
+    protocol_path = ROOT / "configs/part3_oas_protocol.json"
+    if args.variant == "soft_attenuation":
+        from src.part3.soft_attenuation import SoftAttenuationInspector as AnomalyDINOInspector
+        sources.append(ROOT / "src/part3/soft_attenuation.py")
+        protocol_path = ROOT / "configs/soft_attenuation_protocol.json"
+    sources.append(protocol_path)
     if args.device.startswith("cuda"):
         torch.cuda.set_per_process_memory_fraction(args.gpu_memory_fraction, args.device)
     def checked_image(relative):
@@ -111,12 +120,12 @@ def main():
     args.output.mkdir(parents=True)
     metadata = {"status": "running", "method": f"anomalydino_multiscale_{args.variant}", "run_id": args.output.name,
                 "manifest_id": manifest_id, "code_commit": git_commit(ROOT),
-                "source_sha256": {str(path.relative_to(ROOT)): digest(path) for path in [ROOT / "scripts/run_oas.py", ROOT / "src/part3/oas.py", ROOT / "src/part3/multiscale.py", ROOT / "src/part3/features.py", ROOT / "configs/part3_oas_protocol.json", ROOT / "src/part2/inspector.py", ROOT / "src/part2/maps.py", ROOT / "src/part2/gpu_index.py"]},
+                "source_sha256": {str(path.relative_to(ROOT)): digest(path) for path in sources},
                 "code_dirty": bool(subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"], text=True).strip()),
                 "upstream_commit": UPSTREAM_COMMIT, "dinov2_commit": git_commit(args.dinov2_repo),
                 "weights_sha256": digest(args.weights), "device": args.device,
                 "torch": torch.__version__, "cuda_build": torch.version.cuda,
-                "model": "dinov2_vits14", "resolution": 672, "preprocess": "agnostic", "variant": args.variant, "protocol": json.loads((ROOT / "configs/part3_oas_protocol.json").read_text()),
+                "model": "dinov2_vits14", "resolution": 672, "preprocess": "agnostic", "variant": args.variant, "protocol": json.loads(protocol_path.read_text()),
                 "precision": "float32", "faiss": "cpu" if args.knn_backend == "cpu-faiss" else "CPU normalization only",
                 "knn_backend": args.knn_backend, "knn_search": "exhaustive variant metric, exact k=1 per search, no approximate search", "threads": args.threads,
                 "map_storage": args.map_storage, "warmup_iters": args.warmup_iters,

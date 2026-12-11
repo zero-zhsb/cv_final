@@ -1,0 +1,46 @@
+{
+  "category": "chewinggum",
+  "seed": 1,
+  "reference": "chewinggum/train/good/024.JPG",
+  "n": 150,
+  "n_tiny": 6,
+  "shared_inference_ms": 430.95693736026686,
+  "elapsed_s": 114.05827162694186,
+  "thresholds": {
+    "mean_5nn": 0.2241656832396984,
+    "anoco_adapted": 0.026024939864873888
+  },
+  "metrics": {
+    "fusion_1nn": {
+      "test_fpr": 0.04,
+      "test_fnr": 0.08,
+      "tiny_fnr": 0.16666666666666666,
+      "image_auroc": 0.9922000000000001,
+      "pixel_auroc": 0.9945202681247978,
+      "calibrated_fpr": 0.08,
+      "calibrated_fnr": 0.02
+    },
+    "mean_5nn": {
+      "test_fpr": 0.04,
+      "test_fnr": 0.08,
+      "tiny_fnr": 0.16666666666666666,
+      "image_auroc": 0.9922000000000001,
+      "pixel_auroc": 0.9948535911793435,
+      "calibrated_fpr": 0.1,
+      "calibrated_fnr": 0.02
+    },
+    "anoco_adapted": {
+      "test_fpr": 0.04,
+      "test_fnr": 0.08,
+      "tiny_fnr": 0.16666666666666666,
+      "image_auroc": 0.989,
+      "pixel_auroc": 0.9930471381633635,
+      "calibrated_fpr": 0.16,
+      "calibrated_fnr": 0.03
+    }
+  },
+  "pixel_backends": {
+    "mean_5nn": "cuda_exact_positive_float32_keys",
+    "anoco_adapted": "cuda_exact_positive_float32_keys"
+  }
+}
