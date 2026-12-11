@@ -1,0 +1,31 @@
+{
+  "configuration": "chewinggum/shot_4/seed_1",
+  "category": "chewinggum",
+  "seed": 1,
+  "shot": 4,
+  "references": [
+    "chewinggum/train/good/027.JPG",
+    "chewinggum/train/good/028.JPG",
+    "chewinggum/train/good/029.JPG",
+    "chewinggum/train/good/030.JPG"
+  ],
+  "threshold": 13.12244272232056,
+  "test_count": 150,
+  "normal_count": 50,
+  "anomaly_count": 100,
+  "pca_components": 1025,
+  "memory_bank_ms": 191145.09215857834,
+  "image_auroc": 0.9912000000000001,
+  "pixel_auroc": 0.9965262284137587,
+  "pixel_backend_details": {
+    "backend": "cuda_exact_positive_float32_keys",
+    "histogram_bytes": 9396028,
+    "positive_unique_keys": 1174503,
+    "positive_pixels": 1271411,
+    "negative_pixels": 223781989,
+    "peak_evaluator_gpu_mib": 4369.650390625,
+    "gpu_fraction_cap": 0.25
+  },
+  "peak_gpu_memory_mib": 5923.45947265625,
+  "mean_inference_ms": 966.408919977645
+}

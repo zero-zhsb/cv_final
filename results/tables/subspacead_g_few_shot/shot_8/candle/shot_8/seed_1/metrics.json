@@ -1,0 +1,35 @@
+{
+  "configuration": "candle/shot_8/seed_1",
+  "category": "candle",
+  "seed": 1,
+  "shot": 8,
+  "references": [
+    "candle/train/good/0034.JPG",
+    "candle/train/good/0035.JPG",
+    "candle/train/good/0036.JPG",
+    "candle/train/good/0037.JPG",
+    "candle/train/good/0038.JPG",
+    "candle/train/good/0039.JPG",
+    "candle/train/good/0040.JPG",
+    "candle/train/good/0041.JPG"
+  ],
+  "threshold": 13.577751207351685,
+  "test_count": 200,
+  "normal_count": 100,
+  "anomaly_count": 100,
+  "pca_components": 958,
+  "memory_bank_ms": 337268.5889489949,
+  "image_auroc": 0.9516,
+  "pixel_auroc": 0.9943419174342449,
+  "pixel_backend_details": {
+    "backend": "cuda_exact_positive_float32_keys",
+    "histogram_bytes": 3205004,
+    "positive_unique_keys": 400625,
+    "positive_pixels": 405291,
+    "negative_pixels": 299537109,
+    "peak_evaluator_gpu_mib": 4358.78515625,
+    "gpu_fraction_cap": 0.25
+  },
+  "peak_gpu_memory_mib": 5924.40087890625,
+  "mean_inference_ms": 893.8951869215816
+}

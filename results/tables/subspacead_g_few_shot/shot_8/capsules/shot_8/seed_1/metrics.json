@@ -1,0 +1,35 @@
+{
+  "configuration": "capsules/shot_8/seed_1",
+  "category": "capsules",
+  "seed": 1,
+  "shot": 8,
+  "references": [
+    "capsules/train/good/034.JPG",
+    "capsules/train/good/035.JPG",
+    "capsules/train/good/036.JPG",
+    "capsules/train/good/037.JPG",
+    "capsules/train/good/038.JPG",
+    "capsules/train/good/039.JPG",
+    "capsules/train/good/040.JPG",
+    "capsules/train/good/041.JPG"
+  ],
+  "threshold": 11.473703575134282,
+  "test_count": 160,
+  "normal_count": 60,
+  "anomaly_count": 100,
+  "pca_components": 1015,
+  "memory_bank_ms": 331116.24721065164,
+  "image_auroc": 0.9853333333333334,
+  "pixel_auroc": 0.9888847132776029,
+  "pixel_backend_details": {
+    "backend": "cuda_exact_positive_float32_keys",
+    "histogram_bytes": 6414076,
+    "positive_unique_keys": 801759,
+    "positive_pixels": 816344,
+    "negative_pixels": 239183656,
+    "peak_evaluator_gpu_mib": 4363.962890625,
+    "gpu_fraction_cap": 0.25
+  },
+  "peak_gpu_memory_mib": 5924.40087890625,
+  "mean_inference_ms": 904.376524296822
+}
