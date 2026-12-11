@@ -38,6 +38,15 @@ def peak_preserving_diffusion(scores, features, mask):
     return np.where(mask, np.maximum(scores, diffused), 0).astype('float32')
 
 
+def local_window_score(scores):
+    """Maximum mean of a contiguous 2x2 patch window; no map modification."""
+    grid = np.asarray(scores, dtype=np.float64)
+    if grid.ndim != 2 or min(grid.shape) < 2 or not np.isfinite(grid).all():
+        raise ValueError('Expected a finite patch grid of at least 2x2')
+    return float((grid[:-1, :-1] + grid[1:, :-1]
+                  + grid[:-1, 1:] + grid[1:, 1:]).max() / 4)
+
+
 def appearance_descriptors(image, grid):
     """Per-patch Lab mean/std and gradient magnitude mean/std, aligned to ViT."""
     import cv2
