@@ -1,0 +1,513 @@
+{
+  "status": "completed",
+  "method": "anomalydino_multiscale_soft_attenuation",
+  "run_id": "full",
+  "manifest_id": "51934290ccd342f9f7fa03f9f56c712494cb7b576b7038516efdb41d43b9b2c5",
+  "code_commit": "8995c13a7aa5685148383bd15b3a76776a148d6a",
+  "source_sha256": {
+    "scripts/run_oas.py": "2e463378489941e570572e5af11b0fdb15aed4d0b939e8b287236f9f266d9206",
+    "src/part3/oas.py": "7f0c69157623a6c2df135b896af3dd392b2c70b645873e0f2ae4d1cdad0f0dac",
+    "src/part3/multiscale.py": "3b6c12a735db5bca5e30a26ed7b7a1f7c6ba7b692e4ecc685c956d5921b4d5f8",
+    "src/part3/features.py": "aaf16b7da00bb8ce2b146a35a1429e1626f543de1a516be3e6be757af35eb71c",
+    "src/part2/inspector.py": "234f99addb177667f9c6962e5439f490a86fc6f2284dfde5d9d3cb26efddac7b",
+    "src/part2/maps.py": "46e7ecbab80c03d15bcd628141b166bff76cef32d15b979a14b4cc0011c892b9",
+    "src/part2/gpu_index.py": "e6f8f5f4604bdcf1607672fcf6e1853d20d32de86be05c38de0ea49cacf62d20",
+    "src/part3/soft_attenuation.py": "ac0af9f1e957563772bdbe9900ae89f57b47954a9b356306d6c03662f6d5cc77",
+    "configs/soft_attenuation_protocol.json": "9df5a02c8e7725fe4f7b8135e94af48ab646bbc7077b52abcc1058d721bea07d"
+  },
+  "code_dirty": false,
+  "upstream_commit": "b9d1c2648e3a5247437d4d953d907a8f3d994457",
+  "dinov2_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "device": "cuda:0",
+  "torch": "2.5.1+cu124",
+  "cuda_build": "12.4",
+  "model": "dinov2_vits14",
+  "resolution": 672,
+  "preprocess": "agnostic",
+  "variant": "soft_attenuation",
+  "protocol": {
+    "method": "dominant reference subspace soft attenuation",
+    "backbone": "frozen dinov2_vits14; aligned 448+672 fusion",
+    "fit": "centered covariance of unit-normalized patches in the normal reference bank",
+    "pca_directions": 64,
+    "attenuation": 0.5,
+    "transform": "subtract half the centered projection onto the top PCA subspace, then L2 normalize",
+    "mask": "original fine-grid PCA query foreground",
+    "matching": "exact cosine distance after transform",
+    "image_score": "mean of top 1% raw patch scores",
+    "calibration": "95th percentile of scores on 20 reserved normal images; threshold only",
+    "source": "https://arxiv.org/abs/2611.38044, Section 4.2 appearance branch",
+    "exploratory": true
+  },
+  "precision": "float32",
+  "faiss": "CPU normalization only",
+  "knn_backend": "torch-gpu",
+  "knn_search": "exhaustive variant metric, exact k=1 per search, no approximate search",
+  "threads": 2,
+  "map_storage": "patch",
+  "warmup_iters": 5,
+  "gpu_memory_fraction_cap": 0.15,
+  "started_at_utc": "2026-12-10T05:13:26.205762+00:00",
+  "allowed_image_roots": [
+    "/data/disk1/shared/aiaa3201/project2_anomaly/VisA"
+  ],
+  "cache": "none",
+  "categories": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "pipe_fryum"
+  ],
+  "shots": [
+    1
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "partial_smoke_test": false,
+  "inference_time_scope": "synchronized RGB read, transforms, features, PCA mask, configured exact kNN; excludes map rendering/export",
+  "peak_gpu_memory_scope": "peak PyTorch allocated bytes: model, CUDA bank/search if enabled, and inference; excludes driver/context allocations",
+  "notes": "Shared GPU performance must be measured in a coordinated slot. Metrics are a separate evaluation step.",
+  "gpu_observations": [
+    {
+      "phase": "start",
+      "configuration": "candle/shot_1/seed_0",
+      "at_utc": "2026-12-10T05:13:29.231801+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 10832 MiB, 0 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "candle/shot_1/seed_0",
+      "at_utc": "2026-12-10T05:14:21.173704+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11126 MiB, 2 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "candle/shot_1/seed_1",
+      "at_utc": "2026-12-10T05:14:21.207525+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11126 MiB, 2 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "candle/shot_1/seed_1",
+      "at_utc": "2026-12-10T05:15:05.322295+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11126 MiB, 3 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "candle/shot_1/seed_2",
+      "at_utc": "2026-12-10T05:15:05.357034+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11126 MiB, 3 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "candle/shot_1/seed_2",
+      "at_utc": "2026-12-10T05:15:48.775231+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11126 MiB, 21 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "capsules/shot_1/seed_0",
+      "at_utc": "2026-12-10T05:15:48.809633+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11126 MiB, 21 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "capsules/shot_1/seed_0",
+      "at_utc": "2026-12-10T05:16:31.727991+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 47 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "capsules/shot_1/seed_1",
+      "at_utc": "2026-12-10T05:16:31.763152+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 47 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "capsules/shot_1/seed_1",
+      "at_utc": "2026-12-10T05:17:13.623819+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 52 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "capsules/shot_1/seed_2",
+      "at_utc": "2026-12-10T05:17:13.658980+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 52 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "capsules/shot_1/seed_2",
+      "at_utc": "2026-12-10T05:17:54.055982+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 6 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "cashew/shot_1/seed_0",
+      "at_utc": "2026-12-10T05:17:54.090827+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 6 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "cashew/shot_1/seed_0",
+      "at_utc": "2026-12-10T05:18:27.739651+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 34 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "cashew/shot_1/seed_1",
+      "at_utc": "2026-12-10T05:18:27.774818+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 34 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "cashew/shot_1/seed_1",
+      "at_utc": "2026-12-10T05:19:01.236386+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 35 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "cashew/shot_1/seed_2",
+      "at_utc": "2026-12-10T05:19:01.272804+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 35 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "cashew/shot_1/seed_2",
+      "at_utc": "2026-12-10T05:19:31.458193+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 15 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "chewinggum/shot_1/seed_0",
+      "at_utc": "2026-12-10T05:19:31.492091+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 15 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "chewinggum/shot_1/seed_0",
+      "at_utc": "2026-12-10T05:20:10.018696+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 30 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "chewinggum/shot_1/seed_1",
+      "at_utc": "2026-12-10T05:20:10.056278+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 30 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "chewinggum/shot_1/seed_1",
+      "at_utc": "2026-12-10T05:20:49.206982+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 17 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "chewinggum/shot_1/seed_2",
+      "at_utc": "2026-12-10T05:20:49.243234+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 17 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "chewinggum/shot_1/seed_2",
+      "at_utc": "2026-12-10T05:21:26.149723+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 39 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "fryum/shot_1/seed_0",
+      "at_utc": "2026-12-10T05:21:26.186606+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 39 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "fryum/shot_1/seed_0",
+      "at_utc": "2026-12-10T05:22:09.576336+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 47 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "fryum/shot_1/seed_1",
+      "at_utc": "2026-12-10T05:22:09.613498+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 47 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "fryum/shot_1/seed_1",
+      "at_utc": "2026-12-10T05:22:54.665766+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 6 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "fryum/shot_1/seed_2",
+      "at_utc": "2026-12-10T05:22:54.702346+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 6 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "fryum/shot_1/seed_2",
+      "at_utc": "2026-12-10T05:23:36.978080+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 43 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "pipe_fryum/shot_1/seed_0",
+      "at_utc": "2026-12-10T05:23:37.015309+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 43 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "pipe_fryum/shot_1/seed_0",
+      "at_utc": "2026-12-10T05:24:15.529781+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 31 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "pipe_fryum/shot_1/seed_1",
+      "at_utc": "2026-12-10T05:24:15.571910+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 11372 MiB, 31 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "pipe_fryum/shot_1/seed_1",
+      "at_utc": "2026-12-10T05:24:54.286688+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 12348 MiB, 28 %"
+    },
+    {
+      "phase": "start",
+      "configuration": "pipe_fryum/shot_1/seed_2",
+      "at_utc": "2026-12-10T05:24:54.323415+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 12348 MiB, 28 %"
+    },
+    {
+      "phase": "end",
+      "configuration": "pipe_fryum/shot_1/seed_2",
+      "at_utc": "2026-12-10T05:25:30.713544+00:00",
+      "device_snapshot": "NVIDIA RTX A6000, 12348 MiB, 53 %"
+    }
+  ],
+  "configurations": [
+    {
+      "configuration": "candle/shot_1/seed_0",
+      "memory_bank_ms": 5845.426883548498,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 200,
+      "finished_at_utc": "2026-12-10T05:14:21.173388+00:00",
+      "peak_gpu_memory_mib": 267.91650390625
+    },
+    {
+      "configuration": "candle/shot_1/seed_1",
+      "memory_bank_ms": 5052.423467859626,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 200,
+      "finished_at_utc": "2026-12-10T05:15:05.321813+00:00",
+      "peak_gpu_memory_mib": 267.91650390625
+    },
+    {
+      "configuration": "candle/shot_1/seed_2",
+      "memory_bank_ms": 4536.39080747962,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 200,
+      "finished_at_utc": "2026-12-10T05:15:48.774948+00:00",
+      "peak_gpu_memory_mib": 267.91650390625
+    },
+    {
+      "configuration": "capsules/shot_1/seed_0",
+      "memory_bank_ms": 6614.22295961529,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 160,
+      "finished_at_utc": "2026-12-10T05:16:31.727713+00:00",
+      "peak_gpu_memory_mib": 338.47509765625
+    },
+    {
+      "configuration": "capsules/shot_1/seed_1",
+      "memory_bank_ms": 6336.578271351755,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 160,
+      "finished_at_utc": "2026-12-10T05:17:13.623527+00:00",
+      "peak_gpu_memory_mib": 338.47509765625
+    },
+    {
+      "configuration": "capsules/shot_1/seed_2",
+      "memory_bank_ms": 6044.544137082994,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 160,
+      "finished_at_utc": "2026-12-10T05:17:54.055685+00:00",
+      "peak_gpu_memory_mib": 338.47509765625
+    },
+    {
+      "configuration": "cashew/shot_1/seed_0",
+      "memory_bank_ms": 4708.074308000505,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 150,
+      "finished_at_utc": "2026-12-10T05:18:27.739345+00:00",
+      "peak_gpu_memory_mib": 291.44580078125
+    },
+    {
+      "configuration": "cashew/shot_1/seed_1",
+      "memory_bank_ms": 5800.386027432978,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 150,
+      "finished_at_utc": "2026-12-10T05:19:01.236082+00:00",
+      "peak_gpu_memory_mib": 267.91650390625
+    },
+    {
+      "configuration": "cashew/shot_1/seed_2",
+      "memory_bank_ms": 5959.108181297779,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 150,
+      "finished_at_utc": "2026-12-10T05:19:31.458018+00:00",
+      "peak_gpu_memory_mib": 267.91650390625
+    },
+    {
+      "configuration": "chewinggum/shot_1/seed_0",
+      "memory_bank_ms": 6030.662315897644,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 150,
+      "finished_at_utc": "2026-12-10T05:20:10.018397+00:00",
+      "peak_gpu_memory_mib": 284.80615234375
+    },
+    {
+      "configuration": "chewinggum/shot_1/seed_1",
+      "memory_bank_ms": 7761.095813475549,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 150,
+      "finished_at_utc": "2026-12-10T05:20:49.206710+00:00",
+      "peak_gpu_memory_mib": 284.80615234375
+    },
+    {
+      "configuration": "chewinggum/shot_1/seed_2",
+      "memory_bank_ms": 6448.212117888033,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 150,
+      "finished_at_utc": "2026-12-10T05:21:26.149450+00:00",
+      "peak_gpu_memory_mib": 284.80615234375
+    },
+    {
+      "configuration": "fryum/shot_1/seed_0",
+      "memory_bank_ms": 7826.923962682486,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 150,
+      "finished_at_utc": "2026-12-10T05:22:09.576063+00:00",
+      "peak_gpu_memory_mib": 338.47509765625
+    },
+    {
+      "configuration": "fryum/shot_1/seed_1",
+      "memory_bank_ms": 8295.244098640978,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 150,
+      "finished_at_utc": "2026-12-10T05:22:54.665512+00:00",
+      "peak_gpu_memory_mib": 338.47509765625
+    },
+    {
+      "configuration": "fryum/shot_1/seed_2",
+      "memory_bank_ms": 7962.944906204939,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 150,
+      "finished_at_utc": "2026-12-10T05:23:36.977789+00:00",
+      "peak_gpu_memory_mib": 338.47509765625
+    },
+    {
+      "configuration": "pipe_fryum/shot_1/seed_0",
+      "memory_bank_ms": 6570.184163749218,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 150,
+      "finished_at_utc": "2026-12-10T05:24:15.529456+00:00",
+      "peak_gpu_memory_mib": 295.94873046875
+    },
+    {
+      "configuration": "pipe_fryum/shot_1/seed_1",
+      "memory_bank_ms": 7196.606302633882,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 150,
+      "finished_at_utc": "2026-12-10T05:24:54.286412+00:00",
+      "peak_gpu_memory_mib": 274.67236328125
+    },
+    {
+      "configuration": "pipe_fryum/shot_1/seed_2",
+      "memory_bank_ms": 5438.585948199034,
+      "fit_details": {
+        "pca_directions": 64,
+        "attenuation": 0.5,
+        "unit_norm": true
+      },
+      "test_count": 150,
+      "finished_at_utc": "2026-12-10T05:25:30.713351+00:00",
+      "peak_gpu_memory_mib": 274.67236328125
+    }
+  ],
+  "finished_at_utc": "2026-12-10T05:25:30.747982+00:00"
+}
