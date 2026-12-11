@@ -8,6 +8,19 @@ from src.part3.multiscale import attach_multiscale
 from src.part3.local_statistics import fit_local_statistics, compose_score
 
 
+def component_evidence(features, index, centers, bases, radii, device):
+    nearest, _ = index.search(features, k=1)
+    query = torch.as_tensor(features, device=device)
+    clusters = torch.cdist(query, centers).argmin(1).cpu().numpy()
+    energies = []
+    for mean, basis in bases:
+        centered = query - mean
+        energies.append(((centered*centered).sum(1)-((centered @ basis)**2).sum(1)).clamp(min=0))
+    residual = torch.stack(energies).min(0).values.cpu().numpy()
+    return nearest.reshape(-1) / 2, residual, radii[clusters]
+
+
+
 class LocalStatisticsInspector(AnomalyDINOInspector):
     def __init__(self, *args, mode='joint_density', image_aggregation='top1', **kwargs):
         if mode not in {'nn_subspace', 'density', 'joint_density', 'joint_density_peak'}:
@@ -39,6 +52,20 @@ class LocalStatisticsInspector(AnomalyDINOInspector):
                             'radius_floor': .01, 'backbone_frozen': True}
         self.synchronize()
         self.bank_ms = (time.perf_counter()-start)*1000
+
+    def prepare_query(self, image):
+        tensor, grid = self.backbone.prepare_image(image)
+        raw = self.backbone.extract_features(tensor).astype('float32')
+        mask = np.asarray(self.backbone.compute_background_mask(
+            raw, grid, threshold=10, masking_type=True), dtype=bool).reshape(-1)
+        raw = np.ascontiguousarray(raw/np.maximum(np.linalg.norm(raw, axis=1, keepdims=True), 1e-12))
+        return raw[mask], mask, grid, list(tensor.shape[1:])
+
+
+    def score_components(self, features):
+        return component_evidence(features, self.index, self.centers, self.bases,
+                                  self.statistics['radii'], self.device)
+
 
     @torch.inference_mode()
     def predict(self, path, render_map=True):

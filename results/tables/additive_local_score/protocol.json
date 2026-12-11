@@ -1,0 +1,20 @@
+{
+  "manifest_id": "51934290ccd342f9f7fa03f9f56c712494cb7b576b7038516efdb41d43b9b2c5",
+  "code_commit": "9ec7cb6ee66eb2ccee07f7f456a188f85abd733b",
+  "shot": 1,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "scales": "component 95th percentiles from held-out 0-degree reference view",
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "test_fpr_cap": 0.05,
+  "tiny_mask_fraction_max": 0.001,
+  "smoke": false,
+  "primary": "tiny-defect FNR at <=5% empirical test FPR",
+  "exploratory": true
+}
