@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "comparisons": [
+    {
+      "method": "final",
+      "shot": 1,
+      "image": "cashew/test/good/006.JPG",
+      "map_delta": 0.0,
+      "score_delta": 0.0,
+      "calibration_delta": 0.0
+    },
+    {
+      "method": "final",
+      "shot": 1,
+      "image": "cashew/test/bad/000.JPG",
+      "map_delta": 0.0,
+      "score_delta": 0.0,
+      "calibration_delta": 0.0
+    },
+    {
+      "method": "final",
+      "shot": 8,
+      "image": "cashew/test/good/006.JPG",
+      "map_delta": 0.0,
+      "score_delta": 0.0,
+      "calibration_delta": 0.0
+    },
+    {
+      "method": "final",
+      "shot": 8,
+      "image": "cashew/test/bad/000.JPG",
+      "map_delta": 0.0,
+      "score_delta": 0.0,
+      "calibration_delta": 0.0
+    },
+    {
+      "method": "official_part2",
+      "image": "cashew/test/good/006.JPG",
+      "map_delta": 0.0,
+      "score_delta": 0.0
+    },
+    {
+      "method": "official_part2",
+      "image": "cashew/test/bad/000.JPG",
+      "map_delta": 0.0,
+      "score_delta": 0.0
+    }
+  ],
+  "source_hashes": {
+    "src/part2/inspector.py": "4613d45190963ac917ef56b5f9bd8ab034a63c2859621d01d5d897dea0903640",
+    "src/part2/gpu_index.py": "134b11cdee71fc56238f385215be6d7a4b2e3178216c0fac5df352e7c414b330",
+    "src/part3/local_inspector.py": "eb645f08ba19d6559e1a2e8f7aa2f3cdd90ac388d75d0118b18385b45e30cec0"
+  }
+}

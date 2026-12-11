@@ -1,0 +1,23 @@
+{
+  "reference": "cashew/train/good/024.JPG",
+  "observations": [
+    {
+      "image_path": "cashew/test/bad/000.JPG",
+      "course_score": 20.198348999023438,
+      "official_score": 20.18162727355957,
+      "grid_max_abs_diff": 1.4409494400024414,
+      "score_abs_diff": 0.016721725463867188,
+      "grid_allclose": false
+    },
+    {
+      "image_path": "cashew/test/good/006.JPG",
+      "course_score": 14.893495559692383,
+      "official_score": 14.75495719909668,
+      "grid_max_abs_diff": 1.9244403839111328,
+      "score_abs_diff": 0.13853836059570312,
+      "grid_allclose": false
+    }
+  ],
+  "upstream": "ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7",
+  "scope": "First normal and first abnormal cashew, seed 0. Dataset view includes only the exact course reference. Observers record raw patch grids and official scores before evaluation."
+}

@@ -1,0 +1,15 @@
+{
+  "study_protocol_sha256": "818d278ced767008b80a49b91ab74cb20a477199d016b500a56e8caddb65da35",
+  "inputs": {
+    "part2_predictions.csv": "3532b31e501f2f944f5461ac9034bb416478f69c5c3afacc33e66e10dde93f16",
+    "sources.json": "5166a3ba3e5e915d2512fc7ff1b776e1050dd3e8416b6c21e9e17439a5eb3c32",
+    "subspace_g.csv": "c46670ca819916c7ef90ff037c52a82f7844ba435fb6482ef280746a3188b883",
+    "subspace_s.csv": "25d0c2e796dbef8a8c55321469004bfa36a27f1f1c09ee8784fabd7a1e853e0a"
+  },
+  "subspace_g_few_shot": {
+    "shot_2\\paired\\paired_scores.csv": "cf725065d4714ffa769a8a33e7e191dffc00c5faf79ea5d6e36263406faf0ab2",
+    "shot_4\\paired\\paired_scores.csv": "148883458860a1a0fa0bf75301240ea750b0cb53ef3f0416b94ccc456fb6d81e",
+    "shot_8\\paired\\paired_scores.csv": "2a10a41b0f22b669a9ffc56e6be6a441ba1733c11cbd53d01a765005c52db31c"
+  },
+  "script_sha256": "315ee2201cf8f200b704ae557d4cd9d30f8bb20a91b32cfd3fdfb8cb52ab7c7d"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "cases": 1,
+  "cli_demo": true,
+  "smoke": true,
+  "script_sha256": "12ef88cdc1817be674917b40879b5af1ca2b658b747db8165e544ffc9618c30c",
+  "note": "diagnostic selection after evaluation; no parameter changes; raw source maps retained"
+}

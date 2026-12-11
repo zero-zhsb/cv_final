@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "bundle_sha256": "65a73765ee12ddf65616d63c3b5df3d656976863914c639f57bb2b12afcf23dc",
+  "configurations": 72,
+  "method_results": 720,
+  "image_predictions": 115200,
+  "summary_groups": 40,
+  "metrics_recomputed": [
+    "image_auroc",
+    "calibrated_fpr",
+    "calibrated_fnr"
+  ],
+  "efficiency_configurations": 72,
+  "cases": 5
+}

@@ -42,7 +42,7 @@ def manifest_path(root: Path, relative: str, allowed_roots=()) -> Path:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--variant", required=True,
-                        choices=["layer12", "layer6", "fusion6_12", "scale672", "fusion448_672"])
+                        choices=["layer12", "layer6", "fusion6_12", "scale672", "fusion448_672", "fusion448_672_neighborhood"])
     parser.add_argument("--data-root", required=True, type=Path)
     parser.add_argument("--manifest", type=Path, default=ROOT / "manifests/visa_1cls.json")
     parser.add_argument("--upstream", type=Path, default=ROOT / "third_party/AnomalyDINO")
@@ -69,6 +69,9 @@ def main():
         parser.error("Invalid warmup count or GPU memory fraction")
     if args.knn_backend == "torch-gpu" and not args.device.startswith("cuda"):
         parser.error("torch-gpu search requires --device cuda:0")
+    neighborhood = args.variant == "fusion448_672_neighborhood"
+    if neighborhood and args.knn_backend != "torch-gpu":
+        parser.error("Neighborhood reranking requires the exact GPU backend")
     for name in ["OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"]:
         os.environ[name] = str(args.threads)
     import numpy as np
@@ -76,7 +79,7 @@ def main():
     from src.part2.inspector import AnomalyDINOInspector, UPSTREAM_COMMIT
     from src.part3.inspector import MultilayerInspector
     from src.part3.multiscale import attach_multiscale
-    multiscale_study = args.variant in {"scale672", "fusion448_672"}
+    multiscale_study = args.variant in {"scale672", "fusion448_672"} or neighborhood
     protocol_path = ROOT / "configs" / (
         "part3_multiscale_protocol.json" if multiscale_study else "part3_protocol.json"
     )
@@ -88,6 +91,9 @@ def main():
     ]
     if multiscale_study:
         sources.append(ROOT / "src/part3/multiscale.py")
+    if neighborhood:
+        from src.part3.neighborhood import CANDIDATES, CONTEXT_WEIGHT, NeighborhoodInspector
+        sources.append(ROOT / "src/part3/neighborhood.py")
     if args.device.startswith("cuda"):
         torch.cuda.set_per_process_memory_fraction(args.gpu_memory_fraction, args.device)
     def checked_image(relative):
@@ -143,6 +149,10 @@ def main():
                 "inference_time_scope": "synchronized RGB read, transforms, features, PCA mask, configured exact kNN; excludes map rendering/export",
                 "peak_gpu_memory_scope": "peak PyTorch allocated bytes: model, CUDA bank/search if enabled, and inference; excludes driver/context allocations",
                 "notes": "Shared GPU performance must be measured in a coordinated slot. Metrics are a separate evaluation step."}
+    if neighborhood:
+        metadata["knn_search"] = "exact appearance shortlist, then minimum combined squared-L2 distance"
+        metadata["neighborhood_reranking"] = {"candidates": CANDIDATES, "context_window": [3, 3],
+                                               "context_weight": CONTEXT_WEIGHT, "exploratory": True}
     run_path = args.output / "run.json"
     def write_json(path, value):
         temporary = path.with_suffix(path.suffix + ".tmp")
@@ -167,9 +177,10 @@ def main():
         common = (args.upstream, args.dinov2_repo, args.weights, args.device)
         options = {"threads": args.threads, "knn_backend": args.knn_backend}
         if multiscale_study:
-            inspector = AnomalyDINOInspector(*common, resolution=resolution, **options)
+            inspector_class = NeighborhoodInspector if neighborhood else AnomalyDINOInspector
+            inspector = inspector_class(*common, resolution=resolution, **options)
             inspector.backbone.model.requires_grad_(False)
-            if args.variant == "fusion448_672":
+            if args.variant != "scale672":
                 attach_multiscale(inspector.backbone)
         else:
             inspector = MultilayerInspector(*common, variant=args.variant, **options)

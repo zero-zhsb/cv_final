@@ -1,0 +1,16 @@
+{
+  "cached": true,
+  "sources": [
+    {
+      "path": "/data/disk1/scratch/zzhang657/joint_extensions_20261210/runs/full_v1/cashew/shot_8/seed_1",
+      "patch_maps_sha256": "0a194dd11e0a1bf3042a0e406401c405c6db0399a959bcaa65af718d7782854b",
+      "metrics_sha256": "cf8f5089598e3d963abb564ea3c68fbd248ff261e7531e4b819d199f2516d954"
+    },
+    {
+      "path": "/data/disk1/scratch/zzhang657/cv_frozen_bf_20261209/runs/full_v1/cashew/shot_8/seed_1",
+      "patch_maps_sha256": "68f3b6fe0a205292a037a831a350df67e175d6be03b46ec5fe83602f69fe2b11",
+      "metrics_sha256": "53b8fe2ae129689d9695577b1011e73e262cd1bfeefabb7d26404936840e33df"
+    }
+  ],
+  "pixel_source": "inherited verified maps"
+}

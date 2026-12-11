@@ -1,0 +1,294 @@
+{
+  "repeats": 4000,
+  "seed": 6412,
+  "contrasts": [
+    {
+      "shot": 1,
+      "control": "peak_top1",
+      "image_delta_pp": 1.0329629629629578,
+      "paired_ci95_pp": [
+        0.3138379629629548,
+        1.7685555555555728
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.007022937710428207,
+        2.1911954966329974
+      ]
+    },
+    {
+      "shot": 1,
+      "control": "joint_top1",
+      "image_delta_pp": 1.0409259259259285,
+      "paired_ci95_pp": [
+        0.3174027777777705,
+        1.7811898148148149
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.006938552188559277,
+        2.1812089646464545
+      ]
+    },
+    {
+      "shot": 1,
+      "control": "joint_2x2",
+      "image_delta_pp": -0.006851851851852331,
+      "paired_ci95_pp": [
+        -0.04537037037036784,
+        0.029634259259264124
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.07255976430977239,
+        0.05259722222220738
+      ]
+    },
+    {
+      "shot": 1,
+      "control": "fusion_top1",
+      "image_delta_pp": 1.1566666666666725,
+      "paired_ci95_pp": [
+        0.4238750000000019,
+        1.9459490740740448
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        0.03503998316499377,
+        2.3619570707070623
+      ]
+    },
+    {
+      "shot": 1,
+      "control": "part2_448",
+      "image_delta_pp": 2.2648148148148195,
+      "paired_ci95_pp": [
+        1.3247777777777754,
+        3.2580324074074234
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        0.6912495791245922,
+        3.7347321127946174
+      ]
+    },
+    {
+      "shot": 1,
+      "control": "subspace_s",
+      "image_delta_pp": 4.067777777777759,
+      "paired_ci95_pp": [
+        2.583124999999992,
+        5.609453703703715
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        1.8916393097643016,
+        6.4180871212121255
+      ]
+    },
+    {
+      "shot": 1,
+      "control": "subspace_g",
+      "image_delta_pp": 0.5144444444444285,
+      "paired_ci95_pp": [
+        -0.5865000000000006,
+        1.5832037037037172
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -1.2252525252525208,
+        2.178032828282828
+      ]
+    },
+    {
+      "shot": 2,
+      "control": "peak_top1",
+      "image_delta_pp": 0.745185185185171,
+      "paired_ci95_pp": [
+        0.07643981481482766,
+        1.4650092592592645
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.2560313552188742,
+        1.7740856481481262
+      ]
+    },
+    {
+      "shot": 2,
+      "control": "joint_top1",
+      "image_delta_pp": 0.7649999999999713,
+      "paired_ci95_pp": [
+        0.09071296296297994,
+        1.4940787037036987
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.24884848484849387,
+        1.810006734006736
+      ]
+    },
+    {
+      "shot": 2,
+      "control": "joint_2x2",
+      "image_delta_pp": -0.0033333333333551707,
+      "paired_ci95_pp": [
+        -0.03833333333332939,
+        0.034634259259274394
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.05663383838384907,
+        0.05304734848484073
+      ]
+    },
+    {
+      "shot": 2,
+      "control": "fusion_top1",
+      "image_delta_pp": 0.9164814814814459,
+      "paired_ci95_pp": [
+        0.16349537037036482,
+        1.6884027777777808
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.2819189814814799,
+        2.0642264309764324
+      ]
+    },
+    {
+      "shot": 2,
+      "control": "part2_448",
+      "image_delta_pp": 1.7970370370370192,
+      "paired_ci95_pp": [
+        0.8682962962963003,
+        2.7570601851852166
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        0.2941755050505099,
+        3.1951188973064144
+      ]
+    },
+    {
+      "shot": 4,
+      "control": "peak_top1",
+      "image_delta_pp": 0.28981481481482607,
+      "paired_ci95_pp": [
+        -0.32430555555557045,
+        0.8987685185185004
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.7664837962962783,
+        1.2607640993266047
+      ]
+    },
+    {
+      "shot": 4,
+      "control": "joint_top1",
+      "image_delta_pp": 0.3049999999999886,
+      "paired_ci95_pp": [
+        -0.3179722222222073,
+        0.9224120370370187
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.757503156565636,
+        1.2766853956228925
+      ]
+    },
+    {
+      "shot": 4,
+      "control": "joint_2x2",
+      "image_delta_pp": -0.03259259259260627,
+      "paired_ci95_pp": [
+        -0.06481481481480672,
+        -0.004074074074078282
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.08934364478115277,
+        0.009158459595959022
+      ]
+    },
+    {
+      "shot": 4,
+      "control": "fusion_top1",
+      "image_delta_pp": 0.6220370370370265,
+      "paired_ci95_pp": [
+        -0.08800925925926932,
+        1.337597222222236
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.5873775252525401,
+        1.7006327861952786
+      ]
+    },
+    {
+      "shot": 4,
+      "control": "part2_448",
+      "image_delta_pp": 1.2872222222222285,
+      "paired_ci95_pp": [
+        0.37370370370370914,
+        2.1970555555555715
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.25193350168349465,
+        2.6391300505050532
+      ]
+    },
+    {
+      "shot": 8,
+      "control": "peak_top1",
+      "image_delta_pp": 0.033333333333340764,
+      "paired_ci95_pp": [
+        -0.5668935185185242,
+        0.6046666666666649
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.9154520202020191,
+        0.8557241161616304
+      ]
+    },
+    {
+      "shot": 8,
+      "control": "joint_top1",
+      "image_delta_pp": 0.04277777777778047,
+      "paired_ci95_pp": [
+        -0.5506064814814912,
+        0.6198287037037007
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.9100867003367137,
+        0.8502460016834953
+      ]
+    },
+    {
+      "shot": 8,
+      "control": "joint_2x2",
+      "image_delta_pp": -0.00555555555553644,
+      "paired_ci95_pp": [
+        -0.032592592592595726,
+        0.021115740740712836
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.05247537878785521,
+        0.04349494949494859
+      ]
+    },
+    {
+      "shot": 8,
+      "control": "fusion_top1",
+      "image_delta_pp": 0.23574074074075302,
+      "paired_ci95_pp": [
+        -0.47814814814812784,
+        0.901500000000011
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.9385864898989891,
+        1.2029040404040447
+      ]
+    },
+    {
+      "shot": 8,
+      "control": "part2_448",
+      "image_delta_pp": 0.8129629629629598,
+      "paired_ci95_pp": [
+        -0.05255092592591377,
+        1.6294675925925872
+      ],
+      "bonferroni_22_contrasts_ci_pp": [
+        -0.6389234006733914,
+        2.0100885942760938
+      ]
+    }
+  ],
+  "scope": "paired image resampling, stratified category/label and shared across methods/reference seeds/shots; conditional on six categories and fixed references",
+  "limitation": "does not correct exploratory method selection on this familiar benchmark"
+}

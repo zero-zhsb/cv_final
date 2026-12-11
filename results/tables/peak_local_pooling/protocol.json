@@ -1,0 +1,194 @@
+{
+  "manifest_id": "51934290ccd342f9f7fa03f9f56c712494cb7b576b7038516efdb41d43b9b2c5",
+  "source_protocol_sha256": "7a7ae05225bd93782388fc23936894d9a6824561a11c2eacf2b79e763c7e2715",
+  "source_code_sha256": {
+    "scripts/evaluate_peak_pooling.py": "33fea12ac1956073c6b1545e3ca5b033d2c5ccf0013b67fa47c833f333fece9d",
+    "src/part3/extension_scores.py": "86f1736ed1faff229ecfe7360c8534f4ff575143d742525fe61425396064a8ad"
+  },
+  "sources": [
+    {
+      "path": "candle/shot_1/seed_0/patch_maps.npz",
+      "sha256": "7b3887a9bf9add2c5ab2701941fcdba0d349b86285ed49a520051c8f41fabf4a",
+      "predictions_sha256": "010deeda77b93270ae05992e1ddde8a3c1f488c3c483503d35162f9599f89e60"
+    },
+    {
+      "path": "candle/shot_1/seed_1/patch_maps.npz",
+      "sha256": "fd42440e09d59fe454f931afa3c05f3b97e26d146416a5af61c0bff5a2fb2b49",
+      "predictions_sha256": "c95f390a6cdc423cb39f4d96882766a3ce086fc4e2d27ef71ef956f1fe4e1e04"
+    },
+    {
+      "path": "candle/shot_1/seed_2/patch_maps.npz",
+      "sha256": "55ca948264cd0abcc39224644463918612e286578458fc83de99b465d7bc8927",
+      "predictions_sha256": "a7aa1869c46d96933149026ff8e4fe5fd729d9d6351596c6423ae81d4389fff9"
+    },
+    {
+      "path": "capsules/shot_1/seed_0/patch_maps.npz",
+      "sha256": "1dc6418f81a1d2be9cb60134e6fd10de04950c0807ab56fd7e21d49d4d74a558",
+      "predictions_sha256": "aa9e29442d0e68ef1bfb254265ec18982c830517290eccdccffeeeb1ba98fa48"
+    },
+    {
+      "path": "capsules/shot_1/seed_1/patch_maps.npz",
+      "sha256": "8784d25ced384e054befd3724a66498aaebcef98b8dfb040f25fc03569945047",
+      "predictions_sha256": "f6c9971060330a7212a084df91035f3d11eaf00fecde7c2fafa7188a7517f28f"
+    },
+    {
+      "path": "capsules/shot_1/seed_2/patch_maps.npz",
+      "sha256": "93ff68ef20895b0c1de7e78dd2e4940d1f07cb0c65b220ebd7d1befc79e1384f",
+      "predictions_sha256": "37b3b8f01d47abf26778365d1b410471121065b76d67a79c91424a057a181abf"
+    },
+    {
+      "path": "cashew/shot_1/seed_0/patch_maps.npz",
+      "sha256": "9a21568310b514df369e246c73a0e66c847036a341e01d9ad9ea688c21ef92d6",
+      "predictions_sha256": "2a4b51db6dcd88d4d396dca72591bdccdd5fba84e40562e2b35dc87454a4e49b"
+    },
+    {
+      "path": "cashew/shot_1/seed_1/patch_maps.npz",
+      "sha256": "8cf0ca93e0c814dcdc684f84d15a20376739d44ebd7e113a6e737d96e5dde94c",
+      "predictions_sha256": "dcad7089cca8c1789cbed0ce02cd0e36f512b87f905f7fec0f0ad6daf7c70e7f"
+    },
+    {
+      "path": "cashew/shot_1/seed_2/patch_maps.npz",
+      "sha256": "233830dd1e8c58276cb3dc3b1754c6df613e0b8691dffe1bd1107055ffd19678",
+      "predictions_sha256": "beca2dbbd91674f7f6085e5b41428103ef4c53bc863c3eca04352dab939720bd"
+    },
+    {
+      "path": "chewinggum/shot_1/seed_0/patch_maps.npz",
+      "sha256": "30ff3f16b400677d5f2448932f38503e37eebcf005a9af48bd3b75ac42ccf028",
+      "predictions_sha256": "69b9eca04ae7838ae5a35fb18ce6054d93e8494f4e28d65a1517fe7dbabd72bf"
+    },
+    {
+      "path": "chewinggum/shot_1/seed_1/patch_maps.npz",
+      "sha256": "9a4b8a75429f9209522e2e3df0f063143f1da030c516db4d5ef10b1af1b09238",
+      "predictions_sha256": "a1265104656c6d95f499b1ba220342fcc7de4d3fe0e5d58048d0c6b540a25ce1"
+    },
+    {
+      "path": "chewinggum/shot_1/seed_2/patch_maps.npz",
+      "sha256": "bedbc0be375689343f7db2497be2b38db4c97fe695d31a773c5201ce9d3fa794",
+      "predictions_sha256": "932fab69d61227bc7154092d48326c36a13c9fb69cfdd0799f78864bc3986810"
+    },
+    {
+      "path": "fryum/shot_1/seed_0/patch_maps.npz",
+      "sha256": "8e1e72e39ecc4197bfc50d53f96f2d0c2fa84903424da7494491db7239c3a7e5",
+      "predictions_sha256": "50d72f6334fc4995d54213c1a9eb0a061e1fdf052e9eeb3695f70c8047377b16"
+    },
+    {
+      "path": "fryum/shot_1/seed_1/patch_maps.npz",
+      "sha256": "0cb5eb4100c4568b0f1486f622b4769f9be684a19eb070229923979cae5523fd",
+      "predictions_sha256": "69b3b41b35771301107ca520decb4cfdd42d1600696e4d5b2a035f358a7bd152"
+    },
+    {
+      "path": "fryum/shot_1/seed_2/patch_maps.npz",
+      "sha256": "b9c736deac5fc63aac7e5931335c15eff753c6b811134a968f041afec554ebbd",
+      "predictions_sha256": "858d236dd618e73dd3d0a6155ffec63485cfd9ccd74d86241abb8e161276d6af"
+    },
+    {
+      "path": "pipe_fryum/shot_1/seed_0/patch_maps.npz",
+      "sha256": "6beb9ce77ebf567583e68c37d554ed307c53d5b4594a757d8b3e49553b7bbc23",
+      "predictions_sha256": "94446353b3f7e68437647ad39b076fc3d6fc11ce13f38b359283d824f08713cb"
+    },
+    {
+      "path": "pipe_fryum/shot_1/seed_1/patch_maps.npz",
+      "sha256": "187c3b1222b330679ae04cba6ca38827287c87529505f0fd963204e8a75a194b",
+      "predictions_sha256": "8cee78b3bd0e3b80b12be4908446e671a93c0ca492dca291243c701703a64632"
+    },
+    {
+      "path": "pipe_fryum/shot_1/seed_2/patch_maps.npz",
+      "sha256": "8586335f81d1659bff3a09be91333b4880a5bf5c65c264d5132ebbb45d321a4b",
+      "predictions_sha256": "0c7a060314ea4e8397571fe2388576ce012b49cfa769899ec2185f61e6a87e3c"
+    },
+    {
+      "path": "candle/shot_8/seed_0/patch_maps.npz",
+      "sha256": "8a0a40dd9f4bf5900655bbc019550077ba8e3a16081b0a74aa92db3c6ac55218",
+      "predictions_sha256": "6421d8ed2795f86e01f847c13fc1a94a1d14cb6f6828348e1d07c626392d2910"
+    },
+    {
+      "path": "candle/shot_8/seed_1/patch_maps.npz",
+      "sha256": "cbaf4d916ebc311ae2ad2e2a2b9390be2e62d1056f2c0b172a5ddf72f278cd3a",
+      "predictions_sha256": "e14ed707cdb4ae241d7f0a69fdfd6b59a65a107eb73c2cbe173e59e56fc28eb6"
+    },
+    {
+      "path": "candle/shot_8/seed_2/patch_maps.npz",
+      "sha256": "8e186150cc59b831a592443e17f99e4d20a1176a383d6868883e4143ad42ded6",
+      "predictions_sha256": "f04e2f0004284dbf7523b935abecf3034055f6fccdf3e17b3d0fcbe3f9b56f35"
+    },
+    {
+      "path": "capsules/shot_8/seed_0/patch_maps.npz",
+      "sha256": "ef6a15bd1a30bf0d255c598c264d25bb8a72e79e58fc07517244e30098229dfa",
+      "predictions_sha256": "1fd6d0ca43e434e57e0c542d949d6fe46fb9ff710ccfd6d9e69d7e8b7c33b02d"
+    },
+    {
+      "path": "capsules/shot_8/seed_1/patch_maps.npz",
+      "sha256": "ee204ad73be0b655a56b9a5a112ea6c62e3406d5e92a29e31765dbfe9b8240b7",
+      "predictions_sha256": "b7ba800cdd8b66df065b935d62d76e3cf36367b8d4dbf48bce82deb51e29ba05"
+    },
+    {
+      "path": "capsules/shot_8/seed_2/patch_maps.npz",
+      "sha256": "46360df1ce40dad11802eb8a224244af81abe2ae05417d96f86923c4256b7fef",
+      "predictions_sha256": "0aebc2b6ac7d90e7269140a89b569696b5e26cf4b1d670a8dcec20202fe85ab5"
+    },
+    {
+      "path": "cashew/shot_8/seed_0/patch_maps.npz",
+      "sha256": "dbcbab0f16df8be37cb5eeec7efdbe25b5b2aabca08e5abd3317b74b23a3d6d4",
+      "predictions_sha256": "c8ea13199c50845a8243ca76c7ea0d0114a1e4f87510258488c21a8b7a693725"
+    },
+    {
+      "path": "cashew/shot_8/seed_1/patch_maps.npz",
+      "sha256": "0a194dd11e0a1bf3042a0e406401c405c6db0399a959bcaa65af718d7782854b",
+      "predictions_sha256": "54be5ca2da46f602c94d63a114b4ba7cb45b46c1eed8ac16d310b872bc3280ab"
+    },
+    {
+      "path": "cashew/shot_8/seed_2/patch_maps.npz",
+      "sha256": "f01ce33264dc656604e7084050b55ec851404b0bbdf975f9cc0fdccf7d1df9cf",
+      "predictions_sha256": "a8f29ea100610618d72897b183c68429d9cedfb392c3811fb6e1ae19bccc4fea"
+    },
+    {
+      "path": "chewinggum/shot_8/seed_0/patch_maps.npz",
+      "sha256": "e3dde4ff780f9287a1fee4c38428c84e4d1c9dc3ffa4cbb369f18eb650b507a5",
+      "predictions_sha256": "b00cd92e49f9812def473a86247d0b76c0258f91939714e7a6c2654187625b2c"
+    },
+    {
+      "path": "chewinggum/shot_8/seed_1/patch_maps.npz",
+      "sha256": "d4a1defd8fd7530012235d89873e70adf5cae04266247b77e2bdb1a11f82050b",
+      "predictions_sha256": "21464cf95afc19fd5d676e9e82f34b67102534f23b238f312f96837acb305394"
+    },
+    {
+      "path": "chewinggum/shot_8/seed_2/patch_maps.npz",
+      "sha256": "26142e10f2e0f20aba11825dd34d2386122703b047263902db51a7a5222a6594",
+      "predictions_sha256": "b52a4e1916207ea29a88c3edad167f8cb3d849172ac4f1cc00ad7b7f5be174ed"
+    },
+    {
+      "path": "fryum/shot_8/seed_0/patch_maps.npz",
+      "sha256": "a260f1ba5d64c434fcaa6185caec39448dcc4e6821d40ac911ec968e4a3706fa",
+      "predictions_sha256": "41531e9ed1c902a3a46a3d287f30d85bc015cd76a86d7f7a50d500ccd8762184"
+    },
+    {
+      "path": "fryum/shot_8/seed_1/patch_maps.npz",
+      "sha256": "dfc2e055ddfeb7be18de9c7026d6f6a4b7546275af4c298d6179e99de6ace835",
+      "predictions_sha256": "c706da8a5c32295c7f0fd64c1fae1819e2ae8bb7e9116fdfa0beda9ef7e37e7a"
+    },
+    {
+      "path": "fryum/shot_8/seed_2/patch_maps.npz",
+      "sha256": "0da10ae22aeb92fbc6d6fe704b86aced27f400b7c5f5d4b8191a7ea747c949f6",
+      "predictions_sha256": "0a9d945d9b8864e671cbe12c9c94e6b634fda226271f32afea2f8103ac08e4dd"
+    },
+    {
+      "path": "pipe_fryum/shot_8/seed_0/patch_maps.npz",
+      "sha256": "d57da449d5b9385d9d81c18f05a49a5636974c7bbead94982cf7f7592a3b2b7c",
+      "predictions_sha256": "d929ead661b00d8e35ea4c7251813f62ba00c78f8b39b328ead2d467455622fa"
+    },
+    {
+      "path": "pipe_fryum/shot_8/seed_1/patch_maps.npz",
+      "sha256": "6e8baadf889db403dd18b86c649df48aba4d0bad04ea56716c566ed5223c7cc6",
+      "predictions_sha256": "a5bd30936c46b6da41b8c1b78b409f703288c05c161af9e561cf4a65ec8a6f56"
+    },
+    {
+      "path": "pipe_fryum/shot_8/seed_2/patch_maps.npz",
+      "sha256": "dc471a5b9aa0629163b7cf95092398bacefb2689856f9f921ce4bdfb429ecd78",
+      "predictions_sha256": "9e5840117b72452413015900f5f4b81a6f913fd8bc20d471feaa76466b4f0a40"
+    }
+  ],
+  "selection": "exploratory fixed 2x2 rule; familiar test set",
+  "pixel_auroc": "inherited unchanged maps, not re-evaluated",
+  "threshold": "test FPR cap .05 for evaluation only; no deployment calibration",
+  "calibration": "normal calibration patch maps were not saved; no new calibrated OK/NG threshold claimed"
+}

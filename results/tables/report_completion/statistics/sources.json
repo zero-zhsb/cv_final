@@ -1,0 +1,10 @@
+{
+  "study_protocol_sha256": "818d278ced767008b80a49b91ab74cb20a477199d016b500a56e8caddb65da35",
+  "inputs": {
+    "subspace_s.csv": "25d0c2e796dbef8a8c55321469004bfa36a27f1f1c09ee8784fabd7a1e853e0a",
+    "subspace_g.csv": "c46670ca819916c7ef90ff037c52a82f7844ba435fb6482ef280746a3188b883",
+    "sources.json": "5166a3ba3e5e915d2512fc7ff1b776e1050dd3e8416b6c21e9e17439a5eb3c32",
+    "part2_predictions.csv": "3532b31e501f2f944f5461ac9034bb416478f69c5c3afacc33e66e10dde93f16"
+  },
+  "script_sha256": "99577d8c0c1151a75cf4107a06eec06bae240f3db0998e266c1e86c5bc65c1ed"
+}

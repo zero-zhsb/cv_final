@@ -1,0 +1,692 @@
+{
+  "configurations": 18,
+  "smoke": false,
+  "summary": {
+    "geometric": {
+      "image_auroc": 0.9583185185185186,
+      "pixel_auroc": 0.983654511767129,
+      "test_fpr": 0.043333333333333335,
+      "test_fnr": 0.19722222222222224,
+      "tiny_fnr": 0.3291349716788313,
+      "calibrated_fpr": 0.1362962962962963,
+      "calibrated_fnr": 0.17777777777777778
+    },
+    "additive": {
+      "image_auroc": 0.9575185185185185,
+      "pixel_auroc": 0.9838659676100904,
+      "test_fpr": 0.043333333333333335,
+      "test_fnr": 0.20000000000000004,
+      "tiny_fnr": 0.32525507964104455,
+      "calibrated_fpr": 0.12962962962962965,
+      "calibrated_fnr": 0.1844444444444445
+    }
+  },
+  "by_configuration": [
+    {
+      "category": "candle",
+      "seed": 0,
+      "reference": "candle/train/good/0023.JPG",
+      "n": 200,
+      "n_tiny": 37,
+      "component_scales": [
+        0.231850630396151,
+        0.01717130020260812
+      ],
+      "normal_thresholds": [
+        0.12651530951261522,
+        2.069289815425873
+      ],
+      "paired_inference_ms": 735.4111612867564,
+      "elapsed_s": 297.9744757376611,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9302,
+          "pixel_auroc": 0.9913569538643449,
+          "test_fpr": 0.05,
+          "test_fnr": 0.26,
+          "tiny_fnr": 0.2702702702702703,
+          "calibrated_fpr": 0.1,
+          "calibrated_fnr": 0.19
+        },
+        "additive": {
+          "image_auroc": 0.9317,
+          "pixel_auroc": 0.991424605271798,
+          "test_fpr": 0.05,
+          "test_fnr": 0.27,
+          "tiny_fnr": 0.2702702702702703,
+          "calibrated_fpr": 0.09,
+          "calibrated_fnr": 0.19
+        }
+      }
+    },
+    {
+      "category": "candle",
+      "seed": 1,
+      "reference": "candle/train/good/0025.JPG",
+      "n": 200,
+      "n_tiny": 37,
+      "component_scales": [
+        0.23305138869744685,
+        0.014292874559760091
+      ],
+      "normal_thresholds": [
+        0.09637919664382935,
+        1.7232604801654816
+      ],
+      "paired_inference_ms": 452.6929199369624,
+      "elapsed_s": 223.58490033634007,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9108999999999999,
+          "pixel_auroc": 0.9908566958784432,
+          "test_fpr": 0.05,
+          "test_fnr": 0.33,
+          "tiny_fnr": 0.4594594594594595,
+          "calibrated_fpr": 0.25,
+          "calibrated_fnr": 0.12
+        },
+        "additive": {
+          "image_auroc": 0.9118,
+          "pixel_auroc": 0.9907003384538098,
+          "test_fpr": 0.05,
+          "test_fnr": 0.34,
+          "tiny_fnr": 0.4594594594594595,
+          "calibrated_fpr": 0.22,
+          "calibrated_fnr": 0.12
+        }
+      }
+    },
+    {
+      "category": "candle",
+      "seed": 2,
+      "reference": "candle/train/good/0028.JPG",
+      "n": 200,
+      "n_tiny": 37,
+      "component_scales": [
+        0.23535471506256386,
+        0.0163887046277523
+      ],
+      "normal_thresholds": [
+        0.1072753131389618,
+        1.7625697612762452
+      ],
+      "paired_inference_ms": 474.09889809787273,
+      "elapsed_s": 210.05178515333682,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9506,
+          "pixel_auroc": 0.9918284956707745,
+          "test_fpr": 0.05,
+          "test_fnr": 0.17,
+          "tiny_fnr": 0.1891891891891892,
+          "calibrated_fpr": 0.13,
+          "calibrated_fnr": 0.12
+        },
+        "additive": {
+          "image_auroc": 0.9516,
+          "pixel_auroc": 0.991752125998009,
+          "test_fpr": 0.05,
+          "test_fnr": 0.17,
+          "tiny_fnr": 0.1891891891891892,
+          "calibrated_fpr": 0.13,
+          "calibrated_fnr": 0.12
+        }
+      }
+    },
+    {
+      "category": "capsules",
+      "seed": 0,
+      "reference": "capsules/train/good/023.JPG",
+      "n": 160,
+      "n_tiny": 39,
+      "component_scales": [
+        0.21208829163824097,
+        0.007998262345790865
+      ],
+      "normal_thresholds": [
+        0.0747676894068718,
+        1.9067166090011598
+      ],
+      "paired_inference_ms": 428.73913343064487,
+      "elapsed_s": 167.80035090073943,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9891666666666665,
+          "pixel_auroc": 0.9523734295780616,
+          "test_fpr": 0.05,
+          "test_fnr": 0.02,
+          "tiny_fnr": 0.02564102564102564,
+          "calibrated_fpr": 0.016666666666666666,
+          "calibrated_fnr": 0.16
+        },
+        "additive": {
+          "image_auroc": 0.9864999999999999,
+          "pixel_auroc": 0.9528331146126315,
+          "test_fpr": 0.05,
+          "test_fnr": 0.02,
+          "tiny_fnr": 0.02564102564102564,
+          "calibrated_fpr": 0.016666666666666666,
+          "calibrated_fnr": 0.15
+        }
+      }
+    },
+    {
+      "category": "capsules",
+      "seed": 1,
+      "reference": "capsules/train/good/025.JPG",
+      "n": 160,
+      "n_tiny": 39,
+      "component_scales": [
+        0.23851934194084168,
+        0.010191015899181366
+      ],
+      "normal_thresholds": [
+        0.08945023939013481,
+        1.9622150361537936
+      ],
+      "paired_inference_ms": 456.7070368444547,
+      "elapsed_s": 168.85840062703937,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9823333333333333,
+          "pixel_auroc": 0.954028244568246,
+          "test_fpr": 0.05,
+          "test_fnr": 0.07,
+          "tiny_fnr": 0.1282051282051282,
+          "calibrated_fpr": 0.016666666666666666,
+          "calibrated_fnr": 0.33
+        },
+        "additive": {
+          "image_auroc": 0.9803333333333333,
+          "pixel_auroc": 0.9539458316615577,
+          "test_fpr": 0.05,
+          "test_fnr": 0.07,
+          "tiny_fnr": 0.1282051282051282,
+          "calibrated_fpr": 0.016666666666666666,
+          "calibrated_fnr": 0.39
+        }
+      }
+    },
+    {
+      "category": "capsules",
+      "seed": 2,
+      "reference": "capsules/train/good/028.JPG",
+      "n": 160,
+      "n_tiny": 39,
+      "component_scales": [
+        0.22413496001660715,
+        0.010268405079841612
+      ],
+      "normal_thresholds": [
+        0.08739341162145138,
+        1.9320106506347656
+      ],
+      "paired_inference_ms": 399.0503574197646,
+      "elapsed_s": 157.55014799442142,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9873333333333334,
+          "pixel_auroc": 0.955558390114693,
+          "test_fpr": 0.05,
+          "test_fnr": 0.05,
+          "tiny_fnr": 0.10256410256410256,
+          "calibrated_fpr": 0.0,
+          "calibrated_fnr": 0.38
+        },
+        "additive": {
+          "image_auroc": 0.987,
+          "pixel_auroc": 0.9556911757906007,
+          "test_fpr": 0.05,
+          "test_fnr": 0.05,
+          "tiny_fnr": 0.10256410256410256,
+          "calibrated_fpr": 0.0,
+          "calibrated_fnr": 0.39
+        }
+      }
+    },
+    {
+      "category": "cashew",
+      "seed": 0,
+      "reference": "cashew/train/good/024.JPG",
+      "n": 150,
+      "n_tiny": 38,
+      "component_scales": [
+        0.1995299175306697,
+        0.014430415630340572
+      ],
+      "normal_thresholds": [
+        0.09503164440393448,
+        1.7973041057586672
+      ],
+      "paired_inference_ms": 281.035851513346,
+      "elapsed_s": 128.58574351109564,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9606,
+          "pixel_auroc": 0.9932963894280951,
+          "test_fpr": 0.04,
+          "test_fnr": 0.26,
+          "tiny_fnr": 0.5,
+          "calibrated_fpr": 0.02,
+          "calibrated_fnr": 0.33
+        },
+        "additive": {
+          "image_auroc": 0.9584,
+          "pixel_auroc": 0.9934805801709061,
+          "test_fpr": 0.04,
+          "test_fnr": 0.3,
+          "tiny_fnr": 0.5526315789473685,
+          "calibrated_fpr": 0.02,
+          "calibrated_fnr": 0.34
+        }
+      }
+    },
+    {
+      "category": "cashew",
+      "seed": 1,
+      "reference": "cashew/train/good/025.JPG",
+      "n": 150,
+      "n_tiny": 38,
+      "component_scales": [
+        0.21338127782087996,
+        0.014229938387870789
+      ],
+      "normal_thresholds": [
+        0.10916054286062718,
+        2.0488648653030395
+      ],
+      "paired_inference_ms": 363.28937142466503,
+      "elapsed_s": 165.9428945351392,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.96,
+          "pixel_auroc": 0.994617026971825,
+          "test_fpr": 0.04,
+          "test_fnr": 0.29,
+          "tiny_fnr": 0.5789473684210527,
+          "calibrated_fpr": 0.0,
+          "calibrated_fnr": 0.48
+        },
+        "additive": {
+          "image_auroc": 0.9588,
+          "pixel_auroc": 0.9948690757996644,
+          "test_fpr": 0.04,
+          "test_fnr": 0.29,
+          "tiny_fnr": 0.5789473684210527,
+          "calibrated_fpr": 0.0,
+          "calibrated_fnr": 0.48
+        }
+      }
+    },
+    {
+      "category": "cashew",
+      "seed": 2,
+      "reference": "cashew/train/good/026.JPG",
+      "n": 150,
+      "n_tiny": 38,
+      "component_scales": [
+        0.21504041998611276,
+        0.012786611914634701
+      ],
+      "normal_thresholds": [
+        0.12491030879318718,
+        2.5187596082687387
+      ],
+      "paired_inference_ms": 337.1299993743499,
+      "elapsed_s": 150.57885215152055,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9328,
+          "pixel_auroc": 0.9946484522363674,
+          "test_fpr": 0.04,
+          "test_fnr": 0.31,
+          "tiny_fnr": 0.5526315789473685,
+          "calibrated_fpr": 0.02,
+          "calibrated_fnr": 0.42
+        },
+        "additive": {
+          "image_auroc": 0.934,
+          "pixel_auroc": 0.995149086830497,
+          "test_fpr": 0.04,
+          "test_fnr": 0.32,
+          "tiny_fnr": 0.5263157894736842,
+          "calibrated_fpr": 0.02,
+          "calibrated_fnr": 0.42
+        }
+      }
+    },
+    {
+      "category": "chewinggum",
+      "seed": 0,
+      "reference": "chewinggum/train/good/023.JPG",
+      "n": 150,
+      "n_tiny": 6,
+      "component_scales": [
+        0.32254053632825963,
+        0.0315154992043972
+      ],
+      "normal_thresholds": [
+        0.09053290337324142,
+        0.9068645715713501
+      ],
+      "paired_inference_ms": 284.6641028486192,
+      "elapsed_s": 135.85408975370228,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9786,
+          "pixel_auroc": 0.9946393180301671,
+          "test_fpr": 0.04,
+          "test_fnr": 0.09,
+          "tiny_fnr": 0.16666666666666666,
+          "calibrated_fpr": 0.32,
+          "calibrated_fnr": 0.03
+        },
+        "additive": {
+          "image_auroc": 0.9788000000000001,
+          "pixel_auroc": 0.9945332245599479,
+          "test_fpr": 0.04,
+          "test_fnr": 0.09,
+          "tiny_fnr": 0.16666666666666666,
+          "calibrated_fpr": 0.32,
+          "calibrated_fnr": 0.03
+        }
+      }
+    },
+    {
+      "category": "chewinggum",
+      "seed": 1,
+      "reference": "chewinggum/train/good/024.JPG",
+      "n": 150,
+      "n_tiny": 6,
+      "component_scales": [
+        0.3093259814893661,
+        0.025612451136112213
+      ],
+      "normal_thresholds": [
+        0.1168793372809887,
+        1.3548727750778198
+      ],
+      "paired_inference_ms": 280.82257827123004,
+      "elapsed_s": 126.7892989050597,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9890000000000001,
+          "pixel_auroc": 0.9939896375239436,
+          "test_fpr": 0.04,
+          "test_fnr": 0.09,
+          "tiny_fnr": 0.16666666666666666,
+          "calibrated_fpr": 0.2,
+          "calibrated_fnr": 0.01
+        },
+        "additive": {
+          "image_auroc": 0.9876,
+          "pixel_auroc": 0.9939004636755789,
+          "test_fpr": 0.04,
+          "test_fnr": 0.09,
+          "tiny_fnr": 0.16666666666666666,
+          "calibrated_fpr": 0.22,
+          "calibrated_fnr": 0.01
+        }
+      }
+    },
+    {
+      "category": "chewinggum",
+      "seed": 2,
+      "reference": "chewinggum/train/good/025.JPG",
+      "n": 150,
+      "n_tiny": 6,
+      "component_scales": [
+        0.2962826200451832,
+        0.026041293144226065
+      ],
+      "normal_thresholds": [
+        0.10338169895112514,
+        1.200593101978302
+      ],
+      "paired_inference_ms": 265.6801032957931,
+      "elapsed_s": 109.67071203235537,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9742000000000001,
+          "pixel_auroc": 0.9939917095264993,
+          "test_fpr": 0.04,
+          "test_fnr": 0.09,
+          "tiny_fnr": 0.16666666666666666,
+          "calibrated_fpr": 0.3,
+          "calibrated_fnr": 0.03
+        },
+        "additive": {
+          "image_auroc": 0.9742000000000001,
+          "pixel_auroc": 0.9939233841570426,
+          "test_fpr": 0.04,
+          "test_fnr": 0.09,
+          "tiny_fnr": 0.16666666666666666,
+          "calibrated_fpr": 0.28,
+          "calibrated_fnr": 0.03
+        }
+      }
+    },
+    {
+      "category": "fryum",
+      "seed": 0,
+      "reference": "fryum/train/good/024.JPG",
+      "n": 150,
+      "n_tiny": 36,
+      "component_scales": [
+        0.19606432191401826,
+        0.012463295459747314
+      ],
+      "normal_thresholds": [
+        0.07929923869669438,
+        1.6555094838142397
+      ],
+      "paired_inference_ms": 309.6944130895038,
+      "elapsed_s": 123.9265252687037,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9662,
+          "pixel_auroc": 0.9743731410974721,
+          "test_fpr": 0.04,
+          "test_fnr": 0.14,
+          "tiny_fnr": 0.3055555555555556,
+          "calibrated_fpr": 0.08,
+          "calibrated_fnr": 0.1
+        },
+        "additive": {
+          "image_auroc": 0.9634,
+          "pixel_auroc": 0.9750041765523781,
+          "test_fpr": 0.04,
+          "test_fnr": 0.15,
+          "tiny_fnr": 0.3333333333333333,
+          "calibrated_fpr": 0.08,
+          "calibrated_fnr": 0.11
+        }
+      }
+    },
+    {
+      "category": "fryum",
+      "seed": 1,
+      "reference": "fryum/train/good/025.JPG",
+      "n": 150,
+      "n_tiny": 36,
+      "component_scales": [
+        0.19264854891088326,
+        0.013285279273986816
+      ],
+      "normal_thresholds": [
+        0.08213117122650147,
+        1.6443685233592988
+      ],
+      "paired_inference_ms": 472.4124004691839,
+      "elapsed_s": 166.0719476668164,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9620000000000001,
+          "pixel_auroc": 0.9740747271347459,
+          "test_fpr": 0.04,
+          "test_fnr": 0.1,
+          "tiny_fnr": 0.2222222222222222,
+          "calibrated_fpr": 0.04,
+          "calibrated_fnr": 0.17
+        },
+        "additive": {
+          "image_auroc": 0.9620000000000001,
+          "pixel_auroc": 0.9751487469154039,
+          "test_fpr": 0.04,
+          "test_fnr": 0.11,
+          "tiny_fnr": 0.25,
+          "calibrated_fpr": 0.04,
+          "calibrated_fnr": 0.17
+        }
+      }
+    },
+    {
+      "category": "fryum",
+      "seed": 2,
+      "reference": "fryum/train/good/026.JPG",
+      "n": 150,
+      "n_tiny": 36,
+      "component_scales": [
+        0.1886552629873142,
+        0.013644213974475858
+      ],
+      "normal_thresholds": [
+        0.07971455156803131,
+        1.6112133085727691
+      ],
+      "paired_inference_ms": 523.7439456457893,
+      "elapsed_s": 190.0407949630171,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.981,
+          "pixel_auroc": 0.9782423117796092,
+          "test_fpr": 0.04,
+          "test_fnr": 0.06,
+          "tiny_fnr": 0.16666666666666666,
+          "calibrated_fpr": 0.0,
+          "calibrated_fnr": 0.13
+        },
+        "additive": {
+          "image_auroc": 0.9796,
+          "pixel_auroc": 0.9789826399483171,
+          "test_fpr": 0.04,
+          "test_fnr": 0.07,
+          "tiny_fnr": 0.19444444444444445,
+          "calibrated_fpr": 0.0,
+          "calibrated_fnr": 0.14
+        }
+      }
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 0,
+      "reference": "pipe_fryum/train/good/024.JPG",
+      "n": 150,
+      "n_tiny": 39,
+      "component_scales": [
+        0.2362548138022875,
+        0.017916971445083613
+      ],
+      "normal_thresholds": [
+        0.14530630707740785,
+        2.3674878716468815
+      ],
+      "paired_inference_ms": 358.5955223192771,
+      "elapsed_s": 151.3162787007168,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.949,
+          "pixel_auroc": 0.9930743804917423,
+          "test_fpr": 0.04,
+          "test_fnr": 0.37,
+          "tiny_fnr": 0.5641025641025641,
+          "calibrated_fpr": 0.36,
+          "calibrated_fnr": 0.05
+        },
+        "additive": {
+          "image_auroc": 0.9528,
+          "pixel_auroc": 0.9933163393636025,
+          "test_fpr": 0.04,
+          "test_fnr": 0.26,
+          "tiny_fnr": 0.38461538461538464,
+          "calibrated_fpr": 0.36,
+          "calibrated_fnr": 0.05
+        }
+      }
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 1,
+      "reference": "pipe_fryum/train/good/025.JPG",
+      "n": 150,
+      "n_tiny": 39,
+      "component_scales": [
+        0.2249691576585133,
+        0.016737690567970274
+      ],
+      "normal_thresholds": [
+        0.14622391313314442,
+        2.7449979901313792
+      ],
+      "paired_inference_ms": 348.356062254558,
+      "elapsed_s": 138.05538686085492,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.919,
+          "pixel_auroc": 0.9918288847667747,
+          "test_fpr": 0.04,
+          "test_fnr": 0.49,
+          "tiny_fnr": 0.7435897435897436,
+          "calibrated_fpr": 0.38,
+          "calibrated_fnr": 0.04
+        },
+        "additive": {
+          "image_auroc": 0.9156000000000001,
+          "pixel_auroc": 0.9918488271019623,
+          "test_fpr": 0.04,
+          "test_fnr": 0.5,
+          "tiny_fnr": 0.7435897435897436,
+          "calibrated_fpr": 0.28,
+          "calibrated_fnr": 0.06
+        }
+      }
+    },
+    {
+      "category": "pipe_fryum",
+      "seed": 2,
+      "reference": "pipe_fryum/train/good/026.JPG",
+      "n": 150,
+      "n_tiny": 39,
+      "component_scales": [
+        0.23866450594668248,
+        0.018855776637792587
+      ],
+      "normal_thresholds": [
+        0.14927552640438085,
+        2.417848277091981
+      ],
+      "paired_inference_ms": 337.67581339304644,
+      "elapsed_s": 141.44428332801908,
+      "metrics": {
+        "geometric": {
+          "image_auroc": 0.9268000000000001,
+          "pixel_auroc": 0.9930030231465188,
+          "test_fpr": 0.04,
+          "test_fnr": 0.36,
+          "tiny_fnr": 0.6153846153846154,
+          "calibrated_fpr": 0.22,
+          "calibrated_fnr": 0.11
+        },
+        "additive": {
+          "image_auroc": 0.9211999999999999,
+          "pixel_auroc": 0.993083680117921,
+          "test_fpr": 0.04,
+          "test_fnr": 0.41,
+          "tiny_fnr": 0.6153846153846154,
+          "calibrated_fpr": 0.24,
+          "calibrated_fnr": 0.12
+        }
+      }
+    }
+  ]
+}

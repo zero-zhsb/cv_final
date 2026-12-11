@@ -1,0 +1,14 @@
+{
+  "manifest_id": "51934290ccd342f9f7fa03f9f56c712494cb7b576b7038516efdb41d43b9b2c5",
+  "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "script_sha256": "638261e7f31eda9accb21e58a48e63f4b78ab1876288d9ffcb3dcb7757077d26",
+  "device": "NVIDIA RTX A6000",
+  "smoke": false,
+  "scope": "synchronized RGB decode, preprocessing, frozen feature extraction, mask, matching, statistics, propagation, image scoring and original-size heatmap; excludes PNG/CSV export",
+  "memory_scope": "setup_peak includes model initialization, fitting and warmup; inference_peak includes resident model/bank and warmed prediction; overall_peak is their maximum; all exclude driver and other users",
+  "images_per_category": 4,
+  "repeats": 3,
+  "backbone_warmup": 25,
+  "order": "six variants rotated across category/shot blocks; one model resident; no feature cache",
+  "limitation": "shared A6000 without exclusive reservation; input scales differ explicitly; template is CPU"
+}

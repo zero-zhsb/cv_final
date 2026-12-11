@@ -32,11 +32,13 @@ class OASInspector(AnomalyDINOInspector):
         start = time.perf_counter()
         super().fit_references(paths, seed)
         bank = self.index.bank.detach().cpu().numpy()
-        self.index = OASIndex(bank, self.device)
-        self.fit_details = {'oas': True, 'oas_shrinkage': self.index.shrinkage,
-                            'metric_dim': self.index.d}
+        self.index, self.fit_details = self.fit_metric(bank)
         self.synchronize()
         self.bank_ms = (time.perf_counter() - start) * 1000
+
+    def fit_metric(self, bank):
+        index = OASIndex(bank, self.device)
+        return index, {'oas': True, 'oas_shrinkage': index.shrinkage, 'metric_dim': index.d}
 
 def fit_oas_metric(bank):
     """Deterministic automatic OAS shrinkage; no dimension/regularizer sweep.

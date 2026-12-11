@@ -94,17 +94,29 @@ class AnomalyDINOInspector:
                 tensor, grid = self.backbone.prepare_image(rotated)
                 features = self.backbone.extract_features(tensor)
                 mask = self.backbone.compute_background_mask(features, grid, threshold=10, masking_type=False)
-                reference_features.append(features[mask])
+                reference_features.append(self.reference_descriptors(features, grid, mask))
         bank = np.concatenate(reference_features).astype(np.float32)
-        faiss.normalize_L2(bank)
-        if self.knn_backend == "cpu-faiss":
-            self.index = faiss.IndexFlatL2(bank.shape[1])
-            self.index.add(bank)
-        else:
-            from src.part2.gpu_index import ExactGPUIndex
-            self.index = ExactGPUIndex(bank, self.device)
+        self.index = self.build_index(bank)
         self.synchronize()
         self.bank_ms = (time.perf_counter() - start) * 1000
+
+    def reference_descriptors(self, features, grid, mask):
+        return features[mask]
+
+    def build_index(self, bank):
+        faiss.normalize_L2(bank)
+        if self.knn_backend == "cpu-faiss":
+            index = faiss.IndexFlatL2(bank.shape[1])
+            index.add(bank)
+            return index
+        from src.part2.gpu_index import ExactGPUIndex
+        return ExactGPUIndex(bank, self.device)
+
+    def search_distances(self, features, grid, mask):
+        foreground = np.ascontiguousarray(features[mask], dtype=np.float32)
+        faiss.normalize_L2(foreground)
+        distances, _ = self.index.search(foreground, k=1)
+        return distances
 
     def predict(self, path: Path, render_map: bool = True) -> dict:
         if self.index is None:
@@ -116,9 +128,7 @@ class AnomalyDINOInspector:
         features = self.backbone.extract_features(tensor)
         mask = self.backbone.compute_background_mask(features, grid, threshold=10, masking_type=True)
         mask = np.asarray(mask, dtype=bool).reshape(-1)
-        foreground = np.ascontiguousarray(features[mask], dtype=np.float32)
-        faiss.normalize_L2(foreground)
-        distances, _ = self.index.search(foreground, k=1)
+        distances = self.search_distances(features, grid, mask)
         output = np.zeros(len(mask), dtype=float)
         output[mask] = (distances / 2).reshape(-1)
         self.synchronize()

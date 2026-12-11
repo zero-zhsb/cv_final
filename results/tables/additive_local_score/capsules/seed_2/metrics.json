@@ -1,0 +1,37 @@
+{
+  "category": "capsules",
+  "seed": 2,
+  "reference": "capsules/train/good/028.JPG",
+  "n": 160,
+  "n_tiny": 39,
+  "component_scales": [
+    0.22413496001660715,
+    0.010268405079841612
+  ],
+  "normal_thresholds": [
+    0.08739341162145138,
+    1.9320106506347656
+  ],
+  "paired_inference_ms": 399.0503574197646,
+  "elapsed_s": 157.55014799442142,
+  "metrics": {
+    "geometric": {
+      "image_auroc": 0.9873333333333334,
+      "pixel_auroc": 0.955558390114693,
+      "test_fpr": 0.05,
+      "test_fnr": 0.05,
+      "tiny_fnr": 0.10256410256410256,
+      "calibrated_fpr": 0.0,
+      "calibrated_fnr": 0.38
+    },
+    "additive": {
+      "image_auroc": 0.987,
+      "pixel_auroc": 0.9556911757906007,
+      "test_fpr": 0.05,
+      "test_fnr": 0.05,
+      "tiny_fnr": 0.10256410256410256,
+      "calibrated_fpr": 0.0,
+      "calibrated_fnr": 0.39
+    }
+  }
+}
