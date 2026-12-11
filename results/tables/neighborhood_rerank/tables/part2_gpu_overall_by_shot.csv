@@ -1,0 +1,2 @@
+shot,category_count,seed_count,image_auroc_mean,image_auroc_std_ddof0,pixel_auroc_mean,pixel_auroc_std_ddof0,micro_mean_inference_ms_mean,micro_mean_inference_ms_std_ddof0,peak_gpu_memory_mib_mean,peak_gpu_memory_mib_std_ddof0
+1,6,3,0.9559925925925926,0.0034998833999781917,0.9795609262027951,0.0007249460086796604,275.9092489962414,12.95383867091965,408.5511067708333,16.86306962776942

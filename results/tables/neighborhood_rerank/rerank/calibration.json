@@ -1,0 +1,1802 @@
+[
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0000.JPG",
+    "score": 0.15417135072251162
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0001.JPG",
+    "score": 0.20056510716676712
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0002.JPG",
+    "score": 0.17434929932157198
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0003.JPG",
+    "score": 0.2121014085908731
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0004.JPG",
+    "score": 0.16568298637866974
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0005.JPG",
+    "score": 0.1616655383259058
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0006.JPG",
+    "score": 0.1490139594922463
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0007.JPG",
+    "score": 0.14447296224534512
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0008.JPG",
+    "score": 0.17375008451441923
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0009.JPG",
+    "score": 0.13074830578019223
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0010.JPG",
+    "score": 0.1372616874674956
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0012.JPG",
+    "score": 0.15457998091975847
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0014.JPG",
+    "score": 0.14968989851574102
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0015.JPG",
+    "score": 0.16164454445242882
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0017.JPG",
+    "score": 0.17311246817310652
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0018.JPG",
+    "score": 0.158707390849789
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0019.JPG",
+    "score": 0.156830166776975
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0020.JPG",
+    "score": 0.14124104101210833
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0021.JPG",
+    "score": 0.15440643733988205
+  },
+  {
+    "configuration": "candle/shot_1/seed_0",
+    "image_path": "candle/train/good/0022.JPG",
+    "score": 0.16024639954169592
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0000.JPG",
+    "score": 0.13496163363258043
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0001.JPG",
+    "score": 0.17813831505676112
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0002.JPG",
+    "score": 0.1518549801160892
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0003.JPG",
+    "score": 0.19176092992226282
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0004.JPG",
+    "score": 0.1776293652753035
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0005.JPG",
+    "score": 0.14558245738347372
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0006.JPG",
+    "score": 0.14364935954411825
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0007.JPG",
+    "score": 0.1394594063361486
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0008.JPG",
+    "score": 0.14846195311595997
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0009.JPG",
+    "score": 0.14515716334184012
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0010.JPG",
+    "score": 0.14046308801819882
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0012.JPG",
+    "score": 0.13838850520551205
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0014.JPG",
+    "score": 0.14136273755381504
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0015.JPG",
+    "score": 0.1372697250917554
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0017.JPG",
+    "score": 0.14504252653568983
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0018.JPG",
+    "score": 0.15067125173906484
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0019.JPG",
+    "score": 0.1374016860499978
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0020.JPG",
+    "score": 0.16306017649670443
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0021.JPG",
+    "score": 0.13957804099967083
+  },
+  {
+    "configuration": "candle/shot_1/seed_1",
+    "image_path": "candle/train/good/0022.JPG",
+    "score": 0.18600167830785116
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0000.JPG",
+    "score": 0.1439604520176848
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0001.JPG",
+    "score": 0.18811430099109808
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0002.JPG",
+    "score": 0.15248067118227482
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0003.JPG",
+    "score": 0.18544058750073114
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0004.JPG",
+    "score": 0.14712064123402038
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0005.JPG",
+    "score": 0.1468526152893901
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0006.JPG",
+    "score": 0.13974221205959717
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0007.JPG",
+    "score": 0.13821812284489474
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0008.JPG",
+    "score": 0.15582837909460068
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0009.JPG",
+    "score": 0.12392370713253816
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0010.JPG",
+    "score": 0.13311176467686892
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0012.JPG",
+    "score": 0.15402350202202797
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0014.JPG",
+    "score": 0.13915009765575329
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0015.JPG",
+    "score": 0.15171316731721163
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0017.JPG",
+    "score": 0.1529316787297527
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0018.JPG",
+    "score": 0.159218426172932
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0019.JPG",
+    "score": 0.15238194509098926
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0020.JPG",
+    "score": 0.13198639328281084
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0021.JPG",
+    "score": 0.1361409081146121
+  },
+  {
+    "configuration": "candle/shot_1/seed_2",
+    "image_path": "candle/train/good/0022.JPG",
+    "score": 0.15357877283046642
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/000.JPG",
+    "score": 0.12360633361865492
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/001.JPG",
+    "score": 0.1723083950140897
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/002.JPG",
+    "score": 0.14032049126484814
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/003.JPG",
+    "score": 0.14173602575764938
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/004.JPG",
+    "score": 0.13452550878419595
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/005.JPG",
+    "score": 0.16769002421813853
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/006.JPG",
+    "score": 0.13797641567447605
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/007.JPG",
+    "score": 0.12890808766379075
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/008.JPG",
+    "score": 0.13055225878077395
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/009.JPG",
+    "score": 0.1479841304175994
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/010.JPG",
+    "score": 0.14175074328394496
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/012.JPG",
+    "score": 0.13772401586174965
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/014.JPG",
+    "score": 0.14305525974315755
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/015.JPG",
+    "score": 0.13973667297293157
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/017.JPG",
+    "score": 0.1428347738350139
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/018.JPG",
+    "score": 0.13680244500146194
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/019.JPG",
+    "score": 0.14830192704411113
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/020.JPG",
+    "score": 0.13532183012541601
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/021.JPG",
+    "score": 0.1367043587653076
+  },
+  {
+    "configuration": "capsules/shot_1/seed_0",
+    "image_path": "capsules/train/good/022.JPG",
+    "score": 0.15051911420681896
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/000.JPG",
+    "score": 0.1347419801442062
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/001.JPG",
+    "score": 0.18368477812584708
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/002.JPG",
+    "score": 0.16278253846308766
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/003.JPG",
+    "score": 0.149448325528818
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/004.JPG",
+    "score": 0.13741803256904378
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/005.JPG",
+    "score": 0.18656898070784175
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/006.JPG",
+    "score": 0.14592272174708984
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/007.JPG",
+    "score": 0.13729103391661363
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/008.JPG",
+    "score": 0.14905649730387857
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/009.JPG",
+    "score": 0.15997453822809107
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/010.JPG",
+    "score": 0.15835805631735744
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/012.JPG",
+    "score": 0.1540227291338584
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/014.JPG",
+    "score": 0.14989633945857778
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/015.JPG",
+    "score": 0.13968847954974456
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/017.JPG",
+    "score": 0.15714501852498336
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/018.JPG",
+    "score": 0.1497106240952716
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/019.JPG",
+    "score": 0.14772329567109838
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/020.JPG",
+    "score": 0.14280440132407582
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/021.JPG",
+    "score": 0.1414300996591063
+  },
+  {
+    "configuration": "capsules/shot_1/seed_1",
+    "image_path": "capsules/train/good/022.JPG",
+    "score": 0.14522116981885014
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/000.JPG",
+    "score": 0.12941604414406946
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/001.JPG",
+    "score": 0.1913556737058303
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/002.JPG",
+    "score": 0.15208759027368882
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/003.JPG",
+    "score": 0.1468448717804516
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/004.JPG",
+    "score": 0.14906547350042007
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/005.JPG",
+    "score": 0.17801519483327866
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/006.JPG",
+    "score": 0.14053058974883137
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/007.JPG",
+    "score": 0.1314628492383396
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/008.JPG",
+    "score": 0.14378631071132772
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/009.JPG",
+    "score": 0.15414772226529963
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/010.JPG",
+    "score": 0.15335333982811256
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/012.JPG",
+    "score": 0.13835866661632762
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/014.JPG",
+    "score": 0.1440449208021164
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/015.JPG",
+    "score": 0.12904330167700262
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/017.JPG",
+    "score": 0.14272167665116928
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/018.JPG",
+    "score": 0.141562206999344
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/019.JPG",
+    "score": 0.15272196952034445
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/020.JPG",
+    "score": 0.13983909698093638
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/021.JPG",
+    "score": 0.14396956256207297
+  },
+  {
+    "configuration": "capsules/shot_1/seed_2",
+    "image_path": "capsules/train/good/022.JPG",
+    "score": 0.1507655241910149
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/000.JPG",
+    "score": 0.16357750507692495
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/001.JPG",
+    "score": 0.18243106827139854
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/002.JPG",
+    "score": 0.13790986811121306
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/003.JPG",
+    "score": 0.1803699048856894
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/004.JPG",
+    "score": 0.15042921155691147
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/005.JPG",
+    "score": 0.14300281709680954
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/007.JPG",
+    "score": 0.13724537752568722
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/008.JPG",
+    "score": 0.14744573583205542
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/009.JPG",
+    "score": 0.1348838604365786
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/010.JPG",
+    "score": 0.13751020499815544
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/011.JPG",
+    "score": 0.12711699617405733
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/014.JPG",
+    "score": 0.13871601006637016
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/015.JPG",
+    "score": 0.14109172144283852
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/016.JPG",
+    "score": 0.1661326593408982
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/017.JPG",
+    "score": 0.18213279296954474
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/018.JPG",
+    "score": 0.16088192475338778
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/019.JPG",
+    "score": 0.18407722190022469
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/020.JPG",
+    "score": 0.13068778285135826
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/021.JPG",
+    "score": 0.148463757087787
+  },
+  {
+    "configuration": "cashew/shot_1/seed_0",
+    "image_path": "cashew/train/good/022.JPG",
+    "score": 0.15190267624954382
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/000.JPG",
+    "score": 0.1577963704864184
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/001.JPG",
+    "score": 0.1653626337647438
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/002.JPG",
+    "score": 0.1430560996135076
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/003.JPG",
+    "score": 0.15425002419700226
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/004.JPG",
+    "score": 0.13529120137294134
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/005.JPG",
+    "score": 0.15358010431130728
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/007.JPG",
+    "score": 0.12739169845978418
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/008.JPG",
+    "score": 0.12909725029021502
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/009.JPG",
+    "score": 0.10809413529932499
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/010.JPG",
+    "score": 0.14014620799571276
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/011.JPG",
+    "score": 0.1196524715051055
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/014.JPG",
+    "score": 0.12731709455450377
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/015.JPG",
+    "score": 0.12532326175520817
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/016.JPG",
+    "score": 0.18576454184949398
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/017.JPG",
+    "score": 0.17706333100795746
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/018.JPG",
+    "score": 0.1551617750277122
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/019.JPG",
+    "score": 0.17169643876453242
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/020.JPG",
+    "score": 0.13018189712117115
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/021.JPG",
+    "score": 0.1390605472649137
+  },
+  {
+    "configuration": "cashew/shot_1/seed_1",
+    "image_path": "cashew/train/good/022.JPG",
+    "score": 0.14830436122914156
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/000.JPG",
+    "score": 0.14765256519118944
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/001.JPG",
+    "score": 0.19173790141940117
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/002.JPG",
+    "score": 0.15449164311091104
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/003.JPG",
+    "score": 0.19308319563666979
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/004.JPG",
+    "score": 0.16079786171515784
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/005.JPG",
+    "score": 0.13094795464227596
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/007.JPG",
+    "score": 0.14480460062623024
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/008.JPG",
+    "score": 0.1734421675403913
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/009.JPG",
+    "score": 0.12445812237759431
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/010.JPG",
+    "score": 0.14259240745256344
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/011.JPG",
+    "score": 0.13018503009031215
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/014.JPG",
+    "score": 0.15436830433706442
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/015.JPG",
+    "score": 0.13124899535129467
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/016.JPG",
+    "score": 0.17472544995447
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/017.JPG",
+    "score": 0.2666987596700589
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/018.JPG",
+    "score": 0.18103179149329662
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/019.JPG",
+    "score": 0.16827919582525888
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/020.JPG",
+    "score": 0.12277832254767418
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/021.JPG",
+    "score": 0.1527373200903336
+  },
+  {
+    "configuration": "cashew/shot_1/seed_2",
+    "image_path": "cashew/train/good/022.JPG",
+    "score": 0.14611167833209038
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/000.JPG",
+    "score": 0.1296253380952058
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/001.JPG",
+    "score": 0.14165544537482438
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/002.JPG",
+    "score": 0.15940526679710107
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/003.JPG",
+    "score": 0.1425473822487725
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/004.JPG",
+    "score": 0.1470725922672837
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/005.JPG",
+    "score": 0.14483488847812018
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/007.JPG",
+    "score": 0.17251947908489793
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/008.JPG",
+    "score": 0.1390114418334431
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/009.JPG",
+    "score": 0.16089113939691474
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/010.JPG",
+    "score": 0.12688382356255143
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/011.JPG",
+    "score": 0.1666514316090831
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/014.JPG",
+    "score": 0.16371258762147692
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/015.JPG",
+    "score": 0.1486043902458968
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/016.JPG",
+    "score": 0.15515914228227404
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/017.JPG",
+    "score": 0.13713796574760367
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/018.JPG",
+    "score": 0.13856298007346965
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/019.JPG",
+    "score": 0.16844340827729967
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/020.JPG",
+    "score": 0.16062064634429085
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/021.JPG",
+    "score": 0.17808454787289654
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_0",
+    "image_path": "chewinggum/train/good/022.JPG",
+    "score": 0.13472331977552837
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/000.JPG",
+    "score": 0.16071866783830854
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/001.JPG",
+    "score": 0.16798366219909103
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/002.JPG",
+    "score": 0.15646058100241203
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/003.JPG",
+    "score": 0.1521874793149807
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/004.JPG",
+    "score": 0.1461287342287876
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/005.JPG",
+    "score": 0.13256255758029442
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/007.JPG",
+    "score": 0.17082465246871667
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/008.JPG",
+    "score": 0.1437318843823892
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/009.JPG",
+    "score": 0.1459868202606837
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/010.JPG",
+    "score": 0.13775102021517577
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/011.JPG",
+    "score": 0.1592290903683062
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/014.JPG",
+    "score": 0.1598806784108833
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/015.JPG",
+    "score": 0.13404264632198545
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/016.JPG",
+    "score": 0.19117430845896402
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/017.JPG",
+    "score": 0.13843346469932133
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/018.JPG",
+    "score": 0.16120816380889327
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/019.JPG",
+    "score": 0.1592891409441277
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/020.JPG",
+    "score": 0.13834017984293126
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/021.JPG",
+    "score": 0.19073360496097141
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_1",
+    "image_path": "chewinggum/train/good/022.JPG",
+    "score": 0.14607116138493573
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/000.JPG",
+    "score": 0.12754838251405293
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/001.JPG",
+    "score": 0.1609224241088938
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/002.JPG",
+    "score": 0.17466914929725505
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/003.JPG",
+    "score": 0.16275612789171715
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/004.JPG",
+    "score": 0.1579377430456656
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/005.JPG",
+    "score": 0.12034752992568193
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/007.JPG",
+    "score": 0.16157641151437052
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/008.JPG",
+    "score": 0.14052374053884437
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/009.JPG",
+    "score": 0.17348688233781745
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/010.JPG",
+    "score": 0.1415862653542448
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/011.JPG",
+    "score": 0.1639815248824932
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/014.JPG",
+    "score": 0.14199038181040022
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/015.JPG",
+    "score": 0.1603359635229464
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/016.JPG",
+    "score": 0.16999882018124615
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/017.JPG",
+    "score": 0.11944387935929829
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/018.JPG",
+    "score": 0.15679753268206562
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/019.JPG",
+    "score": 0.15292179308555745
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/020.JPG",
+    "score": 0.16885103230123166
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/021.JPG",
+    "score": 0.1660320215203144
+  },
+  {
+    "configuration": "chewinggum/shot_1/seed_2",
+    "image_path": "chewinggum/train/good/022.JPG",
+    "score": 0.13956377075778115
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/000.JPG",
+    "score": 0.1313427123515045
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/001.JPG",
+    "score": 0.1432237668949015
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/002.JPG",
+    "score": 0.12216925686773132
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/003.JPG",
+    "score": 0.12183364042464424
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/004.JPG",
+    "score": 0.11612602257553269
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/005.JPG",
+    "score": 0.13466695959077163
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/007.JPG",
+    "score": 0.13834811396458568
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/008.JPG",
+    "score": 0.13116787680808237
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/009.JPG",
+    "score": 0.14533831836546168
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/010.JPG",
+    "score": 0.12974025177605011
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/011.JPG",
+    "score": 0.15956557213383563
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/014.JPG",
+    "score": 0.13681367083507426
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/015.JPG",
+    "score": 0.12359830912421732
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/016.JPG",
+    "score": 0.13116236074882395
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/017.JPG",
+    "score": 0.13446698491187656
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/018.JPG",
+    "score": 0.12624772747649865
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/019.JPG",
+    "score": 0.12484059592380244
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/020.JPG",
+    "score": 0.1216188940931769
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/021.JPG",
+    "score": 0.1338555240894065
+  },
+  {
+    "configuration": "fryum/shot_1/seed_0",
+    "image_path": "fryum/train/good/022.JPG",
+    "score": 0.12322701535680715
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/000.JPG",
+    "score": 0.11882626309114344
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/001.JPG",
+    "score": 0.12133593353278496
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/002.JPG",
+    "score": 0.10260662173523623
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/003.JPG",
+    "score": 0.13313499443671284
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/004.JPG",
+    "score": 0.12688891699208932
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/005.JPG",
+    "score": 0.14297588914632797
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/007.JPG",
+    "score": 0.11429680182653315
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/008.JPG",
+    "score": 0.12389560175292633
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/009.JPG",
+    "score": 0.1276673777576755
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/010.JPG",
+    "score": 0.11769874634988167
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/011.JPG",
+    "score": 0.17009177716339335
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/014.JPG",
+    "score": 0.15582861663664088
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/015.JPG",
+    "score": 0.11697520140339346
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/016.JPG",
+    "score": 0.13872471079230309
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/017.JPG",
+    "score": 0.1255605904495015
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/018.JPG",
+    "score": 0.13003572821617126
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/019.JPG",
+    "score": 0.13193800409927087
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/020.JPG",
+    "score": 0.11330372993560399
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/021.JPG",
+    "score": 0.13047565388328888
+  },
+  {
+    "configuration": "fryum/shot_1/seed_1",
+    "image_path": "fryum/train/good/022.JPG",
+    "score": 0.11707507271100492
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/000.JPG",
+    "score": 0.1348192661124117
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/001.JPG",
+    "score": 0.11434354172909961
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/002.JPG",
+    "score": 0.11549992947017446
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/003.JPG",
+    "score": 0.12097897840773358
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/004.JPG",
+    "score": 0.11680222675204277
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/005.JPG",
+    "score": 0.12470278450671364
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/007.JPG",
+    "score": 0.11553336767589345
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/008.JPG",
+    "score": 0.11061442468096228
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/009.JPG",
+    "score": 0.12014959401944104
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/010.JPG",
+    "score": 0.11785521730780602
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/011.JPG",
+    "score": 0.15107693347860784
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/014.JPG",
+    "score": 0.13164585149463484
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/015.JPG",
+    "score": 0.11871111677849994
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/016.JPG",
+    "score": 0.1275023412616814
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/017.JPG",
+    "score": 0.13062314404284253
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/018.JPG",
+    "score": 0.1162561557310469
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/019.JPG",
+    "score": 0.11262516874600859
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/020.JPG",
+    "score": 0.11061209264923544
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/021.JPG",
+    "score": 0.1272179526002968
+  },
+  {
+    "configuration": "fryum/shot_1/seed_2",
+    "image_path": "fryum/train/good/022.JPG",
+    "score": 0.1125368995263296
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/000.JPG",
+    "score": 0.11606254607439041
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/001.JPG",
+    "score": 0.1454434108734131
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/002.JPG",
+    "score": 0.14538448929786682
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/003.JPG",
+    "score": 0.15533686935901642
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/004.JPG",
+    "score": 0.12837045520544052
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/005.JPG",
+    "score": 0.14066287159919738
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/007.JPG",
+    "score": 0.14616613566875458
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/008.JPG",
+    "score": 0.12593143075704574
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/009.JPG",
+    "score": 0.12039569705724716
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/010.JPG",
+    "score": 0.16974380552768709
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/011.JPG",
+    "score": 0.1628761613368988
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/014.JPG",
+    "score": 0.21482664585113526
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/015.JPG",
+    "score": 0.16986384093761445
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/016.JPG",
+    "score": 0.1972776710987091
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/017.JPG",
+    "score": 0.1437253949046135
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/018.JPG",
+    "score": 0.16278877198696137
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/019.JPG",
+    "score": 0.17349915504455565
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/020.JPG",
+    "score": 0.17992570996284485
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/021.JPG",
+    "score": 0.15166513085365296
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_0",
+    "image_path": "pipe_fryum/train/good/022.JPG",
+    "score": 0.1311425757408142
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/000.JPG",
+    "score": 0.14831710159778594
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/001.JPG",
+    "score": 0.1771283668279648
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/002.JPG",
+    "score": 0.18347878396511078
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/003.JPG",
+    "score": 0.13042767524719237
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/004.JPG",
+    "score": 0.1385609835386276
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/005.JPG",
+    "score": 0.12424800843000412
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/007.JPG",
+    "score": 0.13554152309894563
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/008.JPG",
+    "score": 0.15220980882644652
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/009.JPG",
+    "score": 0.15053919315338135
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/010.JPG",
+    "score": 0.18087916493415832
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/011.JPG",
+    "score": 0.1667505085468292
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/014.JPG",
+    "score": 0.27092752695083616
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/015.JPG",
+    "score": 0.1866531789302826
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/016.JPG",
+    "score": 0.18245584964752198
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/017.JPG",
+    "score": 0.18362765908241271
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/018.JPG",
+    "score": 0.14805553257465362
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/019.JPG",
+    "score": 0.18067005336284636
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/020.JPG",
+    "score": 0.15062327325344085
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/021.JPG",
+    "score": 0.15297676503658295
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_1",
+    "image_path": "pipe_fryum/train/good/022.JPG",
+    "score": 0.1608307009935379
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/000.JPG",
+    "score": 0.1757015299797058
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/001.JPG",
+    "score": 0.1607869166135788
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/002.JPG",
+    "score": 0.17167266488075256
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/003.JPG",
+    "score": 0.17087372481822968
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/004.JPG",
+    "score": 0.18332808077335358
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/005.JPG",
+    "score": 0.13410099864006042
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/007.JPG",
+    "score": 0.12830451041460036
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/008.JPG",
+    "score": 0.1483249533176422
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/009.JPG",
+    "score": 0.16179988503456116
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/010.JPG",
+    "score": 0.17204780220985413
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/011.JPG",
+    "score": 0.15176096111536025
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/014.JPG",
+    "score": 0.2541898310184479
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/015.JPG",
+    "score": 0.2081848430633545
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/016.JPG",
+    "score": 0.14138852298259735
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/017.JPG",
+    "score": 0.17875603020191191
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/018.JPG",
+    "score": 0.183467475771904
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/019.JPG",
+    "score": 0.2033766520023346
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/020.JPG",
+    "score": 0.15315054833889008
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/021.JPG",
+    "score": 0.15823262989521025
+  },
+  {
+    "configuration": "pipe_fryum/shot_1/seed_2",
+    "image_path": "pipe_fryum/train/good/022.JPG",
+    "score": 0.1478226113319397
+  }
+]
