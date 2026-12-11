@@ -1,8 +1,9 @@
-"""Run the pinned SubspaceAD VisA few-shot model on the course's 1-shot splits."""
+"""Run the pinned SubspaceAD VisA model on the course's fixed reference sets."""
 from __future__ import annotations
 
 import argparse
 import csv
+from functools import wraps
 import hashlib
 import json
 import os
@@ -19,6 +20,7 @@ WEIGHTS = "c03832d44691e99b62ae28c4dfa2f134853a3614b3756c94f525109cce5a5051"
 RESOLUTION = 672
 LAYERS = [-12, -13, -14, -15, -16, -17, -18]
 AUGMENTATION_SEED = 42
+SALIENCY_LAYER = 6
 
 
 def write_json(path, content):
@@ -42,16 +44,37 @@ def read_rgb(path):
         return image.convert("RGB")
 
 
+def retain_saliency_attention(model):
+    """Keep only the register rows read by upstream saliency after eager attention."""
+    if model.config._attn_implementation != "eager" or model.config.num_register_tokens < 1:
+        raise ValueError("Compact attention requires the pinned eager register model")
+    keep_rows = 1 + model.config.num_register_tokens
+
+    def compact(forward, keep):
+        @wraps(forward)
+        def run(*args, **kwargs):
+            context, weights = forward(*args, **kwargs)
+            # Transformers skips None outputs when recording, so keep a placeholder
+            # to preserve the original saliency layer index in the attention tuple.
+            recorded = weights[:, :, :keep_rows, :].clone() if keep else weights.new_empty(0)
+            return context, recorded
+        return run
+
+    for i, layer in enumerate(model.encoder.layer):
+        attention = layer.attention.attention
+        attention.forward = compact(attention.forward, i == SALIENCY_LAYER)
+
+
 def extract(extractor, image):
     tokens, grid, _ = extractor.extract_tokens(
-        [image], RESOLUTION, LAYERS, "mean", dino_saliency_layer=6
+        [image], RESOLUTION, LAYERS, "mean", dino_saliency_layer=SALIENCY_LAYER
     )
     if grid != (48, 48) or tokens.shape != (1, 48, 48, 1536):
         raise ValueError(f"Unexpected giant/672 feature shape: {tokens.shape}, {grid}")
     return tokens.reshape(-1, 1536)
 
 
-def fit(extractor, reference):
+def fit(extractor, references):
     import numpy as np
     import torch
     from subspacead.core.pca import PCAModel
@@ -62,14 +85,15 @@ def fit(extractor, reference):
     random.seed(AUGMENTATION_SEED)
     np.random.seed(AUGMENTATION_SEED)
     rotate = get_augmentation_transform(["rotate"], RESOLUTION)
-    image = read_rgb(reference)
-
     def features():
-        yield extract(extractor, image)
-        for _ in range(30):
-            yield extract(extractor, rotate(image))
+        for ref in references:
+            image = read_rgb(ref)
+            yield extract(extractor, image)
+            for _ in range(30):
+                yield extract(extractor, rotate(image))
 
-    return PCAModel(ev=0.99).fit(features, 1536, 31 * 48 * 48, 31)
+    views = 31 * len(references)
+    return PCAModel(ev=0.99).fit(features, 1536, views * 48 * 48, views)
 
 
 def evaluate_pixels(grids, rows, checked, memory_fraction):
@@ -105,7 +129,7 @@ def run_category(args, category, item, checked, extractor):
         aggregate_image_score, calculate_anomaly_scores, post_process_map,
     )
 
-    directories = {s: args.output / category / "shot_1" / f"seed_{s}" for s in args.seeds}
+    directories = {s: args.output / category / f"shot_{args.shot}" / f"seed_{s}" for s in args.seeds}
     pending = [s for s in args.seeds if not (directories[s] / "metrics.json").exists()]
     if not pending:
         return
@@ -114,15 +138,17 @@ def run_category(args, category, item, checked, extractor):
     if len(set(calibrations)) != 20 or len(set(t["image_path"] for t in tests)) != len(tests):
         raise ValueError("Unexpected number of calibration images or duplicate test image")
     params, fit_ms = {}, {}
-    ref_lists = item["references"]["1"]
+    ref_lists = item["references"][str(args.shot)]
     for seed in pending:
-        ref, = ref_lists[str(seed)]
-        if ref in calibrations or not ref.startswith(f"{category}/train/good/"):
-            raise ValueError(f"Invalid normal training reference: {ref}")
-        print(f"FIT {category} seed {seed} {ref}", flush=True)
+        refs = ref_lists[str(seed)]
+        if len(set(refs)) != args.shot or any(
+            ref in calibrations or not ref.startswith(f"{category}/train/good/") for ref in refs
+        ):
+            raise ValueError(f"Invalid normal training references: {refs}")
+        print(f"FIT {category} shot {args.shot} seed {seed}: {len(refs)} normal references", flush=True)
         torch.cuda.synchronize()
         start = perf_counter()
-        params[seed] = fit(extractor, checked(ref))
+        params[seed] = fit(extractor, [checked(ref) for ref in refs])
         torch.cuda.synchronize()
         fit_ms[seed] = (perf_counter() - start) * 1000
 
@@ -148,7 +174,7 @@ def run_category(args, category, item, checked, extractor):
                 raw_scores[seed].append(score)
                 continue
             sample = tests[i - len(calibrations)]
-            rows[seed].append(dict(category=category, shot=1, seed=seed,
+            rows[seed].append(dict(category=category, shot=args.shot, seed=seed,
                                    image_path=path, mask_path=sample["mask_path"], label=sample["label"],
                                    score=score, inference_ms=latency))
             grids[seed].append(grid)
@@ -171,10 +197,11 @@ def run_category(args, category, item, checked, extractor):
         with (directory / "patch_maps.tmp").open("wb") as handle:
             np.save(handle, patch_maps, allow_pickle=False)
         (directory / "patch_maps.tmp").replace(directory / "patch_maps.npy")
+        torch.cuda.empty_cache()
         pixel_auc, details = evaluate_pixels(patch_maps, predictions, checked, args.gpu_memory_fraction)
         labels = [r["label"] for r in predictions]
-        result = dict(configuration=f"{category}/shot_1/seed_{seed}", category=category,
-                      seed=seed, shot=1, references=ref_lists[str(seed)], threshold=threshold,
+        result = dict(configuration=f"{category}/shot_{args.shot}/seed_{seed}", category=category,
+                      seed=seed, shot=args.shot, references=ref_lists[str(seed)], threshold=threshold,
                       test_count=len(labels), normal_count=labels.count(0), anomaly_count=labels.count(1),
                       pca_components=params[seed]["k"], memory_bank_ms=fit_ms[seed],
                       image_auroc=float(roc_auc_score(labels, [r["score"] for r in predictions])),
@@ -193,6 +220,8 @@ def main():
     parser.add_argument("--manifest", type=Path, default=ROOT / "manifests/visa_1cls.json")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--categories", nargs="+")
+    parser.add_argument("--shot", type=int, choices=(1, 2, 4, 8), default=1)
+    parser.add_argument("--compact-attention", action="store_true")
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--gpu-memory-fraction", type=float, default=0.72)
     args = parser.parse_args()
@@ -229,6 +258,7 @@ def main():
         if digest(args.checkpoint / "model.safetensors") != WEIGHTS:
             parser.error("Unexpected weights checksum")
         metadata = dict(method="SubspaceAD", upstream=UPSTREAM, manifest_id=identity,
+                        shot=args.shot, compact_attention=args.compact_attention,
                         weight_sha256=WEIGHTS, pretrained_model="facebook/dinov2-with-registers-giant",
                         checkpoint_config_sha256=digest(args.checkpoint / "config.json"),
                         processor_sha256=digest(args.checkpoint / "preprocessor_config.json"),
@@ -250,6 +280,8 @@ def main():
         torch.backends.cudnn.deterministic = True
         torch.backends.cudnn.benchmark = False
         extractor = FeatureExtractor(str(args.checkpoint))
+        if args.compact_attention:
+            retain_saliency_attention(extractor.model)
         def checked(path):
             return manifest_path(args.data_root, path, args.allow_image_root)
         for category in categories:
