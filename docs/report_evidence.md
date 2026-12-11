@@ -2,7 +2,20 @@
 
 数据使用 VisA 课程划分。不同实验的 shot、骨干、图像分辨率、阈值来源和计时口径以各自协议为准。
 
-## 主结果和图表
+## 当前最终方法的完整材料
+
+- [最终四-shot 主结果、全部逐配置预测和校准](../results/tables/report_completion/accuracy/summary.json)
+- [逐类别与全部模块消融](../results/tables/report_completion/statistics/by_category.csv)
+- [最新同会话效率与显存](../results/tables/report_completion/efficiency/summary.json)
+- [五个困难案例、GT 对应与实际判定](../results/tables/report_completion/qualitative/cases.json)
+- [最终 2×2 方法实际单图导出](../results/tables/report_completion/qualitative/cli_demo)
+- [完整性核验](../results/tables/report_completion/completion_audit.json)
+- [SubspaceAD-G 2/4/8-shot 原始记录](../results/tables/subspacead_g_few_shot/README.md)
+- [最终方案与 G 四种 shot 的配对统计](../results/tables/report_completion/statistics_with_g_all_shots/paired_image_bootstrap.json)
+
+下方固定提交链接和下载包保留早期可追溯材料。现有报告 PDF 仍为旧版，尚未写入最终方案。
+
+## 既有报告的主结果和图表
 
 | 用途 | 文件 |
 | --- | --- |

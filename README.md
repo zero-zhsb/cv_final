@@ -1,99 +1,87 @@
 # CV Final · Few-Shot Industrial Visual Anomaly Detection
 
-**最终交付代码。** [CVPR 报告](report/AIAA3201_Report.pdf) · [环境、数据与权重复现](docs/21_final_reproduction.md) · [可运行 demo 与打包](demo/final_demo.md) · [多尺度完整结果](docs/19_part3_multiscale_results.md)
+冻结 DINOv2 ViT-S/14 的少样本工业异常检测项目，包含课程 Part 1、官方 Part 2、完整 Part 3 改进及消融、外部方法对照与产品图推理。
 
-**可选 OAS 定位模块。** 在原多尺度融合上拟合正常参考特征的自动收缩协方差。8-shot 像素 AUROC **98.30% → 98.63%**，图像 AUROC **97.19% → 97.08%**，存在检测/定位取舍；原融合仍作为默认对照。见 [方法、完整结果与复现](docs/25_multiscale_oas.md)。
+[实验和报告材料索引](docs/report_evidence.md) · [环境、数据与权重](docs/21_final_reproduction.md) · [课程要求](docs/01_course_requirements.md) · [数据与评价协议](docs/04_experiment_protocol.md)
 
-**子空间＋密度校正评分。** 在同一冻结 ViT-S/14 多尺度特征上，组合评分的 1-shot 图像/像素 AUROC 为 **95.83% / 98.37%**，8-shot 为 **97.39% / 98.57%**。已完成六类、三个 seed 的 1/8-shot 对照，新增独立模块、单图推理入口及原始结果；未验证 2/4-shot，也未更新既有报告。见 [方法、对照与运行命令](docs/29_local_statistics.md)。
+## 最终方法与结果
 
-实际单图推理入口 `scripts/inspect_product.py` 接受新产品图，使用选定的正常参考图和另留的 20 张正常校准图输出分数、OK/NG 和原图尺寸热图。仓库中的 [代表输出](demo/examples/final) 来自服务器重新执行四种方法，覆盖正常通过、融合检出与持续漏检。环境、数据与权重的固定版本见 [复现手册](docs/21_final_reproduction.md)。
+最终方案为 **448+672 对齐多尺度＋局部子空间＋密度校正＋保留峰值传播＋2×2 图像评分**。主干权重冻结；只使用指定 K 张正常参考图拟合记忆库和统计量。每配置的 20 张独立正常训练图只校准 OK/NG 阈值。
 
-**Part 3 的多尺度实验已完成。** 448+672 特征融合使四种 shot 的图像 AUROC 比原 Part 2 高 **0.58–1.11 个百分点**，8-shot 从 **96.62% 提到 97.19%**。在原三个尺度变体中，单尺度 672 的整体像素 AUROC 最高。8-shot 下，融合在相同约 4.33% 的正常图误报率下，将小缺陷漏检率从 **29.36% 降到 25.75%**，最新共享 RTX A6000 同会话补测中，推理用时由 76.01 增至 201.93 ms/图。[全量结果与困难案例](docs/19_part3_multiscale_results.md) · [效率补测](docs/26_report_efficiency.md) · [复现](docs/18_part3_multiscale_protocol.md)
+下表为课程 VisA 六类等权平均，再汇总三个参考 seed 的均值 ± 总体标准差。每种方法覆盖 1/2/4/8-shot，共 72 个类别/shot/seed 配置。
 
-**Part 3 前期探索。** 448 输入下融合第 6、12 层带来 **0.19–0.28 个百分点**的图像 AUROC 增益，像素定位改善有限。这组消融用于解释后续图像尺度实验的动机。[多层结果](docs/15_part3_results.md)
+| Shot | 官方 Part 2 Image AUROC | 最终方法 Image AUROC | 官方 Part 2 Pixel AUROC | 最终方法 Pixel AUROC |
+|---|---:|---:|---:|---:|
+| 1 | 94.608 ± 0.839% | 96.873 ± 0.419% | 97.763 ± 0.061% | 98.407 ± 0.061% |
+| 2 | 95.325 ± 0.464% | 97.122 ± 0.246% | 97.925 ± 0.066% | 98.482 ± 0.083% |
+| 4 | 96.152 ± 0.401% | 97.439 ± 0.117% | 98.093 ± 0.026% | 98.553 ± 0.032% |
+| 8 | 96.616 ± 0.570% | 97.429 ± 0.131% | 98.208 ± 0.020% | 98.593 ± 0.012% |
 
-### 8-shot 主结果
+2×2 只改变图像评分，不改变像素异常图。类别间存在取舍，最终方法没有在每个类别或每个 seed 上都胜出。逐类结果、校准误报/漏检率、消融和配对区间见 [完整补测](docs/33_report_experiment_completion.md) 与 [结果目录](results/tables/report_completion)。
 
-| 方法 | 图像 AUROC | 像素 AUROC |
-|---|---:|---:|
-| Part 1 RGB 模板差分 | 60.80 ± 0.32% | 76.91 ± 0.33% |
-| Part 2 AnomalyDINO 448 | 96.62 ± 0.57% | 98.21 ± 0.02% |
-| 单尺度 672 | 96.82 ± 0.46% | 98.41 ± 0.03% |
-| Part 3 对齐融合 448+672 | **97.19 ± 0.39%** | 98.30 ± 0.03% |
-| 探索性融合 + OAS | 97.08 ± 0.38% | **98.63 ± 0.001%** |
+同一课程协议下，SubspaceAD-G 的 1/2/4/8-shot 结果和 SubspaceAD-S 的 1-shot 结果均已保留。G 使用更大骨干及不同输入/特征层，不作为同特征的模块消融；课程六类结果不能直接当作论文完整数据集成绩。[外部对照](results/tables/subspacead_g_few_shot/README.md) · [S 权重与协议核验](docs/27_subspacead_small_one_shot.md)
 
-以六类等权平均，再汇总三个参考 seed 的均值与总体标准差。每种方法覆盖 72 组配置。Part 3 的主要检测结论来自 448+672；OAS 作为探索性定位对照。8-shot 小缺陷漏检率降低 3.62 个百分点是点估计，图像配对的 95% 区间为 −10.45 至 +2.06 个百分点。
+## 运行产品图推理
 
-五种方法都已从干净源码副本复跑 cashew / 8-shot / seed 0 的全部 150 张图，图像和像素 AUROC 与已发布表一致。[复现命令及核验](docs/21_final_reproduction.md#从公开版本复跑一个完整配置)
+按复现手册准备固定版本依赖、第三方代码和权重后，在仓库根目录运行：
 
-## 当前状态
-
-`main` 已整合双方的 Part 1、Part 2、Part 3 和 OAS。正式实验、单图推理、演示打包与公开源码复跑记录均已提供。报告已署名 Shuhan Shen、Zihan Zhang，补齐五方法效率与定性比较；报告和演示 ZIP 已生成，Canvas 上传由组员完成。
-
-Part 1、Part 2 的源码、工具、早期和正式实验结果均保留在原目录。期中 PPT、视频素材、初期计划和旧演示说明集中在[历史归档](archive/README.md)。历史文件中的待办对应记录当时的阶段。
-
-## 从哪里开始
-
-| 文档 | 用途 |
-|---|---|
-| [复现手册](docs/21_final_reproduction.md) | 环境、数据、权重与五种方法的公开源码复跑 |
-| [演示入口](demo/README.md) | 新产品图推理、代表输出和视频 ZIP 打包 |
-| [课程要求](docs/01_course_requirements.md) | 必做内容、指标和最终交付要求 |
-| [实验协议](docs/04_experiment_protocol.md) | 参考图、校准、评价、计时和输出格式 |
-| [Part 1 全量结果](docs/13_member_a_full_results.md) | 模板差分的 72 配置与两方法比较 |
-| [Part 2 结果](docs/10_part2_results.md) | 官方方法适配、全量指标与错误分析 |
-| [多层消融](docs/15_part3_results.md) | 第 6/12 层特征对照 |
-| [多尺度结果](docs/19_part3_multiscale_results.md) | 448、672、融合及小缺陷分析 |
-| [报告效率补测](docs/26_report_efficiency.md) | 五方法同会话延迟、建库、显存与测量范围 |
-| [OAS 模块](docs/25_multiscale_oas.md) | 度量改进、完整结果和检测/定位取舍 |
-| [子空间与密度校正](docs/29_local_statistics.md) | 三种评分、1/8-shot 对照和新图推理 |
-| [保留峰值的空间传播](docs/31_joint_extensions.md) | 在多尺度＋子空间＋密度校正上叠加传播，完整 1/8-shot 对照 |
-| [来源记录](docs/07_sources_and_adaptations.md) | 数据、预训练模型、代码及适配来源 |
-| [历史归档](archive/README.md) | 期中材料、初期计划和对应生成工具 |
-
-## 目录
-
-```text
-configs/             课程设置与方法配置
-manifests/           校准图、参考图、测试图名单（可提交 JSON）
-requirements/        本项目轻量依赖；模型环境另外配置
-scripts/             数据名单、批量推理、评价、单图演示和打包
-src/                 RGB 模板、冻结特征与多尺度匹配
-demo/                实测代表输出和演示说明
-results/             可提交的指标表与精选可视化
-docs/                详细操作文档
-archive/             期中展示、初期计划与旧演示说明
-report/              CVPR 报告、LaTeX 源稿和配图
-tests/               数据隔离、Part 2 数值、异常图与评价检查
-.github/             Issue 和 PR 模板
+```bash
+python scripts/inspect_product.py \
+  --method fusion448_672_joint_density_peak_2x2 \
+  --category cashew --shot 8 --seed 0 \
+  --data-root /path/to/VisA_pytorch/1cls \
+  --image /path/to/product.JPG --device cuda:0 \
+  --output runs/product_final
 ```
 
-## 现在可以运行的工具
+输出包括连续图像分数、正常校准阈值、OK/NG、原尺寸热图及叠图。CPU 可用 `--device cpu`，采用精确 FAISS 搜索；最终模式的纯 CPU 端到端性能尚未单独测量。原 `template`、`part2_448`、多尺度、OAS 和各正常统计模式保持可运行。
 
-以下命令在本仓库根目录运行，Python 3.10+；名单工具仅使用标准库。
+[最新实际入口输出](results/tables/report_completion/qualitative/cli_demo) · [五个困难案例](results/tables/report_completion/qualitative/cases.json) · [完整同会话效率](results/tables/report_completion/efficiency/summary.json)
+
+本地网页 `scripts/serve_demo.py` 仍是早期 Part 1 实时推理与 Part 2 历史回放界面，尚未接入最终方法。最新方法使用上述 CLI；目前未提供公开项目展示页。
+
+## 方法与实验目录
+
+| 范围 | 文档与数据 |
+|---|---|
+| Part 1：RGB 最近模板 | [方法与完整结果](docs/13_member_a_full_results.md) · [72 配置](results/tables/part1_full) |
+| Part 2：官方 AnomalyDINO，448、agnostic | [复现说明](docs/10_part2_results.md) · [四-shot 主表](results/tables/part2_gpu_overall_by_shot.csv) |
+| Part 3：多尺度及分辨率控制 | [448 / 672 / 对齐融合](docs/19_part3_multiscale_results.md) |
+| 局部子空间与密度校正 | [模块定义与入口](docs/29_local_statistics.md) |
+| 保留峰值传播与局部评分 | [传播对照](docs/31_joint_extensions.md) · [2×2 对照](docs/32_peak_local_pooling.md) |
+| 最终完整补测 | [协议和完成记录](docs/33_report_experiment_completion.md) · [72 配置、720 条方法记录](results/tables/report_completion/accuracy/completed.json) |
+| SubspaceAD-S/G 外部对照 | [G：1-shot](docs/26_subspacead_one_shot.md) · [G：2/4/8-shot](results/tables/subspacead_g_few_shot) · [S：1-shot](docs/27_subspacead_small_one_shot.md) |
+| 其他探索 | [OAS](docs/25_multiscale_oas.md) · [加法融合](docs/30_additive_local_score.md) · [邻域重排](docs/28_neighborhood_rerank.md) · [局部池化](results/tables/local_patch_pooling) · [软抑制](docs/31_soft_attenuation.md) · [ANoCo](docs/32_anoco_study.md) |
+| 大型原始产物与来源 | [素材索引和 Release 下载](docs/report_evidence.md) · [依赖来源](docs/07_sources_and_adaptations.md) |
+| 仓库完整性与接口核验 | [整合范围与验证](docs/34_repository_index.md) |
+
+最终矩阵固定比较五种异常图 × 两种图像评分，包含效果较差的对照。原始测量和版本哈希保留；探索变体不替换官方 Part 2。SubspaceAD 运行入口 `scripts/run_subspacead.py` 保留 `--backbone small` 的 1-shot 路径及默认 giant 的 `--shot 1/2/4/8` 路径。
+
+## 报告和提交材料状态
+
+[现有 CVPR PDF](report/AIAA3201_Report.pdf) 与 [源稿](report/main.tex) 当前仍为旧版多尺度/OAS 报告，**尚未纳入最新最终方案和新增 SubspaceAD-G 结果**。源码与实验材料已齐备，不能把现有 PDF 当作最新结果报告。
+
+历史演示、期中 PPT 和早期计划见 [归档索引](archive/README.md)；Part 1、Part 2 及报告所需源代码和实测数据仍保留。原演示打包说明见 [demo](demo/final_demo.md)，最新最终方法的实际入口输出见上文。
+
+## 目录与检查
+
+```text
+configs/       固定方法与实验设置
+manifests/     正常参考、校准和测试名单
+requirements/  项目依赖
+src/           模板、冻结特征、正常统计及评分模块
+scripts/       推理、评价、统计、效率与导出工具
+results/       逐配置指标、预测、校准和精选可视化
+docs/          协议、方法、来源与实验索引
+report/        CVPR 源稿、现有 PDF 和配图
+demo/          演示说明及代表输出
+archive/       历史展示材料
+tests/         数值、几何、数据隔离与接口检查
+```
 
 ```bash
 python scripts/check_environment.py
-python -m unittest discover -s tests -p test_prepare_manifests.py -v
-python scripts/prepare_manifests.py --help
+python -m unittest discover -s tests -v
 ```
 
-真实数据准备好后：
-
-```bash
-python scripts/prepare_manifests.py --data-root /srv/cv-final/data/VisA_pytorch/1cls --output manifests/visa_1cls.json
-```
-
-服务器实际路径由你们确定。不要把绝对路径写入共享配置；在运行时传入。模型命令、固定版本和数据路径见[复现手册](docs/21_final_reproduction.md)。
-
-## 贡献
-
-成员 A：数据、Part 1、公共评估、演示与对应文档。成员 B：模型环境、Part 2、实验汇总、效率测试与对应文档。双方共同核对协议、复现和讲解。真实姓名与工作记录由本人在 PR 中填写。
-
-官方资源：[AnomalyDINO](https://github.com/dammsi/AnomalyDINO)、[VisA / spot-diff](https://github.com/amazon-science/spot-diff)、[DINOv2](https://github.com/facebookresearch/dinov2)。第三方代码需保留许可证与来源。
-
-## 运行入口
-
-统一单图检测使用 `scripts/inspect_product.py`。Part 1、Part 2 和多尺度全量实验分别使用 `scripts/run_part1.py`、`scripts/run_part2.py`、`scripts/run_part3.py`；OAS 使用 `scripts/run_oas.py`。原有模板矩阵、单图接口和严格评估工具仍可使用。
-
-详细参数和已核验命令见[复现手册](docs/21_final_reproduction.md)。数据集、第三方代码与权重按手册准备，完整浮点异常图保存在服务器运行目录。
+大型数据、模型权重、第三方仓库和完整浮点图按复现手册准备，不直接提交到 Git。第三方来源：[AnomalyDINO](https://github.com/dammsi/AnomalyDINO)、[VisA](https://github.com/amazon-science/spot-diff)、[DINOv2](https://github.com/facebookresearch/dinov2)、[SubspaceAD](https://github.com/CLendering/SubspaceAD)。借鉴方法与数据许可保留在对应文档中。

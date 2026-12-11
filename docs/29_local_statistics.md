@@ -12,7 +12,9 @@
 
 `src/part3/local_statistics.py` 提供纯数值函数，`src/part3/local_inspector.py` 提供可直接处理新图的推理器。推理不依赖旧缓存、不生成合成缺陷或训练评分头。为复现已发表在本仓库的配置，采样器重放原实验在抽样前的一次固定随机数消耗，参考子集与原配置相同。
 
-## 完整的 1/8-shot 结果
+## 初始 1/8-shot 结果
+
+后续已补齐四种 shot 的模块对照、正常校准和最终组合，见 [完整补测](33_report_experiment_completion.md) 与 [主结果](../results/tables/report_completion/accuracy/summary.json)。下表保留初始实验数值。
 
 每 shot 为六类 × seed 0/1/2，共 18 配置；先对六类等权平均，再报告三 seed 均值与总体标准差。以下均为百分数。
 
@@ -25,7 +27,7 @@
 
 组合相对原融合的图像/像素平均增益分别为 1-shot **+0.12/+0.47**、8-shot **+0.19/+0.26** 个百分点。与两个单独模块相比，组合的平均指标均更高；尚未对本轮新增比较做配对显著性检验。旧融合＋OAS 的定位指标仍略高，本模块不包含 OAS。
 
-只完成 1-shot 与 8-shot；2/4-shot 可通过同一推理接口运行，但没有对应全量结果。实验设置和后续组合在熟悉的测试集上探索，不能视为独立测试集确认或跨类别泛化证据。未改变既有报告中的结果，也未宣称超过 SubspaceAD-G。
+本节初始实验只覆盖 1-shot 与 8-shot；2/4-shot 的后续完整结果已保存在 report_completion，见上方链接。实验设置和后续组合在熟悉的测试集上探索，不能视为独立测试集确认或跨类别泛化证据。未改变既有报告中的结果，也未宣称超过 SubspaceAD-G。
 
 原始八组实验、包括效果较差的前景过滤/压缩/合成头都保留用于完整记录： [逐配置结果](../results/tables/frozen_bf/completed.json)、[固定方案](27_frozen_bf_study.md)。组合结果见 [汇总](../results/tables/joint_density/summary.json)、[逐配置记录](../results/tables/joint_density/completed.json)、[协议](../results/tables/joint_density/protocol.json)。组合实验的三个对照来自相同配置的前轮结果；组合 patch 分数从存档分量代数计算，校准分数重新推理并逐项核验为零差异，详见 [组合方案](28_joint_density_study.md)。
 

@@ -1,5 +1,7 @@
 # CVPR 格式报告
 
+当前 PDF 和正文仍为多尺度/OAS 版本，尚未写入新的子空间、密度校正、峰值传播与 2×2 最终方案。最新实验及外部对照以 [材料索引](../docs/report_evidence.md) 为准；下文描述现有 PDF 的内容和构建方式。
+
 [最终报告](AIAA3201_Report.pdf)；作者按英文姓名首字母排序：**Shuhan Shen、Zihan Zhang**。正文 7 页，参考文献另页。内容覆盖 Part 1 模板差分、Part 2 冻结 AnomalyDINO、Part 3 对齐多尺度、OAS、定量/定性比较、消融、五个困难案例与五方法效率补测。
 
 `main.tex` 和 `references.bib` 是可编辑源稿。使用 [CVPR 官方 author kit](https://github.com/cvpr-org/author-kit) 的提交 `a2369342011145be8c85e5ad21a9b61f9fa53473`。保留 author kit 在独立目录。从本目录用 Tectonic 构建。
