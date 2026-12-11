@@ -1,0 +1,8 @@
+{
+  "torch_hub_keys": 175,
+  "hf_keys": 223,
+  "unmapped_hf_keys": [],
+  "unequal_tensors": [],
+  "all_equal": true,
+  "method": "Rename equivalent state-dict keys and concatenate Hugging Face Q/K/V along the output dimension before testing exact torch.equal against the Torch Hub weights."
+}
