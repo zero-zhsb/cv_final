@@ -1,0 +1,50 @@
+{
+  "method": "fusion448_672_joint_density_peak_2x2",
+  "image": "074.JPG",
+  "category": "cashew",
+  "shot": 8,
+  "seed": 0,
+  "device": "cuda:0",
+  "backend": "torch-gpu",
+  "manifest_id": "51934290ccd342f9f7fa03f9f56c712494cb7b576b7038516efdb41d43b9b2c5",
+  "score": 0.0640817666426301,
+  "threshold": 0.07178670801222325,
+  "decision": "OK",
+  "image_shape": [
+    1176,
+    1274
+  ],
+  "inference_ms": 155.71581851691008,
+  "reference_images": [
+    "cashew/train/good/024.JPG",
+    "cashew/train/good/025.JPG",
+    "cashew/train/good/026.JPG",
+    "cashew/train/good/027.JPG",
+    "cashew/train/good/028.JPG",
+    "cashew/train/good/029.JPG",
+    "cashew/train/good/030.JPG",
+    "cashew/train/good/031.JPG"
+  ],
+  "calibration_count": 20,
+  "fit_details": {
+    "mode": "joint_density_peak",
+    "image_aggregation": "local2x2",
+    "reference_count": 8,
+    "bank_patches": 159744,
+    "sample_count": 16000,
+    "cluster_count": 8,
+    "pca_variance": 0.99,
+    "ranks": [
+      265,
+      302,
+      240,
+      265,
+      248,
+      254,
+      238,
+      256
+    ],
+    "radius_floor": 0.01,
+    "backbone_frozen": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "method": "fusion448_672_joint_density_peak_2x2",
+  "duration_seconds": 57,
+  "width": 1920,
+  "height": 1080,
+  "codec": "h264",
+  "captioned": true,
+  "audio_track": false,
+  "cases": [
+    {
+      "image": "006.JPG",
+      "category": "pipe_fryum",
+      "score": 0.05970672983676195,
+      "threshold": 0.07651696023531261,
+      "decision": "OK"
+    },
+    {
+      "image": "063.JPG",
+      "category": "pipe_fryum",
+      "score": 0.12842855416238308,
+      "threshold": 0.07651696023531261,
+      "decision": "NG"
+    },
+    {
+      "image": "074.JPG",
+      "category": "cashew",
+      "score": 0.0640817666426301,
+      "threshold": 0.07178670801222325,
+      "decision": "OK"
+    }
+  ],
+  "archive_sha256": "45e6d9b88ca87d1e3f4cc9367050ad607a603dcbd7befebd6b964a39e1546869",
+  "archive_bytes": 4210047,
+  "zip_integrity": "passed"
+}

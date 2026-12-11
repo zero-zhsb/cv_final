@@ -1,24 +1,29 @@
 # CVPR 格式报告
 
-当前 PDF 和正文仍为多尺度/OAS 版本，尚未写入新的子空间、密度校正、峰值传播与 2×2 最终方案。最新实验及外部对照以 [材料索引](../docs/report_evidence.md) 为准；下文描述现有 PDF 的内容和构建方式。
+[报告 PDF](AIAA3201_Report.pdf) 为 **8 页正文＋1 页参考文献**，作者为 **Shuhan Shen、Zihan Zhang**。报告覆盖 Part 1 模板差分、Part 2 官方冻结特征基线，以及对齐多尺度、局部子空间、正常簇半径校正、保留峰值传播和 2×2 图像评分组成的完整方法。
 
-[最终报告](AIAA3201_Report.pdf)；作者按英文姓名首字母排序：**Shuhan Shen、Zihan Zhang**。正文 7 页，参考文献另页。内容覆盖 Part 1 模板差分、Part 2 冻结 AnomalyDINO、Part 3 对齐多尺度、OAS、定量/定性比较、消融、五个困难案例与五方法效率补测。
+实验包含四种 shot 的主结果与逐类结果、正常统计及空间评分消融、SubspaceAD-S/G 对照、五个困难案例和同会话效率。Image AUROC 与 Pixel AUROC、正常校准判定和匹配误报率诊断分别说明，类别退步和外部对比的输入/骨干差异保留在分析中。
 
-`main.tex` 和 `references.bib` 是可编辑源稿。使用 [CVPR 官方 author kit](https://github.com/cvpr-org/author-kit) 的提交 `a2369342011145be8c85e5ad21a9b61f9fa53473`。保留 author kit 在独立目录。从本目录用 Tectonic 构建。
+## 编译
+
+`main.tex`、`references.bib` 和 `tables/final_*.tex` 为源稿。使用 [CVPR 官方 author kit](https://github.com/cvpr-org/author-kit) 的提交 `a2369342011145be8c85e5ad21a9b61f9fa53473`。在独立目录保存 author kit，从本目录构建：
 
 ```bash
 tectonic -Z "search-path=/path/to/author-kit" main.tex
 ```
 
-将输出 `main.pdf` 复制为 `AIAA3201_Report.pdf`。若使用 TeX Live，令 `TEXINPUTS` 和 `BSTINPUTS` 包含该目录，再以 `latexmk -pdf main.tex` 编译。源稿显式设置 T1 字体编码，避免 Windows Tectonic 的 TU 编码导致正文字体回退；保留官方字号、纸张、双栏和版心。
+将生成的 `main.pdf` 复制为 `AIAA3201_Report.pdf`。TeX Live 可将 author kit 加入 `TEXINPUTS`、`BSTINPUTS`，再执行 `latexmk -pdf main.tex`。源稿使用官方字号、纸张、双栏和版心；T1 字体编码保证 Windows Tectonic 正确使用正文字体。
 
-从项目根目录再生成数值表和配图：
+## 数据与图表
+
+从项目根目录运行：
 
 ```bash
-python scripts/build_report_tables.py
-python scripts/build_report_plots.py --diagnostics runs/report_efficiency/qualitative
+python scripts/build_final_report_assets.py
 ```
 
-数值表从逐配置结果自动汇总：每方法 72 配置，先对六类等权平均，再汇总三 seed 的均值和总体标准差。[补测协议](../docs/26_report_efficiency.md) 说明效率范围与原始诊断图生成方法。未提供 `--diagnostics` 时仅重画流水线与曲线，保留已提交的诊断图。
+该脚本读取已提交的逐配置记录，生成当前报告的主表、模块表、外部对比、逐类别表、效率表和矢量图。完整结果与数据来源见 [材料索引](../docs/report_evidence.md)。主表先对六类等权平均，再汇总三个参考集合的均值与总体标准差。
 
-图 2 分别标注模板和 DINO 的原始色标；图 4 的三个尺度使用相同色标；图 5 的五个案例使用相同色标。ROI 标记将细节对应回原图，正常样本的空 GT 明确注明。VisA 原图、标注、叠图和裁剪署名 Zou 等人并注明 CC BY 4.0 许可。所有精度数字来自既有全量结果，新增补测用于效率与匹配诊断图。
+五案例拼图已随报告提交。重绘该图需要在 `tmp/final_report_assets` 放置对应原图及原尺寸浮点图；文件为 `{category}.jpg` 与 `{category}_maps.npz`，后者包含 `part2`、`joint`、`final`、`truth` 数组。裁剪坐标来自 [案例记录](../results/tables/report_completion/qualitative/cases.json)。未提供原始图像时，脚本保留已提交拼图。各方法色标在五个案例间固定；最后两列使用相同异常图和不同图像评分。VisA 原图、标注及裁剪署名 Zou 等人，并遵循 CC BY 4.0 许可。
+
+[当前方法演示与复现](../demo/current_demo.md) 包含正常通过、缺陷检出及漏检三种真实单图输出。

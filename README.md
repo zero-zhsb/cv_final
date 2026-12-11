@@ -59,9 +59,11 @@ python scripts/inspect_product.py \
 
 ## 报告和提交材料状态
 
-[现有 CVPR PDF](report/AIAA3201_Report.pdf) 与 [源稿](report/main.tex) 当前仍为旧版多尺度/OAS 报告，**尚未纳入最新最终方案和新增 SubspaceAD-G 结果**。源码与实验材料已齐备，不能把现有 PDF 当作最新结果报告。
+[CVPR 报告 PDF](report/AIAA3201_Report.pdf) 与 [源稿](report/main.tex) 已覆盖当前完整方法、四种 shot 主结果和逐类结果、受控消融、SubspaceAD-S/G 对照、五个困难案例及效率。**正文 8 页，参考文献 1 页**；构建方式和数据来源见 [报告说明](report/README.md)。
 
-历史演示、期中 PPT 和早期计划见 [归档索引](archive/README.md)；Part 1、Part 2 及报告所需源代码和实测数据仍保留。原演示打包说明见 [demo](demo/final_demo.md)，最新最终方法的实际入口输出见上文。
+当前方法有 **57 秒、1080p、英文字幕**的真实推理演示，包含正常通过、缺陷检出和漏检，见 [演示与打包说明](demo/current_demo.md) 及 [代表输出](demo/examples/current)。可用 `python scripts/package_current_demo.py --output deliverables/new_demo_export` 重建 `anomaly_demo.zip`。视频和 ZIP 不纳入 Git。
+
+历史演示、期中 PPT 和早期计划见 [归档索引](archive/README.md)；Part 1、Part 2 及报告所需源代码和实测数据仍保留。
 
 ## 目录与检查
 

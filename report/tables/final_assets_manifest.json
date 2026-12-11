@@ -1,0 +1,17 @@
+{
+  "main_methods": [
+    "template",
+    "part2_448",
+    "scale672",
+    "fusion448_672",
+    "proposed"
+  ],
+  "source_records": 720,
+  "source_summary_groups": 40,
+  "figures": [
+    "final_pipeline.pdf",
+    "final_shot_curves.pdf",
+    "final_category_changes.pdf",
+    "final_cases.png"
+  ]
+}

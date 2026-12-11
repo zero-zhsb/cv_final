@@ -1,0 +1,13 @@
+% Generated from measured records by build_final_report_assets.py
+\begin{table*}[t]\centering\small
+\caption{Same-session efficiency on a shared RTX A6000. End-to-end prediction includes RGB reading, features, all scoring steps, and original-size heatmap rendering, but excludes PNG/CSV export. Bank fitting excludes model loading. GPU memory is the maximum allocated over setup and prediction; the RGB template uses CPU only.}
+\label{tab:efffinal}
+\setlength{\tabcolsep}{8pt}\begin{tabular}{lrrrrrr}\toprule & \multicolumn{3}{c}{1-shot} & \multicolumn{3}{c}{8-shot}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & ms/image & Bank (s) & GPU MiB & ms/image & Bank (s) & GPU MiB\\\midrule
+RGB template & 57.0 & 0.05 & -- & 62.4 & 0.30 & --\\
+AnomalyDINO, 448 & 166.5 & 0.75 & 149.6 & 180.6 & 6.42 & 381.6\\
+Aligned multiscale & 299.4 & 1.89 & 277.3 & 342.2 & 24.24 & 1390.0\\
++ Normal statistics & 325.9 & 5.56 & 282.6 & 353.6 & 27.88 & 1390.0\\
++ Peak propagation & 350.9 & 4.95 & 282.6 & 383.7 & 27.90 & 1390.0\\
+Proposed method & 327.6 & 4.71 & 282.6 & 367.7 & 28.49 & 1390.0\\
+\bottomrule\end{tabular}\end{table*}

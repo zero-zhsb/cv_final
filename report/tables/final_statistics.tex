@@ -1,0 +1,10 @@
+% Generated from measured records by build_final_report_assets.py
+\begin{table}[t]\centering\small
+\caption{Normal-statistics ablation with the same multiscale features, no propagation, and fixed $2\times2$ image scoring. Entries are image / pixel AUROC (\%).}
+\label{tab:statistics}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lcc}\toprule Patch score & 1-shot & 8-shot\\\midrule
+Nearest normal patch & 96.17 / 97.89 & 97.42 / 98.30\\
++ Local subspaces & 96.79 / 98.30 & 97.34 / 98.52\\
++ Radius normalization & 96.42 / 98.06 & 97.54 / 98.41\\
+Both components & 96.88 / 98.37 & 97.43 / 98.57\\
+\bottomrule\end{tabular}\end{table}

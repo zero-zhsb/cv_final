@@ -13,7 +13,7 @@
 - [SubspaceAD-G 2/4/8-shot 原始记录](../results/tables/subspacead_g_few_shot/README.md)
 - [最终方案与 G 四种 shot 的配对统计](../results/tables/report_completion/statistics_with_g_all_shots/paired_image_bootstrap.json)
 
-下方固定提交链接和下载包保留早期可追溯材料。现有报告 PDF 仍为旧版，尚未写入最终方案。
+当前 [报告 PDF](../report/AIAA3201_Report.pdf) 已覆盖完整方法、四种 shot 结果、消融、SubspaceAD 对比及困难案例；[生成与编译说明](../report/README.md) 提供数据到图表的对应关系。下方固定提交链接和下载包保留早期可追溯材料。
 
 ## 既有报告的主结果和图表
 

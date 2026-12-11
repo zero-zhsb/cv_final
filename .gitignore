@@ -29,6 +29,7 @@ __pycache__/
 /runs/
 /logs/
 /tmp/
+/deliverables/
 /third_party/
 results_*/
 *.pt

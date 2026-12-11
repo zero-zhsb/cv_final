@@ -1,0 +1,29 @@
+{
+  "body_pages": 8,
+  "reference_pages": 1,
+  "cvpr_author_kit": "a2369342011145be8c85e5ad21a9b61f9fa53473",
+  "pdf_sha256": "05f5ab47c759ac4900cdb1ff44e763b407a9fdc74ccb7eea120ec64d4b1cdc6a",
+  "ablation_records": 720,
+  "final_configurations": 72,
+  "all_four_shots": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "layout": "official two-column, unchanged font size and margins",
+  "compilation": "passed; no undefined citations or overfull boxes",
+  "visual_review_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "main_data": "results/tables/report_completion/accuracy/completed.json",
+  "bootstrap_data": "results/tables/report_completion/statistics_with_g_all_shots/paired_image_bootstrap.json"
+}

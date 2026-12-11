@@ -1,0 +1,18 @@
+% Generated from measured records by build_final_report_assets.py
+\begin{table*}[t]\centering\small
+\caption{Image and pixel AUROC (\%) on six VisA categories. Each entry is the mean $\pm$ population standard deviation of three category-macro reference-set results. All methods use identical reference identities.}
+\label{tab:main}
+\setlength{\tabcolsep}{11pt}\begin{tabular}{lcccc}\toprule Method & 1-shot & 2-shot & 4-shot & 8-shot\\
+\midrule\multicolumn{5}{l}{\textit{Image-level detection}}\\
+RGB template & $53.17\pm0.53$ & $56.28\pm3.63$ & $57.94\pm2.85$ & $60.80\pm0.32$\\
+AnomalyDINO, 448 & $94.61\pm0.84$ & $95.33\pm0.46$ & $96.15\pm0.40$ & $96.62\pm0.57$\\
+Single-scale, 672 & $94.97\pm0.31$ & $95.76\pm0.31$ & $96.29\pm0.20$ & $96.82\pm0.46$\\
+Aligned multiscale & $95.72\pm0.34$ & $96.21\pm0.17$ & $96.82\pm0.13$ & $97.19\pm0.39$\\
+Proposed method & $96.87\pm0.42$ & $97.12\pm0.25$ & $97.44\pm0.12$ & $97.43\pm0.13$\\
+\midrule\multicolumn{5}{l}{\textit{Pixel-level localization}}\\
+RGB template & $75.98\pm0.63$ & $76.55\pm0.47$ & $76.55\pm0.32$ & $76.91\pm0.33$\\
+AnomalyDINO, 448 & $97.76\pm0.06$ & $97.92\pm0.07$ & $98.09\pm0.03$ & $98.21\pm0.02$\\
+Single-scale, 672 & $97.99\pm0.08$ & $98.14\pm0.06$ & $98.30\pm0.05$ & $98.41\pm0.03$\\
+Aligned multiscale & $97.89\pm0.07$ & $98.03\pm0.06$ & $98.19\pm0.04$ & $98.30\pm0.03$\\
+Proposed method & $98.41\pm0.06$ & $98.48\pm0.08$ & $98.55\pm0.03$ & $98.59\pm0.01$\\
+\bottomrule\end{tabular}\end{table*}

@@ -1,0 +1,9 @@
+% Generated from measured records by build_final_report_assets.py
+\begin{table*}[t]\centering\small
+\caption{External-method comparison on the same six categories and reference identities. Entries are image / pixel AUROC (\%). SubspaceAD-S uses 448-square inputs; SubspaceAD-G uses 672-square inputs and a larger backbone. Our method uses 448+672 short-edge inputs. These are system comparisons rather than a common-feature ablation.}
+\label{tab:external}
+\setlength{\tabcolsep}{8pt}\begin{tabular}{llcccc}\toprule Method & Backbone & 1-shot & 2-shot & 4-shot & 8-shot\\\midrule
+SubspaceAD-S & ViT-S/14 & 92.80 / 97.19 & -- & -- & --\\
+SubspaceAD-G & ViT-G/14 & 96.36 / 98.64 & 96.85 / 98.78 & 97.38 / 98.84 & 97.73 / 98.90\\
+Proposed method & ViT-S/14 & 96.87 / 98.41 & 97.12 / 98.48 & 97.44 / 98.55 & 97.43 / 98.59\\
+\bottomrule\end{tabular}\end{table*}

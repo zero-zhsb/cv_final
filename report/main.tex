@@ -1,187 +1,204 @@
 \documentclass[10pt,twocolumn,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{cvpr}
-\usepackage{graphicx,booktabs,amsmath}
+\usepackage{graphicx,booktabs,amsmath,amssymb}
+\usepackage{balance}
 \definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
 \usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
 \def\confName{CVPR}
 \def\confYear{2027}
 \graphicspath{{figures/}}
-
-\title{Few-Shot Industrial Inspection with Aligned Multiscale DINOv2 Patch Matching}
+\title{Few-Shot Industrial Anomaly Detection with Local Normality Models and Spatial Score Aggregation}
 \author{Shuhan Shen \qquad Zihan Zhang\\AIAA 3201 Project 2}
-
 \begin{document}
 \maketitle
 \begin{abstract}
-Small industrial defects must be distinguished from normal appearance changes using only a few defect-free examples. We implement an RGB template baseline, reproduce frozen AnomalyDINO, and evaluate aligned multiscale patch matching on six VisA categories. Our descriptor combines final-layer DINOv2 features from 448- and 672-pixel inputs at corresponding fine-grid locations. A 672-only control separates the effect of finer sampling from the contribution of fusion. Across four shot settings and three reference selections, fusion improves category-macro image AUROC over the 448 baseline by 0.58--1.11 percentage points. At 8-shot, image AUROC increases from 96.62\% to 97.19\%. Single-scale 672 gives better pixel AUROC than fusion, while an exploratory OAS distance metric increases fusion's pixel AUROC from 98.30\% to 98.63\% and lowers its image AUROC to 97.08\%. Matched examples and small-defect analysis explain the distinction between local responses and image decisions. We report the computational cost of all five methods and identify remaining false alarms and misses. Code: \url{https://github.com/zero-zhsb/cv_final}.
+Industrial anomaly detection must identify defects from only a few normal reference images while tolerating changes in pose, texture and illumination. We implement an RGB template baseline, reproduce frozen AnomalyDINO, and extend its patch matching with aligned multiscale features, local normality models and spatial score aggregation. Normal reference patches define local principal-component subspaces and cluster radii that complement nearest-neighbor distance. Feature-guided propagation preserves strong responses, and the maximum mean over adjacent $2\times2$ patch windows produces an image score. On six VisA categories, the method achieves image AUROC of 96.87\%, 97.12\%, 97.44\% and 97.43\% at 1, 2, 4 and 8 shots, improving the corresponding AnomalyDINO baseline means by 2.26, 1.80, 1.29 and 0.81 percentage points. Pixel AUROC reaches 98.59\% at 8-shot. Controlled ablations distinguish changes to localization from changes to image scoring. Comparisons with SubspaceAD, five difficult examples and measured computational costs identify remaining limitations, including category-specific regressions and missed small defects. Code: \url{https://github.com/zero-zhsb/cv_final}.
 \end{abstract}
 
 \section{Introduction}
-Industrial inspection often provides many normal products but few examples of each defect. A useful system must rank defective images above normal images, identify suspicious regions, and produce a decision from a threshold derived without defect labels. Normal variation in pose, background, texture and illumination makes these tasks different from direct image comparison.
+An industrial inspection system often has access to normal products but few labeled defects. It must recognize departures from normal appearance, locate suspicious regions, and return an image-level decision. A direct comparison with a normal image is simple, but normal changes in object placement, lighting or background can exceed the visual difference caused by a real defect. Small defects are particularly challenging: a visible local response may contribute little to the image score.
 
-We study this setting with one, two, four or eight normal references per category. Our Part 1 baseline chooses a normal RGB template and measures pixel differences. Part 2 reproduces AnomalyDINO~\cite{damm2025anomalydino} with a frozen DINOv2 ViT-S/14~\cite{oquab2024dinov2}. For Part 3, we investigate small defects whose local responses remain weak or fail to produce a high image score.
+We study normal-only few-shot inspection with one, two, four or eight reference images per category. Part 1 uses RGB template differences to establish a complete inspection pipeline. Part 2 reproduces AnomalyDINO~\cite{damm2025anomalydino}, which compares frozen DINOv2~\cite{oquab2024dinov2} patch features with a bank of normal descriptors. Part 3 extends this pipeline without updating the backbone weights. The extensions address three practical questions: how to represent defects at different scales, how to measure deviation from normal feature variation, and how to convert a spatial anomaly map into an image score.
 
-An initial combination of blocks 6 and 12 slightly improved image ranking at a fixed 448 input, but retained the same patch grid. We therefore compare image scales. We align 448 descriptors to the centers of a 672 grid, concatenate normalized descriptors, and retrieve one normal patch using both views. The 672-only control is essential because the original AnomalyDINO study also evaluates higher resolution. It measures how much of the improvement can be obtained from a finer grid alone.
+Our method aligns descriptors from 448- and 672-pixel inputs, models local normal variation using principal-component analysis, and normalizes nearest-neighbor distances by the radius of a normal feature cluster. Feature-guided propagation adds neighboring support while retaining the original peaks. A local image score then summarizes the most suspicious contiguous patch window. Each component has a distinct role: the descriptors and normality model affect patch responses, propagation affects the map, and aggregation affects image ranking without changing the map.
 
-Our contributions are a reproducible comparison of the classical and frozen-feature pipelines, an aligned joint-retrieval experiment with resolution and layer controls, and an analysis of detection/localization trade-offs. An additional OAS metric study examines whether normal reference statistics improve the fused distance. All methods share reference identities, calibration images and tests. We provide full results, matched visualizations and a product-image demonstration.
+The experiments cover six VisA categories, four shot counts and three reference sets. We compare the classical baseline, the reproduced feature baseline, resolution controls and the complete method. Component ablations, category results and five difficult cases show where the improvements occur and where they do not. We also rerun SubspaceAD~\cite{lendering2026subspacead} and measure the computational costs on the same inspection hardware.
 
 \section{Related work}
-\paragraph{Benchmarks and normality models.}
-MVTec AD~\cite{bergmann2019mvtec} established a widely used industrial anomaly benchmark. VisA~\cite{zou2022visa} includes single-object and multiple-object scenes, while MVTec AD 2~\cite{heckler2026mvtec2} extends evaluation to challenging acquisition conditions. We use the six VisA categories specified by the course. PaDiM~\cite{defard2021padim} models position-specific distributions of normal embeddings. PatchCore~\cite{roth2022patchcore} uses representative normal patch features and nearest-neighbor retrieval. Our few-shot setting keeps reference identities fixed so that changes in the representation can be compared under the same normal-image budget.
+\paragraph{Industrial anomaly detection.}
+MVTec AD~\cite{bergmann2019mvtec} and VisA~\cite{zou2022visa} provide normal training images and annotated test defects. MVTec AD 2~\cite{heckler2026mvtec2} adds challenging acquisition conditions. PaDiM~\cite{defard2021padim} models distributions of normal embeddings, while PatchCore~\cite{roth2022patchcore} detects anomalies by retrieving normal patch features. DRAEM~\cite{zavrtanik2021draem} learns reconstruction and discrimination using synthetic anomalies, and CutPaste~\cite{li2021cutpaste} learns from artificial defects. EfficientAD~\cite{batzner2024efficientad} emphasizes accurate inspection at low latency. Our pipeline instead retains a pretrained representation and fits only statistics of normal reference patches.
 
-\paragraph{Synthetic defects and language guidance.}
-CutPaste~\cite{li2021cutpaste} generates pseudo-defects through image transformations. DRAEM~\cite{zavrtanik2021draem} combines reconstruction embeddings with discriminative learning on simulated defects. AnomalyCLIP~\cite{zhou2024anomalyclip} learns prompts describing normal and abnormal objects. These approaches introduce additional training or prompt choices. We instead use the frozen visual backbone and examine its reference matching and distance calculation.
+\paragraph{Foundation models and few-shot inspection.}
+DINOv2~\cite{oquab2024dinov2} provides dense visual representations without requiring task-specific defect labels. AnomalyDINO~\cite{damm2025anomalydino} uses these representations for normal patch matching. AnomalyCLIP~\cite{zhou2024anomalyclip} uses vision-language representations and learned prompts, while Segment Anything~\cite{kirillov2023segment} provides a general segmentation model. We use the frozen DINOv2 ViT-S/14 backbone throughout our own methods. Here, ViT-S denotes the small Vision Transformer, and 14 denotes its input patch width in pixels.
 
-\paragraph{Foundation features and efficiency.}
-DINOv2~\cite{oquab2024dinov2} learns transferable visual representations through self-supervision. AnomalyDINO~\cite{damm2025anomalydino} combines its patch features with reference rotations, foreground masking and nearest-normal matching. Segment Anything~\cite{kirillov2023segment} provides a broader approach to object masking, while EfficientAD~\cite{batzner2024efficientad} targets low-latency inspection. We retain the official PCA mask and measure the cost of increasing feature resolution and descriptor dimension.
+\paragraph{Subspace models and spatial evidence.}
+SubspaceAD~\cite{lendering2026subspacead} measures deviations from a normal feature subspace. LocalSubspaceAD~\cite{proell2026localsubspace} motivates multiple local subspaces for normal features with several appearance modes. We combine local reconstruction residuals with nearest-neighbor matching rather than replacing matching entirely. Recent work on position-debiased piecewise-linear manifolds~\cite{liu2026dplm} also investigates local feature geometry and spatial propagation. Our propagation uses neighboring feature similarity and preserves the original score at every foreground position. These operations are defined below so that the implemented method can be distinguished from the cited systems.
 
 \section{Methods}
-\subsection{Part 1: nearest RGB template}
-All methods preserve aspect ratio, resize the short edge and crop the right and bottom edges to multiples of 14. The template method uses a short edge of 448 and RGB values in $[0,1]$. For a test image $I$ and references $\mathcal R=(R_1,\ldots,R_K)$, we select
-\[
- j^*=\arg\min_j\operatorname{mean}(|I-R_j|).
-\]
-The mean covers the full image and all color channels. We then average absolute channel differences at each pixel and apply Gaussian smoothing with $\sigma=1$ at the working resolution. The image score is the mean of the highest 1\% of smoothed pixel scores. Bilinear resizing restores the anomaly map to original image size for evaluation.
+\subsection{Part 1: RGB template differences}
+Each test image and normal reference is resized with its short edge at 448 pixels and cropped to dimensions divisible by 14. Aspect ratio is preserved. We choose the reference with the smallest mean absolute RGB difference over the image. For the selected template $T$, the pixel difference at location $u$ is
+\begin{equation}
+ D(u)=\frac{1}{3}\sum_{c\in\{R,G,B\}}|I_c(u)-T_c(u)|.
+\end{equation}
+RGB values lie in $[0,1]$. We apply Gaussian smoothing with standard deviation one pixel on this comparison grid. The image score is the mean of the highest 1\% of smoothed pixel scores. The displayed anomaly map is resized to the original image dimensions.
 
-Template selection measures overall similarity, whereas the final score emphasizes local differences. We use direct coordinate-wise comparison without pose registration. Consequently, normal displacement of an object can create high differences along its boundary. Part 1 uses Gaussian smoothing as its implemented postprocessing operation. Its heatmaps provide a direct way to inspect the effect of normal appearance variation.
+This implementation uses no geometric registration. Resizing places images on a common grid, but it does not align the objects themselves. A normal boundary shifted by a few pixels therefore produces a strong response. Illumination and texture changes can also raise RGB differences. Conversely, a small low-contrast defect may remain below the decision threshold even if its location has a weak response.
 
 \subsection{Part 2: frozen AnomalyDINO}
-The baseline uses the pinned official AnomalyDINO path with ViT-S/14, short edge 448 and agnostic preprocessing. Each patch receives the normalized block-12 output. We construct the bank from the selected normal images and their eight official rotations. All reference patches enter the bank, and the official PCA foreground rule masks test patches.
+We reproduce the official AnomalyDINO preprocessing, feature extraction, foreground masking and map rendering using its pinned source version. The backbone is DINOv2 ViT-S/14 with frozen pretrained weights. The input short edge is 448 pixels. A patch descriptor represents one grid position after the Transformer; its context can extend beyond the corresponding $14\times14$ input patch.
 
-For unit-normalized foreground features $z_q$ and reference features $z_r$, the patch score is
-\[
- d(q)=\frac12\min_{r\in\mathcal B}\|z_q-z_r\|_2^2.
-\]
-This is the nearest cosine distance. Search exhaustively compares float32 features, with TF32 disabled. Background patch scores are zero. For a grid containing $N$ patches, the image score averages the largest $k=\max(1,\lfloor0.01N\rfloor)$ values, including the zeroed background in the count used to determine $k$. The separate map-rendering path uses bilinear interpolation to original resolution followed by Gaussian smoothing with $\sigma=4$ original pixels.
+Normal reference images are augmented with the official eight rotated views. Their descriptors form a normal reference bank. The VisA agnostic configuration retains reference background patches, while the official principal-component foreground mask is applied to test descriptors. For unit-normalized query descriptor $z$ and bank $\mathcal B$, the patch score is
+\begin{equation}
+ b(z)=\frac12\min_{v\in\mathcal B}\|z-v\|_2^2.
+ \label{eq:nn}
+\end{equation}
+For unit vectors this equals one minus the maximum cosine similarity. Search is exact; the GPU implementation changes the search backend rather than the distance definition. Masked background positions receive zero scores.
 
-\subsection{Part 3: aligned multiscale matching}
+The baseline image score averages the highest $\max(1,\lfloor0.01N\rfloor)$ scores over the full $N$-position patch grid. For localization, the patch map is bilinearly resized to the original image dimensions and Gaussian-smoothed with standard deviation four pixels. Image scoring uses the patch scores before this rendering operation. Thus a rendered heatmap and an image score have related but different spatial resolutions.
+
+\subsection{Part 3: local normality and spatial scoring}
 \begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{pipeline.pdf}
-\caption{Aligned multiscale matching with one frozen ViT-S/14. Coarse descriptors are sampled at fine patch centers, normalized and concatenated with fine descriptors. Both scales jointly select the same normal patch. The single-scale 672 control uses the same fine grid and test foreground mask.}
+\centering\includegraphics[width=\textwidth]{final_pipeline.pdf}
+\caption{Proposed inspection pipeline. Only normal references fit the descriptor bank, local subspaces and cluster radii. A separate normal calibration set determines the decision threshold. The frozen backbone is shared by reference and query processing.}
 \label{fig:pipeline}
 \end{figure*}
 
-We extract the final block at short edges 448 and 672, giving 32 and 48 patch locations along the short dimension. The fine grid is retained for scoring. For each fine location, bilinear interpolation samples the corresponding coarse descriptor using image coordinates before patch-aligned cropping. Let $a_c$ and $a_f$ be the uncropped resized lengths along one axis. The coarse-grid coordinate corresponding to fine-grid index $j$ is
-\[
- u_c(j)=(j+\tfrac12)\frac{a_c}{a_f}-\tfrac12.
-\]
-Coordinates beyond the coarse grid are clamped to its edge. This accounts for differences in the right/bottom crop between resolutions.
+\paragraph{Aligned multiscale descriptors.}
+We extract final-layer descriptors from inputs with short edges of 448 and 672 pixels. The coarse descriptor grid is sampled at corresponding locations of the fine grid. Each scale descriptor is normalized before concatenation, and the concatenated vector is normalized again. The result is a 768-dimensional descriptor at each fine-grid position. Matching therefore retrieves a normal patch using the joint descriptor, rather than retrieving independently at each scale and averaging unrelated distances. The 672-only control uses the same fine sampling without concatenation.
 
-The descriptor at location $q$ combines the sampled coarse feature $\tilde z_c(q)$ with the fine feature $z_f(q)$,
-\[
- z(q)=\frac{1}{\sqrt2}\big[\operatorname{unit}(\tilde z_c(q));\operatorname{unit}(z_f(q))\big].
-\]
-Here $\operatorname{unit}(v)=v/\|v\|_2$. The squared distance averages the two scale-wise squared distances for the same reference patch. Joint retrieval therefore requires both views to support one match. Reference rotations, scoring and map rendering follow Part 2. The fusion and 672-only control compute the test mask from the same raw 672 features, holding masking and output-grid resolution fixed in their comparison.
+\paragraph{Local normal subspaces.}
+A reference bank can contain several normal appearance modes, such as different surface textures and object regions. We sample at most 16,000 normal bank descriptors and partition them into eight clusters using mini-batch $k$-means. For every cluster with at least four samples, principal-component analysis (PCA) constructs a basis retaining 99\% of its feature variance. PCA represents directions along which the normal descriptors vary most. With cluster mean $\mu_j$ and orthonormal basis $U_j$, the squared reconstruction residual is
+\begin{equation}
+ e(z)=\min_j\left(\|z-\mu_j\|_2^2-\|U_j^\top(z-\mu_j)\|_2^2\right).
+ \label{eq:residual}
+\end{equation}
+Numerical negative values are clamped to zero. Taking the minimum allows a query to be explained by any fitted normal subspace. This tests deviation from normal variation, complementing the distance to a single bank descriptor.
 
-\subsection{OAS reference metric}
-We also apply Oracle Approximating Shrinkage (OAS)~\cite{chen2010oas} to the 768-dimensional fused descriptors. From only the selected normal reference patches, we estimate mean $\mu$, covariance $S$ and the automatically selected shrinkage coefficient $\alpha$. The regularized covariance is
-\[
- \widehat\Sigma=(1-\alpha)S+\alpha\frac{\operatorname{tr}(S)}{d}I_d,\qquad d=768.
-\]
-We transform reference and query descriptors by $\widehat\Sigma^{-1/2}(z-\mu)/\sqrt d$ and perform the same exact nearest-neighbor search. Whitening accounts for feature correlations and normal variability. Shrinkage stabilizes covariance estimation from a small, correlated reference set. Transformed vectors retain their whitened lengths. We use full dimensionality and automatic shrinkage, without searching a regularization grid. OAS changes the distance metric while preserving the two-scale representation and retrieval structure.
+\paragraph{Normal-radius correction.}
+Normal feature clusters have different spreads. We define $r_j$ as the root mean squared Euclidean distance of training descriptors to cluster center $j$, with a minimum radius of 0.01. A query uses the radius of its nearest cluster center, denoted $r(z)$. The combined score is
+\begin{equation}
+ a(z)=\sqrt{\frac{b(z)}{r(z)}\frac{e(z)}{2}}.
+ \label{eq:joint}
+\end{equation}
+Radius correction makes an equal nearest-neighbor distance less surprising in a widely varying normal region than in a compact one. The geometric combination requires support from both distance and residual evidence. All cluster centers, radii and PCA bases are fitted from the reference bank, without calibration images or test masks.
 
-\subsection{Normal-only calibration}
-For each category, the first 20 filename-sorted normal training images are reserved before reference selection. After each bank is built, we score these 20 images and use their linear 95th percentile as the configuration's threshold. An image is NG when its image score exceeds this threshold. Calibration images fit only this decision threshold. Reference images fit the bank and, for OAS, the covariance.
+\paragraph{Peak-preserving propagation.}
+Scores are placed on the fine patch grid. We connect the four immediate spatial neighbors at foreground positions. For descriptors $z_u,z_v$, the edge weight is $w_{uv}=\exp((z_u^\top z_v-1)/0.1)$. Starting from $a$, two iterations mix the original score with the weighted neighbor mean using equal weights. If the resulting map is $d$, the propagated map is
+\begin{equation}
+ p(u)=\max\{a(u),d(u)\}
+ \label{eq:peak}
+\end{equation}
+at foreground positions and zero elsewhere. Similar adjacent descriptors can share evidence, while the maximum retains an isolated original peak. This does not guarantee that the retained peak corresponds to a real defect: normal structures may also have high scores.
 
-\section{Experimental protocol}
-\subsection{Data and paired comparisons}
-We use the official VisA one-class split for candle, capsules, cashew, chewinggum, fryum and pipe\_fryum. The test set contains 960 distinct images. For $K\in\{1,2,4,8\}$ and $s\in\{0,1,2\}$, references are the slice $[sK,(s+1)K)$ of eligible filename-sorted normal images. Each method covers 72 category/shot/seed configurations and 11,520 image predictions. The three reference selections share the same tests.
+\paragraph{Local image aggregation.}
+The original top-1\% rule can average spatially separated responses. We instead evaluate every contiguous $2\times2$ patch window $W$ and use
+\begin{equation}
+ S(I)=\max_W\frac14\sum_{u\in W}p(u).
+ \label{eq:window}
+\end{equation}
+Windows include any zero-valued background positions. The rule rewards a compact region of evidence without depending on the total grid size to determine the number of averaged patches. It can nevertheless favor normal local structures or reduce the influence of a defect that occupies only one patch. Changing this image aggregation leaves the patch map and pixel AUROC unchanged. The proposed localization map is rendered from $p$ using the same original-size interpolation and smoothing as Part 2.
 
-All variants use identical reference, calibration, image, label and mask identities. We retain the original 448 run, evaluate a 672-only resolution control, and compare it with fusion on the same fine grid. An earlier 448 experiment compares block 6, block 12 and their equal-weight fusion. The scale settings and fusion weights were fixed before evaluating the scale variants. OAS was selected during subsequent exploratory work on this benchmark.
+\subsection{Normal-only threshold calibration}
+For each category, the first 20 normal training files in sorted filename order are reserved for calibration and excluded from every reference bank and fitted statistic. Each calibration image passes through the complete fitted method. We set the category/configuration threshold to the linearly interpolated 95th percentile of its 20 image scores. A score above this threshold gives NG (defective); otherwise the decision is OK (normal). Every method and aggregation rule calibrates its own threshold. Consequently, raw scores from different methods are not directly comparable.
 
-\subsection{Metrics and operating points}
-We compute image AUROC from continuous image scores and pixel AUROC from original-resolution float32 maps, including normal images with zero masks. AUROC is calculated within each category. We average categories equally for each reference seed, then report the mean and population SD across the three seeds. The exact pixel evaluator preserves ties and full score precision. CPU/GPU checks and a fresh full-configuration reproduction for each method accompany the repository.
+The 95th percentile of only 20 training-normal scores does not guarantee a 5\% false-alarm rate on unseen normal products. We therefore distinguish these demo decisions from the threshold-free AUROC metrics and from a separate matched-false-alarm diagnostic in the experiments.
 
-Small defects are defined by a nonempty official mask covering at most 0.1\% of original image area, yielding 195 distinct images. Localization concentration is the fraction of GT pixels in an image's highest-scoring 1\% of heatmap pixels, with fractional tie weighting at the cutoff. This map-based statistic is evaluated after rendering and is distinct from the patch-level top-1\% image score.
+\section{Experiments and analysis}
+\subsection{Data, reference sets and metrics}
+We use the official VisA one-class split for candle, capsules, cashew, chewing gum, fryum and pipe fryum. The test set contains 960 distinct images: 600 defective and 360 normal. Candle contributes 200 test images, capsules 160, and each remaining category 150. Each method is evaluated at $K\in\{1,2,4,8\}$ using three saved reference sets. After calibration files are removed, reference-set index $s\in\{0,1,2\}$ takes the sorted eligible slice $[sK,(s+1)K)$. These indices specify reproducible reference identities rather than independent random draws. Methods compared at a fixed shot count use the same files.
 
-We use two operating points. Product demonstrations use the threshold from the 20 normal training calibration images. For a matched-FPR evaluation, we derive a separate threshold from ranked normal test scores, capped at 5\% empirical FPR within each category and configuration. Discrete sample counts give an observed category-macro FPR of 4.33\%. The latter is an evaluation statistic. Neither threshold uses abnormal test labels for model fitting.
+Each full method has $6\times4\times3=72$ configurations and 11,520 image predictions. The component study evaluates five patch maps with two image-scoring rules over this same matrix, giving 720 records. More shots change the reference bank and its normal statistics; the backbone weights remain fixed. Calibration images are processed separately for every fitted configuration.
 
-\input{tables/main_results}
+We report area under the receiver operating characteristic curve (AUROC) for image-level detection and pixel-level localization. Image AUROC measures ranking across normal and defective images over all thresholds. Pixel AUROC uses continuous original-resolution maps and official masks, including zero masks for normal images. We first average the six category AUROCs equally for each reference-set index, then report the mean and population standard deviation across the three indices. The unequal category image counts therefore do not change category weights.
 
-\section{Results and analysis}
-\subsection{Detection and localization across shots}
-Table~\ref{tab:main} summarizes all methods. At 8-shot, the RGB template obtains 60.80\% image and 76.91\% pixel AUROC, compared with 96.62\% and 98.21\% for frozen AnomalyDINO. More references improve the template's average image ranking, but its sensitivity to normal pixel variation remains substantial. At 8-shot, template image AUROC ranges from 49.74\% for pipe fryum to 79.08\% for fryum. Pipe fryum still reaches 96.12\% pixel AUROC, showing that useful pixel ranking can coexist with weak image ranking under the chosen aggregation.
+For additional image-ranking uncertainty, we use 4,000 paired bootstrap resamples of test images, stratified by category and label. A resampled image is shared across compared methods and all three reference sets. The intervals describe image resampling within these categories and reference sets. We also examine false-negative rate (FNR), the fraction of defective images accepted as normal, at per-configuration empirical false-positive rate (FPR) capped at 5\%. Discrete normal sample counts give a macro FPR of 4.33\%. Tiny defects are defined by nonzero ground-truth area at most 0.1\% of the original image; 195 distinct test images satisfy this definition. These diagnostic thresholds are separate from the 20-image demo calibration.
 
-Figure~\ref{fig:template} shows the template and feature methods on the same 8-shot cashew example. The RGB map highlights broad boundaries and appearance differences, while the feature map assigns responses through nearest-normal descriptors. The annotated defect provides a local reference for interpreting these responses. The template score is below its independently calibrated threshold. This illustrates why the overall nearest template can still provide a poor local comparison around a small defect.
+\subsection{Main quantitative results}
+\input{tables/final_main}
+\begin{figure*}[t]
+\centering\includegraphics[width=.92\textwidth]{final_shot_curves.pdf}
+\caption{Detection and localization across reference counts. Error bars show population standard deviation over three category-macro reference-set results. The additional normal-statistics and spatial operations improve on multiscale nearest-neighbor matching, particularly for low-shot image detection.}
+\label{fig:curves}
+\end{figure*}
+Table~\ref{tab:main} compares the complete method with the classical baseline and frozen-feature controls. The proposed image AUROC is 96.87\%, 97.12\%, 97.44\% and 97.43\% at 1, 2, 4 and 8 shots. Relative to AnomalyDINO at 448, the gains are 2.26, 1.80, 1.29 and 0.81 percentage points. Pixel AUROC improves by 0.64, 0.56, 0.46 and 0.38 points. The image result nearly saturates between four and eight references, while pixel ranking continues to improve slightly.
+
+The RGB template is a useful implementation baseline but is sensitive to normal pixel changes. Frozen features substantially improve robustness. Increasing input resolution to 672 improves fine spatial sampling, and the aligned descriptor combines that detail with the wider context of the 448 view. The complete method adds normal-variation modeling and spatial image scoring to this representation; it does not derive its gain solely from a larger input.
+
+The paired 95\% image-AUROC intervals for the proposed method minus AnomalyDINO at 448 are [1.32, 3.26], [0.87, 2.76], [0.37, 2.20] and [$-$0.05, 1.63] percentage points across increasing shot counts. After Bonferroni correction for 25 simultaneous comparisons, the intervals remain positive at 1- and 2-shot, while the 4- and 8-shot intervals include zero. The higher means at all shot counts should therefore be distinguished from the strength of the uncertainty evidence at each shot count.
+
+\subsection{Controlled component ablations}
+\input{tables/final_statistics}
+\input{tables/final_spatial}
+\paragraph{Normal statistics.}
+Table~\ref{tab:statistics} fixes the multiscale representation, disables propagation, and uses the same $2\times2$ image score. Local subspaces improve 1-shot image/pixel AUROC from 96.17/97.89 to 96.79/98.30. Radius normalization alone gives 96.42/98.06. Their combination reaches 96.88/98.37. The combined score adds evidence about normal variation beyond the closest stored descriptor.
+
+At 8-shot, radius normalization alone obtains image AUROC 97.54\%, exceeding the combined score's 97.43\%, while the combined score has higher pixel AUROC (98.57\% versus 98.41\%). Thus neither the combination nor the complete method maximizes every metric in every setting. A covariance-shrinkage control using Oracle Approximating Shrinkage (OAS)~\cite{chen2010oas} on the multiscale representation reaches 97.08/98.63 at 8-shot. It has slightly higher pixel AUROC than the complete method but lower image AUROC, illustrating another detection/localization trade-off.
+
+\paragraph{Propagation and aggregation.}
+Table~\ref{tab:spatial} keeps the normal-statistics score fixed. Peak-preserving propagation raises pixel AUROC by 0.041 and 0.027 points at 1 and 8 shots. The change is positive in all 36 category/reference-set configurations for these two shot counts. Its image-AUROC effect is much smaller; with $2\times2$ aggregation the mean decreases slightly compared with the unpropagated joint score. Propagation therefore contributes a modest localization benefit rather than explaining the main image-level gain.
+
+Replacing top-1\% averaging with $2\times2$ scoring on the same propagated map increases image AUROC by 1.03, 0.75, 0.29 and 0.03 points at increasing shot counts. Pixel AUROC is identical because the map is unchanged. At the matched 4.33\% FPR, the 1-shot FNR decreases from 19.56\% to 14.72\%, and the tiny-defect FNR decreases from 32.77\% to 23.34\%. At 8-shot, the corresponding changes are 14.06\% to 12.61\% and 24.88\% to 19.41\%. These operating-point comparisons support the aggregation analysis without implying that every category benefits.
+
+\paragraph{Alternative combinations.}
+An additive nearest-neighbor/subspace combination gives 95.75\% image and 98.39\% pixel AUROC at 1-shot under top-1\% scoring, compared with 95.83/98.37 for the geometric joint score. A matched-appearance extension using local color and gradient descriptors gives 92.81/98.20. The latter retains substantial pixel ranking but lowers image ranking. These controls show that adding another score source or replacing the score combination is not sufficient to improve both objectives.
+
+\subsection{Comparison with SubspaceAD}
+\input{tables/final_external}
+We rerun SubspaceAD using the same six categories and saved reference identities. Table~\ref{tab:external} includes a ViT-S/14 rerun at 1-shot and ViT-G/14 reruns at all four shot counts. The S variant uses 448-square inputs; the G variant uses 672-square inputs. Our short-edge resizing preserves aspect ratio and uses two input scales. The G comparison therefore includes differences in backbone capacity and input geometry as well as scoring.
+
+Against the same-backbone SubspaceAD-S 1-shot rerun, our method improves image AUROC by 4.07 points and pixel AUROC by 1.22 points. The paired image-AUROC interval is [2.58, 5.61] points. Against SubspaceAD-G, image differences are $+$0.51, $+$0.27, $+$0.06 and $-$0.31 points at 1, 2, 4 and 8 shots; all four paired 95\% intervals include zero. SubspaceAD-G has higher pixel AUROC at every shot count. Our small-backbone method is competitive in image ranking, but these results do not establish superiority over the larger-backbone system. They are reruns on the course subset, rather than a comparison with paper numbers obtained on a different category set.
+
+\subsection{Category differences and difficult cases}
+\input{tables/final_categories}
+\begin{figure*}[t]
+\centering\includegraphics[width=.93\textwidth]{final_category_changes.pdf}
+\caption{Effect of changing only image aggregation from top-1\% to $2\times2$ on the same propagated map. Pipe fryum benefits strongly, while cashew declines at both shot counts and fryum declines at 8-shot. Values are category means over three reference sets.}
+\label{fig:categorychange}
+\end{figure*}
+The category results in Table~\ref{tab:categoryfinal} and Figure~\ref{fig:categorychange} explain why a macro gain cannot be read as a uniform improvement. At 1-shot, changing aggregation improves pipe fryum by 4.46 points but lowers cashew by 0.41. At 8-shot, pipe fryum improves by 2.33, while cashew and fryum decline by 1.73 and 0.75 points. The latter two regressions occur in all three reference sets. A compact-window rule can emphasize a locally unusual normal structure and can underweight a sparse defect whose support does not fill a window.
 
 \begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{template_comparison.png}
-\caption{Matched Part 1/Part 2 comparison on cashew 044 at 8-shot, seed 0. The input marks the defect crop. The template and DINO maps use separately labeled raw scales because RGB residuals and feature distances have different units. GT contours identify the annotated region.}
-\label{fig:template}
+\centering\includegraphics[width=\textwidth]{final_cases.png}
+\caption{Five difficult 8-shot examples with reference-set index 0. Each full image marks the crop location; cyan crop contours indicate the official defect mask (GT: ground truth). The last two columns display the same propagated map but the decisions from top-1\% and $2\times2$ scoring. Heatmap scales are fixed across rows within a method; the two propagated-map columns use the same scale. Normal candle has an empty defect mask. VisA imagery and masks: Zou et al.~\cite{zou2022visa}, CC BY 4.0.}
+\label{fig:cases}
+\bigskip
+\input{tables/final_efficiency_inline}
 \end{figure*}
+Figure~\ref{fig:cases} follows the same locations across input, annotation and response maps. It includes a recovered decision, an introduced miss, an introduced false alarm, a persistent miss and a successful small-defect detection. The image IDs identify examples within their categories, not additional experimental groups.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{metrics.pdf}
-\caption{Scale-only and fusion shot sweeps. AUROC error bars are population SD across the three reference selections. The third panel uses the matched empirical false-positive operating point.}
-\label{fig:metrics}
-\end{figure*}
+\paragraph{Pipe fryum 063: aggregation recovers a decision.}
+The top-1\% score is 0.0678, below its threshold of 0.0718. The $2\times2$ score is 0.1284, above its separately calibrated threshold of 0.0765, so the same map changes from OK to NG. The original 448 baseline already detects this example. This case demonstrates recovery relative to top-1\% scoring on the propagated map, rather than recovery from the official baseline.
 
-Single-scale 672 improves pixel AUROC over 448 by 0.20--0.23 percentage points across the four shot counts. Image gains range from 0.14 to 0.44 points. Fusion improves image AUROC further, exceeding 672 by 0.37--0.75 points and 448 by 0.58--1.11 points. At 8-shot, fusion's mean image gain over 672 is positive for all three reference selections, at 0.44, 0.27 and 0.41 points. Fusion's pixel AUROC remains about 0.10--0.11 points below the 672-only control.
+\paragraph{Cashew 074: an introduced miss.}
+The top-1\% version detects the image, but local-window scoring yields 0.0641 against a threshold of 0.0718 and returns OK. This is a concrete example of the cashew regression in Figure~\ref{fig:categorychange}. A small visible response does not establish that the image-level evidence is sufficiently separated from normal scores.
 
-We estimate uncertainty using 4,000 paired image bootstrap draws stratified by category and label, paired across methods and seeds. At 1-shot, fusion's gain over 448 is 1.11 points (95\% percentile interval [0.50,1.74]) and over 672 is 0.75 [0.30,1.20]. Both remain positive after Bonferroni adjustment for four shots and two controls. At 8-shot, the gain over 448 is 0.58 [0.10,1.07], with adjusted interval [$-0.07$,1.25]. The strongest evidence of improved ranking is in the one-reference setting.
+\paragraph{Candle 0215: a normal false alarm.}
+The normal image is accepted by the 448 baseline but rejected by both propagated-map scoring rules. The proposed score is 0.1009 against 0.0732. Normal object boundaries or appearance variation can therefore remain prominent after feature-based modeling. Peak preservation also retains any such original high response.
 
-\input{tables/category_results}
+\paragraph{Fryum 090: a persistent miss.}
+All three displayed decisions are OK despite the annotated defect. The proposed score of 0.0575 is just below the 0.0586 threshold. The decision is near its cutoff, but this alone does not show that lowering the threshold would improve the overall error trade-off; normal-score overlap must also be considered.
 
-\subsection{Category differences and ablations}
-Table~\ref{tab:category} includes the classical baseline and OAS alongside the scale variants. At 8-shot, fusion raises image AUROC over 448 by about 1.23 points for cashew and 1.13 for candle. Chewinggum and pipe fryum show slight decreases. Capsules improve in image ranking but lose pixel AUROC at finer scales. For fryum, fusion recovers the image ranking lost by switching to 672, while 672 alone gives stronger pixel localization.
+\paragraph{Capsules 098: a small-defect success.}
+The proposed method detects the image with score 0.1680 above 0.0949, and the baseline and top-1\% version also return NG. This example shows a response overlapping an annotated defect, while the preceding misses demonstrate that high aggregate pixel AUROC does not ensure detection of every small defect. Pixel ranking, spatial overlap and thresholded image decisions answer different questions.
 
-The layer ablation provides a fixed-grid comparison. Block 6 alone ranks images worse than block 12 at every shot count. Equal fusion of blocks 6 and 12 improves image AUROC over block 12 by 0.19--0.28 points. The larger gains from image-scale fusion motivate retaining the 672-only control to separate fine sampling from combined contextual features.
+\subsection{Efficiency and product demonstration}
+We measure six methods in one session on a shared RTX A6000 with two CPU threads. The protocol covers six categories, 1- and 8-shot references, and four images per category/shot repeated three times: 864 timed predictions. Method order rotates across category/shot blocks. We use 25 backbone warm-up passes and three full-pipeline warm-ups. Table~\ref{tab:efffinal} includes RGB reading, transforms, feature extraction, exact search, normal-statistics scoring, propagation, image aggregation and original-size heatmap rendering. PNG/CSV export is excluded. Reference-bank fitting is timed separately from model loading. GPU memory is the maximum PyTorch allocation observed during setup and prediction.
 
-OAS improves pixel AUROC at all four shot counts, by 0.32--0.52 points relative to fusion. Image AUROC decreases at every shot, with the largest loss at 1-shot (1.21 points). At 8-shot, the pair changes from 97.19\% image / 98.30\% pixel AUROC to 97.08\% / 98.63\%. Reference covariance therefore changes the trade-off between local ranking and image ranking. The original fusion remains our primary image-detection method, and OAS provides an exploratory localization alternative.
+At 1-shot, the complete method takes 327.6 ms/image compared with 166.5 ms for AnomalyDINO at 448. At 8-shot, the corresponding values are 367.7 and 180.6 ms/image. The 8-shot reference fitting costs 28.49 s, versus 6.42 s for the baseline, and the peak GPU allocation rises from 381.6 to 1390.0 MiB. Higher resolution increases the number of reference patches, while concatenation increases descriptor width and local statistics add fitting work. Bank fitting is amortized when many products share the same references. Small nonmonotonic timing differences between component variants are measurements under shared-server load, rather than evidence that an added operation reduces computation.
 
-\subsection{Small-defect localization and decisions}
-At 8-shot, the proportion of tiny-defect GT pixels in the highest-scoring 1\% of heatmap pixels is 88.78\% for 448, 92.26\% for 672 and 92.50\% for fusion. The finer grid supplies most of this concentration gain. At the matched 4.33\% mean normal FPR, the tiny-defect miss rate is 29.36\%, 29.47\% and 25.75\%, respectively.
-
-For this operating-point analysis, we use 4,000 paired bootstrap draws of normal and tiny-defect images within each category and recompute the FPR-capped threshold in each draw. Fusion minus 448 is $-3.62$ points (95\% interval [$-10.45$,$+2.06$]); fusion minus 672 is $-3.72$ [$-7.86$,$+1.23$]. Both intervals include zero. The lower observed miss rate is a trend on the selected small-defect subset.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{cashew_pair.png}
-\caption{Two matched cashew crops at 8-shot, seed 0. Cyan outlines mark GT. All three feature heatmaps share the same raw color scale. Fusion detects 044, whereas 069 remains below each method's normal-calibrated image threshold. The crop boxes show where the details lie in the original photos.}
-\label{fig:cashew}
-\end{figure*}
-
-Figure~\ref{fig:cashew} contrasts defects covering approximately 0.0695\% (044) and 0.0147\% (069) of image pixels. On 044, the 448 score is 0.1513 against threshold 0.1708, and 672 gives 0.1380 against 0.1529. Fusion gives 0.1458 against 0.1414 and outputs NG. On 069, all three methods output OK. These thresholds differ because each configuration recalibrates its own normal score distribution.
-
-Visible heatmap response at a defect and a successful image decision are separate outcomes. A marked location may receive a response without entering the highest-scoring patches, and the aggregate can still fall below the image-level decision threshold. Determining the dominant cause for a particular miss requires examining its patch scores and normal-image score distribution. We use the examples to connect the local maps to actual calibrated decisions.
-
-\subsection{Five difficult cases}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{failure_gallery.png}
-\caption{Five difficult cases at 8-shot, seed 0. The first three columns are false alarms on normal products and the final two are missed defects. ROI boxes link each original to the enlarged detail. GT is explicitly labeled normal for the false alarms. Heatmaps use a common raw scale across these cases.}
-\label{fig:failures}
-\end{figure*}
-
-Figure~\ref{fig:failures} shows genuine threshold errors from five categories. Pipe fryum 400, chewinggum 467 and candle 0427 are normal products rejected by all three scale variants. The strongest responses follow an internal stripe, a bright edge and a circular rim, respectively. These structures lie on the product, so removing background alone would leave them available for scoring.
-
-Capsules 066 and cashew 071 contain annotated defects but are accepted by all three variants. The capsules map responds across multiple objects, while the marked capsule is insufficiently distinguished in the image score. The cashew annotation is sparse and requires a crop to inspect its correspondence with the response. We select these examples from observed errors with category diversity and large relative threshold margins. Their maps identify remaining normal-variation false alarms and weakly distinguished defects.
-
-\section{Efficiency and demonstration}
-\input{tables/efficiency}
-We measure all five methods in one server session using the same six categories, 1/8-shot references and seed 0. Each category contributes two normal and two abnormal images, repeated three times, for 720 timed predictions. The method order rotates across category/shot blocks. We use two CPU threads, 25 backbone warm-up passes and three full-pipeline warm-ups. Template inference uses the CPU and the feature methods use the shared RTX A6000.
-
-Table~\ref{tab:efficiency} includes RGB reading, transforms, feature extraction, masking and exact search. Bank construction is timed separately and includes OAS covariance fitting and whitening. GPU memory is the maximum recorded PyTorch allocation over setup and prediction. Separate setup and prediction peaks, together with GPU load snapshots, are retained in the measurement file. Background GPU jobs were active during this session, so these are observed shared-server latencies. The rotated order helps distribute load changes across methods.
-
-At 8-shot, OAS increases measured prediction time from 201.93 to 216.98 ms/image and mean bank construction from 18.94 to 53.91 s. Its setup raises the recorded GPU peak from 1390.0 to 2038.9 MiB. OAS adds covariance fitting and a descriptor transform to the original fusion. The bank and inference columns separate these costs, which matter differently for a one-off inspection and repeated inspections against a fixed bank. Higher resolution also enlarges the reference bank, while fusion increases the descriptor dimension at each fine-grid location. The efficiency table complements the AUROC results when selecting an inspection configuration.
-
-The runnable product-image CLI accepts a new image, builds the selected normal bank, calibrates its threshold and exports the score, OK/NG, heatmap and overlay. Ground-truth masks are used after prediction for diagnostic figures. The recorded demonstration shows a normal pass, a defect recovered by fusion and a persistent miss. The submission ZIP includes the video and representative outputs.
+The product-image command-line interface (CLI) accepts an input image, constructs the normal bank, calibrates the threshold and exports an image score, OK/NG decision, heatmap and overlay. A recorded walkthrough uses actual CLI outputs for a normal pipe fryum image, a detected pipe fryum defect and the missed cashew example. These outputs illustrate both operation and limitations. Ground-truth annotations are used only for evaluation figures, not to produce the score or decision.
 
 \section{Conclusion and limitations}
-Aligned multiscale matching improves image AUROC on the six-category average across all four shot counts. The 672-only control improves pixel localization with less computation than fusion in the original scale study. OAS further improves pixel ranking but reduces image ranking, particularly at low shot counts. These results distinguish the benefits of finer sampling, combined contextual descriptors and reference-based distance adjustment.
+Combining aligned multiscale descriptors, local normality models and spatial scoring improves the AnomalyDINO baseline means for image and pixel AUROC across the four shot counts. Ablations assign different roles to the operations: local normal statistics improve patch ranking, peak preservation gives a modest localization gain, and contiguous-window scoring provides the largest low-shot image-ranking improvement. The method retains frozen ViT-S/14 weights and uses only normal references to fit the inspection model.
 
-Our evidence covers one benchmark, six categories and three reference selections. Bootstrap intervals quantify image resampling uncertainty conditional on that setting, and the small-defect miss-rate intervals include zero. Test failures informed the scale hypothesis, and OAS was chosen after exploration on the same benchmark. Independent validation is needed to establish transfer across products or acquisition conditions. Future work can evaluate selective use of the coarse pass and validate alternative score aggregation or threshold calibration on a separate normal validation set.
+The evidence covers six VisA categories and three specified reference sets. Performance varies by category; cashew and fryum can regress under local-window scoring, and some small defects remain below threshold. SubspaceAD-G gives stronger pixel results, while its image differences from our method remain uncertain. The additional feature scale and reference statistics also increase computation. Future evaluation on new products and acquisition conditions can test transfer, while normal-score calibration and spatial support remain practical directions for reducing false alarms and small-defect misses.
 
 \paragraph{Reproducibility and attribution.}
-The public repository contains reference identities, version and weight pins, result tables, the new efficiency measurements and figure/table generation scripts. VisA images and masks are by Zou et al.~\cite{zou2022visa}, CC BY 4.0. Preprocessing and base scoring follow AnomalyDINO~\cite{damm2025anomalydino} with frozen DINOv2 weights~\cite{oquab2024dinov2}.
-
+The public repository provides the implementation, exact reference/calibration identities, dependency and weight versions, per-configuration measurements, and table/figure generation scripts. VisA images and masks are by Zou et al.~\cite{zou2022visa}, CC BY 4.0. Base feature processing follows AnomalyDINO~\cite{damm2025anomalydino} with pretrained DINOv2~\cite{oquab2024dinov2} weights.
 \clearpage
-{\small
-\bibliographystyle{ieeenat_fullname}
-\bibliography{references}
-}
+\twocolumn
+\raggedbottom
+\balance
+{\small\bibliographystyle{ieeenat_fullname}\bibliography{references}}
 \end{document}
