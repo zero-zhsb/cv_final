@@ -1,0 +1,32 @@
+{
+  "diagnostic-figures.zip": {
+    "entries": 349,
+    "bytes": 166764617,
+    "sha256": "be6971fe95b8b3793bfc274efbdb8e977e517c70ea0aa287f966b62df9bcb4f5"
+  },
+  "baseline-and-multiscale.zip": {
+    "entries": 34794,
+    "bytes": 123643875,
+    "sha256": "7d8d1d788deb2f2db3b82954bc7909de9e7b112c40ae3a89d1d28616f21960c3"
+  },
+  "layer-ablation.zip": {
+    "entries": 23196,
+    "bytes": 54324127,
+    "sha256": "d01f156a2cc44b7b13d832df8ed5f9547204aaa4338b58f460ea04617029f4f8"
+  },
+  "subspacead-g.zip": {
+    "entries": 298,
+    "bytes": 93763848,
+    "sha256": "193b40a1b27cca755128c08ed9fa39199dd479983643254f0b9a5108e5c24d9b"
+  },
+  "subspacead-s.zip": {
+    "entries": 73,
+    "bytes": 10461152,
+    "sha256": "f76c4e386f35a99ad615579adfd3121770c24cdaf3c7e251438e73649d039c1d"
+  },
+  "scoring-ablations.zip": {
+    "entries": 5926,
+    "bytes": 68688215,
+    "sha256": "74d0c0b9d46b58933a5eb048fa452b998af8da9437b01d75495883f0a5be3297"
+  }
+}
