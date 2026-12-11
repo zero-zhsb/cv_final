@@ -9,13 +9,16 @@ from src.part3.local_statistics import fit_local_statistics, compose_score
 
 
 class LocalStatisticsInspector(AnomalyDINOInspector):
-    def __init__(self, *args, mode='joint_density', **kwargs):
+    def __init__(self, *args, mode='joint_density', image_aggregation='top1', **kwargs):
         if mode not in {'nn_subspace', 'density', 'joint_density', 'joint_density_peak'}:
             raise ValueError('Unknown local-statistics scoring mode')
+        if image_aggregation not in {'top1', 'local2x2'}:
+            raise ValueError('Unknown image aggregation')
         super().__init__(*args, resolution=672, **kwargs)
         attach_multiscale(self.backbone)
         self.backbone.model.requires_grad_(False)
         self.mode = mode
+        self.image_aggregation = image_aggregation
         self.statistics = None
         self.fit_details = {}
 
@@ -29,7 +32,7 @@ class LocalStatisticsInspector(AnomalyDINOInspector):
         self.centers = torch.as_tensor(self.statistics['centers'], device=self.device)
         self.bases = [(torch.as_tensor(m, device=self.device), torch.as_tensor(v, device=self.device))
                       for m,v in self.statistics['bases']]
-        self.fit_details = {'mode': self.mode, 'reference_count': len(paths),
+        self.fit_details = {'mode': self.mode, 'image_aggregation': self.image_aggregation, 'reference_count': len(paths),
                             'bank_patches': len(bank), 'sample_count': self.statistics['sample_count'],
                             'cluster_count': len(self.statistics['centers']), 'pca_variance': .99,
                             'ranks': [v.shape[1] for _,v in self.statistics['bases']],
@@ -66,9 +69,14 @@ class LocalStatisticsInspector(AnomalyDINOInspector):
         if self.mode == 'joint_density_peak':
             from src.part3.extension_scores import peak_preserving_diffusion
             patch = peak_preserving_diffusion(patch, raw.reshape(*grid, -1), mask.reshape(grid))
+        if self.image_aggregation == 'local2x2':
+            from src.part3.extension_scores import local_window_score
+            score = local_window_score(patch)
+        else:
+            score = image_score(patch)
         self.synchronize()
         elapsed = (time.perf_counter()-start)*1000
-        return {'score': image_score(patch), 'patch_map': patch,
+        return {'score': score, 'patch_map': patch,
                 'anomaly_map': self.utils.dists2map(patch, image.shape).astype('float32') if render_map else None,
                 'inference_ms': elapsed, 'image_shape': list(image.shape[:2]),
                 'spatial_shape': list(tensor.shape[1:])}
